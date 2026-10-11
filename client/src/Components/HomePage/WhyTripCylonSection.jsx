@@ -42,7 +42,7 @@ export default function WhyTripCylonSection() {
 
         <div className="relative">
           <img
-            src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=85"
+            src="src/assets/whywe.jpeg"
             alt="Tropical beach representing Sri Lankan travel"
             loading="lazy"
             className="h-64 w-full rounded-2xl object-cover sm:h-80"

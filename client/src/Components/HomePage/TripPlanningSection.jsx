@@ -10,7 +10,7 @@ export default function TripPlanningSection() {
     <section className="mx-auto grid max-w-7xl items-center gap-9 px-5 py-14 lg:grid-cols-2 lg:gap-12 lg:px-8 lg:py-16">
       <div className="relative overflow-hidden rounded-2xl">
         <img
-          src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=85"
+          src="src/assets/tripplanning.jpeg"
           alt={planning.imageAlt}
           loading="lazy"
           className="h-72 w-full object-cover sm:h-96"

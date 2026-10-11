@@ -156,9 +156,9 @@ export const homeContent = {
     quickLinksTitle: "Quick Links",
     destinationLinksTitle: "Explore Destinations",
     contactTitle: "Contact Us",
-    phone: "+94 77 123 4567",
-    email: "hello@tripcylon.com",
-    address: "Colombo, Sri Lanka",
+    phone: "+94 70 132 8200",
+    email: "tripcylongo123@gmail.com",
+    address: "Galle, Sri Lanka",
     copyright: "© 2026 TripCylon Go. All rights reserved.",
     privacy: "Privacy Policy",
     terms: "Terms & Conditions",
@@ -171,7 +171,7 @@ export const destinationData = [
     name: "Ella",
     location: "Badulla",
     image:
-      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=85",
+      "src/assets/ella.jpeg",
     alt: "Green mountain landscape in Sri Lanka",
   },
   {
@@ -179,7 +179,7 @@ export const destinationData = [
     name: "Sigiriya",
     location: "Matale",
     image:
-      "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=700&q=85",
+      "src/assets/sigiriya.jpg",
     alt: "Tropical mountain and historic landscape",
   },
   {
@@ -187,7 +187,7 @@ export const destinationData = [
     name: "Galle Fort",
     location: "Galle",
     image:
-      "https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&fit=crop&w=700&q=85",
+      "src/assets/gallefort.jpeg",
     alt: "Coastal scenery in Sri Lanka",
   },
   {
@@ -195,7 +195,7 @@ export const destinationData = [
     name: "Kandy",
     location: "Kandy",
     image:
-      "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=85",
+      "src/assets/kandy.jpg",
     alt: "Lush green tropical landscape",
   },
   {
@@ -203,7 +203,7 @@ export const destinationData = [
     name: "Mirissa",
     location: "Matara",
     image:
-      "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=700&q=85",
+      "src/assets/mirissa.jpeg",
     alt: "Turquoise ocean and tropical beach",
   },
 ];
@@ -214,35 +214,35 @@ export const experienceData = [
     title: "Nature & Wildlife",
     icon: Leaf,
     image:
-      "https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=600&q=85",
+      "src/assets/nature&wildelife.jpeg",
   },
   {
     id: "beaches",
     title: "Beaches",
     icon: TreePalm,
     image:
-      "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=600&q=85",
+      "src/assets/beaches.jpeg",
   },
   {
     id: "culture",
     title: "Culture & Heritage",
     icon: Landmark,
     image:
-      "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=600&q=85",
+      "src/assets/culture&heritage.jpeg",
   },
   {
     id: "adventure",
     title: "Adventure & Hiking",
     icon: Mountain,
     image:
-      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=85",
+      "src/assets/adventure&hiking.jpeg",
   },
   {
     id: "food",
     title: "Food & Local Life",
     icon: Utensils,
     image:
-      "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=600&q=85",
+      "src/assets/food&locallife.jpeg",
   },
 ];
 
@@ -254,7 +254,7 @@ export const travelGuideData = [
     description:
       "Discover the ideal seasons for beaches, wildlife, and cultural experiences.",
     image:
-      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=85",
+      "src/assets/besttime.jpeg",
     readTime: "5 min read",
   },
   {
@@ -264,7 +264,7 @@ export const travelGuideData = [
     description:
       "A complete 7-day plan covering the must-visit spots and hidden gems.",
     image:
-      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=85",
+      "src/assets/7day.jpeg",
     readTime: "8 min read",
   },
   {
@@ -274,7 +274,7 @@ export const travelGuideData = [
     description:
       "Useful tips for a smooth and hassle-free trip to Sri Lanka.",
     image:
-      "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=800&q=85",
+      "src/assets/traveltips.jpeg",
     readTime: "4 min read",
   },
 ];
