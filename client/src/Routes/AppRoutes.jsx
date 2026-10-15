@@ -1,7 +1,9 @@
 
 import { Routes, Route } from "react-router-dom";
+
 import HomePage from "../Pages/HomePage";
 import Destinations from "../Pages/Destinations";
+import DestinationsDetailes from "../Pages/DestinationsDetailes";
 
 function NotFoundPage() {
   return (
@@ -9,9 +11,11 @@ function NotFoundPage() {
       <h1 className="font-serif text-4xl font-bold text-emerald-950">
         Page Not Found
       </h1>
+
       <p className="mt-3 text-gray-600">
         The page you are looking for doesn't exist yet.
       </p>
+
       <a
         href="/"
         className="mt-6 rounded-xl bg-emerald-800 px-5 py-3 text-sm font-semibold text-white hover:bg-emerald-900"
@@ -25,9 +29,20 @@ function NotFoundPage() {
 export default function AppRoutes() {
   return (
     <Routes>
-      <Route path="" element={<HomePage />} />
-      <Route path="Destinations" element={<Destinations />} />
-      <Route path="*  " element={<NotFoundPage />} />
+      {/* Home Page */}
+      <Route path="/" element={<HomePage />} />
+
+      {/* Destinations Listing Page */}
+      <Route path="/destinations" element={<Destinations />} />
+
+      {/* Dynamic Destination Details Page */}
+      <Route
+        path="/destinations/:destinationId"
+        element={<DestinationsDetailes />}
+      />
+
+      {/* 404 Page */}
+      <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );
 }
