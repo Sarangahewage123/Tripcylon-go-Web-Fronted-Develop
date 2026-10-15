@@ -4,17 +4,43 @@ import { Link } from "react-router-dom";
 import { MapPin, Heart, ArrowRight } from "lucide-react";
 import { destinationsContent } from "../../data/Destinations";
 
+function slugify(value = "") {
+  return value
+    .toLowerCase()
+    .trim()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
 export default function DestinationCard({
   destination,
   isFavorite,
   onToggleFavorite,
+  animationIndex = 0,
 }) {
   const [imageError, setImageError] = useState(false);
 
+  const destinationUrl = `/destinations/${slugify(
+    destination.name
+  )}`;
+
   return (
-    <article className="group min-w-0 overflow-hidden rounded-xl border border-gray-100 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+    <article
+      style={{
+        "--card-index": animationIndex,
+      }}
+      className="
+        destination-card-enter
+        group min-w-0 overflow-hidden rounded-xl
+        border border-gray-100 bg-white shadow-sm
+        transition-shadow duration-300
+        hover:-translate-y-1 hover:shadow-lg
+        motion-reduce:animate-none
+      "
+    >
       <div className="relative overflow-hidden">
-        <Link to={`/destinations/${destination.id}`}>
+        <Link to={destinationUrl}>
           <img
             src={
               imageError
@@ -24,7 +50,13 @@ export default function DestinationCard({
             alt={destination.name}
             loading="lazy"
             onError={() => setImageError(true)}
-            className="h-36 w-full object-cover transition duration-500 group-hover:scale-105 sm:h-32 lg:h-36"
+            className="
+              h-36 w-full object-cover
+              transition-transform duration-500
+              group-hover:scale-105
+              sm:h-32 lg:h-36
+              motion-reduce:transform-none
+            "
           />
         </Link>
 
@@ -45,13 +77,19 @@ export default function DestinationCard({
             isFavorite ? "text-rose-500" : ""
           }`}
         >
-          <Heart size={20} fill={isFavorite ? "currentColor" : "none"} />
+          <Heart
+            size={20}
+            fill={isFavorite ? "currentColor" : "none"}
+          />
         </button>
       </div>
 
       <div className="p-4">
         <p className="flex items-center gap-1.5 text-[11px] text-gray-500">
-          <MapPin size={14} className="shrink-0 text-emerald-800" />
+          <MapPin
+            size={14}
+            className="shrink-0 text-emerald-800"
+          />
           {destination.region}
         </p>
 
@@ -64,7 +102,7 @@ export default function DestinationCard({
         </p>
 
         <Link
-          to={`/destinations/${destination.id}`}
+          to={destinationUrl}
           className="mt-3 inline-flex items-center gap-2 text-xs font-bold text-emerald-800 hover:text-emerald-600"
         >
           {destinationsContent.grid.detailsButton}
