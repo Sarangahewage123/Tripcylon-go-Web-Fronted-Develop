@@ -199,7 +199,7 @@ export const destinationDetails = {
       },
     ],
     travel: {
-      mapImage: "",
+      mapImage: "/images/ella3.webp",
       mapLink:
         "https://www.google.com/maps/search/?api=1&query=Ella+Sri+Lanka",
       routes: [
@@ -263,11 +263,12 @@ export const destinationDetails = {
       "Explore Galle Fort, a historic fortified town on Sri Lanka's southern coast. Founded by the Portuguese in the 16th century and developed extensively under Dutch rule, it is renowned for its stone ramparts, colonial-era streets, historic buildings and beautiful ocean views.",
 
     // Add these images to your public/images folder.
-    heroImage: "/images/galle-fort.jpg",
+    heroImage: "/images/fort4.jpeg",
+    image: "/images/fort4.jpeg",
 
     gallery: [
       {
-        image: "/images/oldbuilding-fort.jpeg",
+        image: "/images/fort4.jpeg",
         alt: "Historic walls and architecture of Galle Fort",
       },
       {
@@ -317,7 +318,7 @@ export const destinationDetails = {
       title: "About Galle Fort",
       description:
         "Galle Fort is a historic coastal settlement recognized as a UNESCO World Heritage Site in 1988. Its fortifications, bastions, narrow streets and historic buildings reflect the interaction between European architectural traditions and South Asian culture. Today, visitors can explore its heritage streets, discover local shops and cafes, visit historic landmarks, and enjoy views of the Indian Ocean.",
-      image: "/images/galle-ramparts.jpg",
+      image: "/images/fort4.jpeg",
 
       features: [
         {
@@ -347,7 +348,7 @@ export const destinationDetails = {
         name: "Galle Fort Ramparts",
         description:
           "Walk along the historic defensive walls and enjoy views of the ocean, bastions and old town.",
-        image: "/images/galle-ramparts.jpg",
+        image: "/images/fort-ramparts.jpeg",
         category: "Heritage",
         link:
           "https://www.google.com/maps/search/?api=1&query=Galle+Fort+Ramparts",
@@ -357,7 +358,7 @@ export const destinationDetails = {
         name: "Galle Lighthouse",
         description:
           "See the iconic white lighthouse standing near the fort walls and the coastline.",
-        image: "/images/galle-lighthouse.jpg",
+        image: "/images/fort-lighthouse.jpeg",
         category: "Landmark",
         link:
           "https://www.google.com/maps/search/?api=1&query=Galle+Lighthouse+Sri+Lanka",
@@ -367,7 +368,7 @@ export const destinationDetails = {
         name: "Dutch Reformed Church",
         description:
           "Visit a historic church associated with the Dutch colonial period and the heritage of the fort.",
-        image: "/images/dutch-reformed-church.jpg",
+        image: "/images/church.jpeg",
         category: "Architecture",
         link:
           "https://www.google.com/maps/search/?api=1&query=Dutch+Reformed+Church+Galle",
@@ -377,7 +378,7 @@ export const destinationDetails = {
         name: "National Maritime Archaeology Museum",
         description:
           "Discover exhibits connected with Sri Lanka's maritime history and the historic port of Galle.",
-        image: "/images/galle-maritime-museum.jpg",
+        image: "/images/museum.jpeg",
         category: "Museum",
         link:
           "https://www.google.com/maps/search/?api=1&query=National+Maritime+Archaeology+Museum+Galle",
@@ -424,7 +425,7 @@ export const destinationDetails = {
     ],
 
     travel: {
-      mapImage: "",
+      mapImage: "/images/fort-lighthouse.jpeg",
       mapLink:
         "https://www.google.com/maps/search/?api=1&query=Galle+Fort+Sri+Lanka",
 
@@ -481,9 +482,243 @@ export const destinationDetails = {
       title: "Make Galle Fort part of your journey",
       description:
         "Discover Sri Lanka's colonial heritage, coastal scenery and historic streets on your next trip.",
-      image: "/images/fort-upview.jpeg",
+      image: "/images/gallefort2.jpeg",
     },
   },
+
+  "kandy": {
+  id: "kandy",
+  name: "Kandy",
+  province: "Central Province",
+  country: "Sri Lanka",
+  category: "Culture & Heritage",
+
+  heroDescription:
+    "Discover Kandy, a historic city surrounded by green hills in Sri Lanka's Central Province. Famous for the Temple of the Sacred Tooth Relic, scenic Kandy Lake, traditional Kandyan culture and nearby botanical gardens, Kandy is one of the country's most important cultural destinations.",
+
+  heroImage: "/images/temple-of-tooth.jpeg",
+  image: "/images/temple-of-tooth.jpeg",
+
+  gallery: [
+    {
+      image: "/images/temple-of-tooth.jpeg",
+      alt: "Temple of the Sacred Tooth Relic in Kandy",
+    },
+    {
+      image: "/images/kandy-lake.jpeg",
+      alt: "Scenic Kandy Lake surrounded by the city",
+    },
+    {
+      image: "/images/pera-grd.jpeg",
+      alt: "Green pathways and tropical plants at Peradeniya Botanical Gardens",
+    },
+    {
+      image: "/images/city-view.jpeg",
+      alt: "Panoramic view of Kandy and its surrounding hills",
+    },
+  ],
+
+  quickInfo: [
+    {
+      icon: CalendarDays,
+      title: "Best time to visit",
+      value: "Dec – Apr",
+      note: "Often a good period for sightseeing",
+    },
+    {
+      icon: Clock3,
+      title: "Suggested duration",
+      value: "2 – 3 days",
+      note: "Explore the city and nearby attractions",
+    },
+    {
+      icon: CloudSun,
+      title: "Climate",
+      value: "Tropical highland",
+      note: "Warm days with possible rainfall",
+    },
+    {
+      icon: MapPin,
+      title: "Location",
+      value: "Central Province",
+      note: "View on map",
+      link:
+        "https://www.google.com/maps/search/?api=1&query=Kandy+Sri+Lanka",
+    },
+  ],
+
+  overview: {
+    title: "About Kandy",
+    description:
+      "Kandy is a historic city in Sri Lanka's central highlands and a major centre of Buddhist heritage. The Temple of the Sacred Tooth Relic houses a revered Buddhist relic, while Kandy Lake offers a peaceful setting in the heart of the city. Visitors can discover traditional arts, cultural performances, colonial-era architecture and the nearby Royal Botanical Gardens in Peradeniya. The Sacred City of Kandy is a UNESCO World Heritage Site.",
+
+    image: "/images/kandy2.jpeg",
+
+    features: [
+      {
+        icon: Landmark,
+        title: "Cultural Heritage",
+        description:
+          "Historic temples, royal heritage and traditional Kandyan culture",
+      },
+      {
+        icon: Leaf,
+        title: "Natural Beauty",
+        description:
+          "Green hills, Kandy Lake and nearby botanical gardens",
+      },
+      {
+        icon: Star,
+        title: "What Makes It Special",
+        description:
+          "A historic city combining Buddhist heritage and scenic landscapes",
+      },
+    ],
+  },
+
+  attractions: [
+    {
+      id: "temple-of-the-tooth",
+      name: "Temple of the Sacred Tooth Relic",
+      description:
+        "Visit Sri Lanka's renowned Buddhist temple, which preserves the Sacred Tooth Relic of the Buddha and remains an important place of worship.",
+      image: "/images/temple-of-tooth.jpeg",
+      category: "Religious Heritage",
+      link:
+        "https://www.google.com/maps/search/?api=1&query=Temple+of+the+Sacred+Tooth+Relic+Kandy",
+    },
+    {
+      id: "kandy-lake",
+      name: "Kandy Lake",
+      description:
+        "Enjoy a walk beside the lake in the city centre, with views of the surrounding hills and nearby historic landmarks.",
+      image: "/images/kandy-lake.jpeg",
+      category: "Nature",
+      link:
+        "https://www.google.com/maps/search/?api=1&query=Kandy+Lake+Sri+Lanka",
+    },
+    {
+      id: "royal-botanical-gardens",
+      name: "Royal Botanical Gardens, Peradeniya",
+      description:
+        "Explore extensive landscaped gardens known for their tropical plant collections, orchid displays and impressive avenue of trees.",
+      image: "/images/pera-grd.jpeg",
+      category: "Gardens",
+      link:
+        "https://www.google.com/maps/search/?api=1&query=Royal+Botanical+Gardens+Peradeniya",
+    },
+    {
+      id: "bahirawakanda-buddha",
+      name: "Bahirawakanda Buddha Statue",
+      description:
+        "See the large white Buddha statue overlooking Kandy and enjoy elevated views of the surrounding city.",
+      image: "/images/bahirawakanda.jpeg",
+      category: "Landmark",
+      link:
+        "https://www.google.com/maps/search/?api=1&query=Bahirawakanda+Buddha+Statue+Kandy",
+    },
+  ],
+
+  activities: [
+    {
+      icon: Landmark,
+      title: "Cultural Exploration",
+      description:
+        "Discover historic temples, royal heritage and traditional Kandyan culture",
+    },
+    {
+      icon: Footprints,
+      title: "Lakeside Walks",
+      description:
+        "Walk around Kandy Lake and explore the historic city centre",
+    },
+    {
+      icon: Camera,
+      title: "Photography",
+      description:
+        "Capture temple architecture, lake views and green mountain scenery",
+    },
+    {
+      icon: Star,
+      title: "Traditional Dance",
+      description:
+        "Experience Kandyan dance and traditional Sri Lankan drumming at a cultural performance",
+    },
+    {
+      icon: Trees,
+      title: "Garden Visits",
+      description:
+        "Explore the tropical plant collections at Peradeniya Botanical Gardens",
+    },
+    {
+      icon: Utensils,
+      title: "Local Food",
+      description:
+        "Try Sri Lankan rice and curry, local sweets and traditional refreshments",
+    },
+  ],
+
+  travel: {
+    mapImage: "/images/kandy-map.jpeg",
+    mapLink:
+      "https://www.google.com/maps/search/?api=1&query=Kandy+Sri+Lanka",
+
+    routes: [
+      {
+        icon: TrainFront,
+        title: "By Train",
+        description:
+          "Travel to Kandy Railway Station from Colombo or other connected railway towns. Check the current timetable before departure.",
+      },
+      {
+        icon: Bus,
+        title: "By Bus",
+        description:
+          "Use intercity bus services connecting Kandy with Colombo and other major Sri Lankan towns.",
+      },
+      {
+        icon: Compass,
+        title: "By Car",
+        description:
+          "Travel by road from Colombo or other destinations in Sri Lanka's central highlands.",
+      },
+    ],
+  },
+
+  tips: [
+    {
+      icon: ShieldCheck,
+      title: "What to Pack",
+      description:
+        "Bring comfortable walking shoes, light clothing, sun protection and an umbrella or rain jacket.",
+    },
+    {
+      icon: Landmark,
+      title: "Temple Etiquette",
+      description:
+        "Dress modestly, cover your shoulders and knees, and follow local rules when visiting religious sites.",
+    },
+    {
+      icon: ShieldCheck,
+      title: "Safety Tips",
+      description:
+        "Stay aware of traffic in busy areas and follow visitor guidance at temples and other attractions.",
+    },
+    {
+      icon: Bus,
+      title: "Transport Advice",
+      description:
+        "Use local buses, tuk-tuks or taxis to travel between the city centre and nearby attractions.",
+    },
+  ],
+
+  cta: {
+    title: "Make Kandy part of your journey",
+    description:
+      "Experience Sri Lanka's cultural heritage, peaceful lake views and beautiful central highlands on your next trip.",
+    image: "/images/kandy-about.jpeg",
+  },
+},
 
 
   sigiriya: {
@@ -602,6 +837,11 @@ export const destinationDetailFallback = {
 };
 
 export const relatedDestinationIds = {
-  ella: ["sigiriya"],
-  sigiriya: ["ella"],
+  ella: ["sigiriya", "galle-fort" , "kandy"],
+
+  sigiriya: ["ella", "galle-fort" , "kandy"],
+
+  kandy: ["ella", "galle-fort" , "sigiriya"],
+
+  "galle-fort": ["ella",  "sigiriya" ,"kandy"],
 };
