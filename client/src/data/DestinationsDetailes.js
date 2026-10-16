@@ -720,93 +720,239 @@ export const destinationDetails = {
   },
 },
 
+"sigiriya": {
+  id: "sigiriya",
+  name: "Sigiriya",
+  province: "Central Province",
+  country: "Sri Lanka",
+  category: "Culture & Heritage",
 
-  sigiriya: {
-    id: "sigiriya",
-    name: "Sigiriya",
-    province: "Central Province",
-    country: "Sri Lanka",
-    category: "Culture & Heritage",
-    heroDescription:
-      "Discover the ancient rock fortress of Sigiriya, famous for its remarkable history, landscaped gardens and breathtaking views.",
-    heroImage:
-      "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1800&q=85",
-    gallery: [
-      {
-        image:
-          "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1000&q=85",
-        alt: "Historic architecture",
-      },
-    ],
-    quickInfo: [
-      { icon: CalendarDays, title: "Best time to visit", value: "May – Sep", note: "Plan around the weather" },
-      { icon: Clock3, title: "Suggested duration", value: "1 – 2 days", note: "Explore the area" },
-      { icon: CloudSun, title: "Climate", value: "24°C – 32°C", note: "Warm and tropical" },
-      {
-        icon: MapPin,
-        title: "Location",
-        value: "Central Province",
-        note: "View on map",
-        link: "https://www.google.com/maps/search/?api=1&query=Sigiriya+Sri+Lanka",
-      },
-    ],
-    overview: {
-      title: "About Sigiriya",
-      description:
-        "Sigiriya is one of Sri Lanka's most celebrated heritage destinations. Its monumental rock, ancient remains and surrounding gardens offer a memorable experience for history lovers and curious travellers.",
-      image:
-        "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1100&q=85",
-      features: [
-        { icon: Leaf, title: "Natural Beauty", description: "Gardens and tropical scenery" },
-        { icon: Landmark, title: "Cultural Significance", description: "Ancient royal history" },
-        { icon: Star, title: "What Makes It Special", description: "An iconic rock fortress" },
-      ],
+  heroDescription:
+    "Explore Sigiriya, an ancient rock fortress rising above the surrounding plains of Sri Lanka. Known as Lion Rock, Sigiriya features remarkable ancient ruins, landscaped water gardens, frescoes and impressive views from the summit. It is one of Sri Lanka's most famous historical and archaeological destinations.",
+
+  heroImage: "/images/sigiriya-rock.jpeg",
+  image: "/images/sigiriya-rock.jpeg",
+
+  gallery: [
+    {
+      image: "/images/sigiriya-rock.jpeg",
+      alt: "Sigiriya Rock Fortress rising above the surrounding landscape",
     },
-    attractions: [
+    {
+      image: "/images/pidurangala.jpeg",
+      alt: "Pidurangala Rock overlooking Sigiriya",
+    },
+    {
+      image: "/images/sigiriya-gardens.jpeg",
+      alt: "Ancient landscaped water gardens at Sigiriya",
+    },
+    {
+      image: "/images/sigiriya-view.jpeg",
+      alt: "Panoramic view of the forests and plains around Sigiriya",
+    },
+  ],
+
+  quickInfo: [
+    {
+      icon: CalendarDays,
+      title: "Best time to visit",
+      value: "Jan – Apr",
+      note: "Often a good period for sightseeing and climbing",
+    },
+    {
+      icon: Clock3,
+      title: "Suggested duration",
+      value: "1 – 2 days",
+      note: "Explore the fortress and nearby attractions",
+    },
+    {
+      icon: CloudSun,
+      title: "Climate",
+      value: "Tropical",
+      note: "Warm weather throughout the year",
+    },
+    {
+      icon: MapPin,
+      title: "Location",
+      value: "Matale District",
+      note: "View on map",
+      link:
+        "https://www.google.com/maps/search/?api=1&query=Sigiriya+Sri+Lanka",
+    },
+  ],
+
+  overview: {
+    title: "About Sigiriya",
+    description:
+      "Sigiriya is an ancient rock fortress and archaeological site in Sri Lanka's Central Province, near Dambulla. Rising approximately 200 metres above the surrounding landscape, the massive rock is famous for its fifth-century royal palace ruins, impressive water gardens, landscaped terraces, frescoes and the monumental Lion's Paw entrance. The site reflects the engineering, architecture and artistic achievements of ancient Sri Lanka. Sigiriya is recognised as a UNESCO World Heritage Site.",
+
+    image: "/images/sigiriya-about.jpeg",
+
+    features: [
       {
-        id: "sigiriya-rock",
-        name: "Sigiriya Rock Fortress",
-        description: "Climb the famous rock and explore the remains of an ancient royal complex.",
-        image: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=900&q=85",
-        category: "Heritage",
-        link: "https://www.google.com/maps/search/?api=1&query=Sigiriya+Rock+Fortress",
+        icon: Landmark,
+        title: "Historical Heritage",
+        description:
+          "Explore ancient palace ruins, rock fortifications and historic frescoes",
       },
       {
-        id: "pidurangala",
-        name: "Pidurangala Rock",
-        description: "Enjoy panoramic views across the landscape towards Sigiriya Rock.",
-        image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=85",
-        category: "Nature",
-        link: "https://www.google.com/maps/search/?api=1&query=Pidurangala+Rock",
+        icon: Leaf,
+        title: "Natural Beauty",
+        description:
+          "Discover tropical forests, landscaped gardens and surrounding countryside",
+      },
+      {
+        icon: Star,
+        title: "What Makes It Special",
+        description:
+          "A remarkable ancient fortress built on a towering natural rock",
       },
     ],
-    activities: [
-      { icon: Footprints, title: "Rock Climbing", description: "Explore the famous rock summit" },
-      { icon: Camera, title: "Photography", description: "Capture ancient landmarks and views" },
-      { icon: Landmark, title: "Heritage Tours", description: "Learn about Sri Lankan history" },
-      { icon: Leaf, title: "Nature Walks", description: "Explore gardens and countryside" },
-    ],
-    travel: {
-      mapImage: "",
-      mapLink: "https://www.google.com/maps/search/?api=1&query=Sigiriya+Sri+Lanka",
-      routes: [
-        { icon: Bus, title: "By Bus", description: "Travel via Dambulla" },
-        { icon: Compass, title: "By Car", description: "Road access from major cities" },
-        { icon: TrainFront, title: "By Train", description: "Train to a nearby town, then transfer" },
-      ],
-    },
-    tips: [
-      { icon: ShieldCheck, title: "What to Pack", description: "Water, sun protection and comfortable shoes" },
-      { icon: Landmark, title: "Local Customs", description: "Respect cultural and archaeological sites" },
-      { icon: ShieldCheck, title: "Safety Tips", description: "Follow marked paths and local guidance" },
-      { icon: Bus, title: "Transport Advice", description: "Arrange local transport ahead of time" },
-    ],
-    cta: {
-      title: "Make Sigiriya part of your journey",
-      description: "Add this heritage destination to your Sri Lanka itinerary.",
-      image: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1000&q=85",
-    },
   },
+
+  attractions: [
+    {
+      id: "sigiriya-rock-fortress",
+      name: "Sigiriya Rock Fortress",
+      description:
+        "Climb the famous Lion Rock and explore the remains of an ancient royal palace, historic frescoes, landscaped terraces and the impressive Lion's Paw entrance. Enjoy panoramic views of the surrounding forests and countryside from the summit.",
+      image: "/images/sigiriya-rock.jpeg",
+      category: "Historical Heritage",
+      link:
+        "https://www.google.com/maps/search/?api=1&query=Sigiriya+Rock+Fortress",
+    },
+    {
+      id: "pidurangala-rock",
+      name: "Pidurangala Rock",
+      description:
+        "Hike to the summit of Pidurangala Rock for spectacular views of Sigiriya and the surrounding landscape. The trail includes forest paths, historic religious remains and a final rocky climb.",
+      image: "/images/pidurangala.jpeg",
+      category: "Nature & Adventure",
+      link:
+        "https://www.google.com/maps/search/?api=1&query=Pidurangala+Rock",
+    },
+    {
+      id: "sigiriya-water-gardens",
+      name: "Sigiriya Water Gardens",
+      description:
+        "Walk through the ancient landscaped gardens featuring pools, water channels, fountains and carefully planned garden spaces that demonstrate the engineering of the historic site.",
+      image: "/images/sigiriya-gardens.jpeg",
+      category: "Historical Gardens",
+      link:
+        "https://www.google.com/maps/search/?api=1&query=Sigiriya+Water+Gardens",
+    },
+    {
+      id: "dambulla-cave-temple",
+      name: "Dambulla Cave Temple",
+      description:
+        "Visit the historic Buddhist cave temple near Dambulla, known for its cave shrines, Buddha statues and extensive religious paintings. It is a popular cultural attraction to combine with a visit to Sigiriya.",
+      image: "/images/dambulla-cave.jpeg",
+      category: "Religious Heritage",
+      link:
+        "https://www.google.com/maps/search/?api=1&query=Dambulla+Cave+Temple",
+    },
+  ],
+
+  activities: [
+    {
+      icon: Landmark,
+      title: "Historical Exploration",
+      description:
+        "Discover the ancient palace ruins, Lion's Paw entrance and archaeological features of Sigiriya",
+    },
+    {
+      icon: Footprints,
+      title: "Rock Climbing",
+      description:
+        "Climb Sigiriya Rock using the established visitor stairways and explore its summit",
+    },
+    {
+      icon: Camera,
+      title: "Photography",
+      description:
+        "Capture panoramic views of the rock fortress, gardens and surrounding countryside",
+    },
+    {
+      icon: Star,
+      title: "Sunrise Views",
+      description:
+        "Visit Pidurangala Rock early in the morning for beautiful views of Sigiriya",
+    },
+    {
+      icon: Trees,
+      title: "Nature Exploration",
+      description:
+        "Enjoy the tropical forests, ancient gardens and natural scenery around Sigiriya",
+    },
+    {
+      icon: Utensils,
+      title: "Local Food",
+      description:
+        "Try Sri Lankan rice and curry, traditional meals and refreshments at local restaurants",
+    },
+  ],
+
+  travel: {
+    mapImage: "/images/sigiriya-map.jpeg",
+    mapLink:
+      "https://www.google.com/maps/search/?api=1&query=Sigiriya+Sri+Lanka",
+
+    routes: [
+      {
+        icon: TrainFront,
+        title: "By Train",
+        description:
+          "There is no railway station directly at Sigiriya. Visitors can travel by train to a suitable nearby railway town and continue by road. Check railway connections and transport availability before departure.",
+      },
+      {
+        icon: Bus,
+        title: "By Bus",
+        description:
+          "Travel by bus to Dambulla and continue to Sigiriya using local bus services or a tuk-tuk. Bus connections and departure times may vary, so check the current schedule before travelling.",
+      },
+      {
+        icon: Compass,
+        title: "By Car",
+        description:
+          "Travel by road from Colombo, Kandy or Dambulla. Sigiriya is located near Dambulla in Matale District, and private vehicles, taxis and tuk-tuks can be used to reach the attraction.",
+      },
+    ],
+  },
+
+  tips: [
+    {
+      icon: ShieldCheck,
+      title: "What to Pack",
+      description:
+        "Bring comfortable walking shoes, drinking water, sun protection, light clothing and a hat for the climb",
+    },
+    {
+      icon: Landmark,
+      title: "Cultural Etiquette",
+      description:
+        "Dress modestly when visiting religious sites and follow the instructions of site staff",
+    },
+    {
+      icon: ShieldCheck,
+      title: "Safety Tips",
+      description:
+        "Start the climb early to avoid the midday heat, follow marked paths and take care on steep steps",
+    },
+    {
+      icon: Bus,
+      title: "Transport Advice",
+      description:
+        "Arrange transport between Sigiriya, Dambulla and nearby attractions in advance if you plan to visit several places in one day",
+    },
+  ],
+
+  cta: {
+    title: "Make Sigiriya part of your journey",
+    description:
+      "Discover Sri Lanka's ancient history, climb the famous Lion Rock and enjoy the remarkable landscapes of the Cultural Triangle.",
+    image: "/images/sigiriya-about.jpeg",
+  },
+},
 };
 
 export const destinationDetailFallback = {
@@ -841,7 +987,7 @@ export const relatedDestinationIds = {
 
   sigiriya: ["ella", "galle-fort" , "kandy"],
 
-  kandy: ["ella", "galle-fort" , "sigiriya"],
+  kandy: ["ella", "galle-fort" , "sigiri"],
 
   "galle-fort": ["ella",  "sigiriya" ,"kandy"],
 };
