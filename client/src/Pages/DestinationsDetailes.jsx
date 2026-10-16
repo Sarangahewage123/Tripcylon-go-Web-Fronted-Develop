@@ -1,6 +1,6 @@
 
 import { useEffect, useMemo, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
 
 import MainLayout from "../Components/layout/MainLayout";
 
@@ -47,27 +47,38 @@ function getDestination(slug) {
 
   return {
     ...destinationDetailFallback,
+
     id: slugify(existing.name),
     name: existing.name,
     province: existing.region || existing.province || "Sri Lanka",
+    country: existing.country || "Sri Lanka",
     category: existing.category || "Explore Sri Lanka",
+
     heroDescription:
       existing.description ||
       `Discover the beautiful landscapes, culture and experiences of ${existing.name}, Sri Lanka.`,
-    heroImage: existing.image || destinationDetailFallback.heroImage,
+
+    heroImage:
+      existing.image || destinationDetailFallback.heroImage,
+
     overview: {
       ...destinationDetailFallback.overview,
       title: `About ${existing.name}`,
       description:
         existing.description ||
         `Explore the attractions, local culture and scenery of ${existing.name}, Sri Lanka.`,
-      image: existing.image || destinationDetailFallback.overview.image,
+      image:
+        existing.image ||
+        destinationDetailFallback.overview.image,
     },
+
     cta: {
       ...destinationDetailFallback.cta,
       title: `Make ${existing.name} part of your journey`,
-      image: existing.image || destinationDetailFallback.cta.image,
+      image:
+        existing.image || destinationDetailFallback.cta.image,
     },
+
     travel: {
       ...destinationDetailFallback.travel,
       mapLink: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
@@ -87,12 +98,15 @@ export default function DestinationsDetailes() {
 
   const [favorites, setFavorites] = useState(() => {
     try {
-      return JSON.parse(localStorage.getItem("tripcylon-favorites") || "[]");
+      return JSON.parse(
+        localStorage.getItem("tripcylon-favorites") || "[]"
+      );
     } catch {
       return [];
     }
   });
 
+  // Save favorites whenever the list changes.
   useEffect(() => {
     localStorage.setItem(
       "tripcylon-favorites",
@@ -114,31 +128,39 @@ export default function DestinationsDetailes() {
     );
   }
 
+  // Find related destinations.
   const relatedDestinations = useMemo(() => {
     if (!destination) return [];
 
-    const preferredIds = relatedDestinationIds[destination.id] || [];
+    const preferredIds =
+      relatedDestinationIds[destination.id] || [];
 
     const preferred = preferredIds
       .map((id) => destinationDetails[id])
       .filter(Boolean);
 
+    const preferredIdSet = new Set(
+      preferred.map((related) => related.id)
+    );
+
     const remaining = destinationData
       .filter(
         (item) =>
           slugify(item.name) !== destination.id &&
-          !preferred.some((related) => related.id === slugify(item.name))
+          !preferredIdSet.has(slugify(item.name))
       )
       .map((item) => ({
         id: slugify(item.name),
         name: item.name,
         province: item.region || item.province || "Sri Lanka",
-        heroImage: item.image || destinationDetailFallback.heroImage,
+        heroImage:
+          item.image || destinationDetailFallback.heroImage,
       }));
 
     return [...preferred, ...remaining].slice(0, 4);
   }, [destination]);
 
+  // Destination not found page.
   if (!destination) {
     return (
       <MainLayout>
@@ -151,20 +173,22 @@ export default function DestinationsDetailes() {
             This destination may have been removed or the URL may be incorrect.
           </p>
 
-          <a
-            href="/destinations"
+          <Link
+            to="/destinations"
             className="mt-6 rounded-xl bg-emerald-800 px-5 py-3 text-sm font-semibold text-white hover:bg-emerald-700"
           >
             Explore Destinations
-          </a>
+          </Link>
         </section>
       </MainLayout>
     );
   }
 
+  // Destination details page.
   return (
     <MainLayout>
       <DestinationDetailsHero
+        key={destination.id}
         destination={destination}
         isFavorite={isFavorite}
         onToggleFavorite={handleToggleFavorite}
@@ -176,9 +200,13 @@ export default function DestinationsDetailes() {
         <DestinationOverview overview={destination.overview} />
 
         <div className="grid items-start gap-6 lg:grid-cols-[2fr_1fr]">
-          <DestinationAttractions attractions={destination.attractions} />
+          <DestinationAttractions
+            attractions={destination.attractions}
+          />
 
-          <DestinationActivities activities={destination.activities} />
+          <DestinationActivities
+            activities={destination.activities}
+          />
         </div>
 
         <div className="grid items-start gap-6 lg:grid-cols-[1.15fr_1fr]">

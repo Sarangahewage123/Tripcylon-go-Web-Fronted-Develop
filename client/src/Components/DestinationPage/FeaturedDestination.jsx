@@ -1,7 +1,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { MapPin, Star, ArrowRight, ChevronRight } from "lucide-react";
+import {
+  MapPin,
+  Star,
+  ArrowRight,
+  ChevronRight,
+} from "lucide-react";
 
 import {
   destinationsContent,
@@ -12,34 +17,27 @@ export default function FeaturedDestination() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [displayedIndex, setDisplayedIndex] = useState(0);
   const [isSliding, setIsSliding] = useState(false);
+
   const slideTimeout = useRef(null);
 
   const destination = featuredDestinations[activeIndex];
   const displayedDestination = featuredDestinations[displayedIndex];
   const { featured } = destinationsContent;
 
+  // Clear pending animation when the component unmounts.
   useEffect(() => {
     return () => clearTimeout(slideTimeout.current);
   }, []);
 
-  function handleNext() {
-    if (isSliding || featuredDestinations.length < 2) return;
-
-    const nextIndex = (displayedIndex + 1) % featuredDestinations.length;
-
-    setActiveIndex(nextIndex);
-    setIsSliding(true);
-
-    clearTimeout(slideTimeout.current);
-
-    slideTimeout.current = setTimeout(() => {
-      setDisplayedIndex(nextIndex);
-      setIsSliding(false);
-    }, 650);
-  }
-
-  function handleSelect(index) {
-    if (isSliding || index === displayedIndex) return;
+  // Change to the selected destination with an animation.
+  function goToDestination(index) {
+    if (
+      isSliding ||
+      index === displayedIndex ||
+      featuredDestinations.length < 2
+    ) {
+      return;
+    }
 
     setActiveIndex(index);
     setIsSliding(true);
@@ -52,10 +50,45 @@ export default function FeaturedDestination() {
     }, 650);
   }
 
+  // Automatically advance every 3 seconds.
+  useEffect(() => {
+    if (featuredDestinations.length < 2) return;
+
+    const autoplayInterval = setInterval(() => {
+      setActiveIndex((currentIndex) => {
+        const nextIndex =
+          (currentIndex + 1) % featuredDestinations.length;
+
+        setDisplayedIndex(nextIndex);
+        setIsSliding(false);
+
+        return nextIndex;
+      });
+    }, 3000);
+
+    return () => clearInterval(autoplayInterval);
+  }, []);
+
+  function handleNext() {
+    if (isSliding || featuredDestinations.length < 2) return;
+
+    const nextIndex =
+      (displayedIndex + 1) % featuredDestinations.length;
+
+    goToDestination(nextIndex);
+  }
+
+  function handleSelect(index) {
+    goToDestination(index);
+  }
+
+  if (!featuredDestinations.length) {
+    return null;
+  }
+
   return (
     <section className="mx-auto max-w-7xl px-5 pt-5 lg:px-8">
       <div className="grid overflow-hidden rounded-2xl border border-gray-100 bg-white/70 shadow-sm md:grid-cols-2">
-
         {/* Side-to-side image slideshow */}
         <div className="relative h-52 overflow-hidden sm:h-64 md:h-full md:min-h-[205px]">
           {isSliding && (
