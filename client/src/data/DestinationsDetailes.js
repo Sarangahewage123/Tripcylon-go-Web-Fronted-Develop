@@ -730,8 +730,8 @@ export const destinationDetails = {
   heroDescription:
     "Explore Sigiriya, an ancient rock fortress rising above the surrounding plains of Sri Lanka. Known as Lion Rock, Sigiriya features remarkable ancient ruins, landscaped water gardens, frescoes and impressive views from the summit. It is one of Sri Lanka's most famous historical and archaeological destinations.",
 
-  heroImage: "/images/sigiriya-hero-2",
-  image: "/images/sigiriya-hero-2",
+  heroImage: "/images/sigiriya-hero-2.jpeg",
+  image: "/images/sigiriya-hero-2.jpeg",
 
   gallery: [
     {
@@ -816,7 +816,7 @@ export const destinationDetails = {
       name: "Sigiriya Rock Fortress",
       description:
         "Climb the famous Lion Rock and explore the remains of an ancient royal palace, historic frescoes, landscaped terraces and the impressive Lion's Paw entrance. Enjoy panoramic views of the surrounding forests and countryside from the summit.",
-      image: "/images/sigiriya-rock.jpeg",
+      image: "/images/sigiriya-hero-2.jpeg",
       category: "Historical Heritage",
       link:
         "https://www.google.com/maps/search/?api=1&query=Sigiriya+Rock+Fortress",
@@ -826,7 +826,7 @@ export const destinationDetails = {
       name: "Pidurangala Rock",
       description:
         "Hike to the summit of Pidurangala Rock for spectacular views of Sigiriya and the surrounding landscape. The trail includes forest paths, historic religious remains and a final rocky climb.",
-      image: "/images/pidurangala.jpeg",
+      image: "/images/pidurangala.webp",
       category: "Nature & Adventure",
       link:
         "https://www.google.com/maps/search/?api=1&query=Pidurangala+Rock",
@@ -836,7 +836,7 @@ export const destinationDetails = {
       name: "Sigiriya Water Gardens",
       description:
         "Walk through the ancient landscaped gardens featuring pools, water channels, fountains and carefully planned garden spaces that demonstrate the engineering of the historic site.",
-      image: "/images/sigiriya-gardens.jpeg",
+      image: "/images/water-garden.jpeg",
       category: "Historical Gardens",
       link:
         "https://www.google.com/maps/search/?api=1&query=Sigiriya+Water+Gardens",
@@ -983,11 +983,11 @@ export const destinationDetailFallback = {
 };
 
 export const relatedDestinationIds = {
-  ella: ["sigiriya", "galle-fort" , "kandy"],
+  ella: ["sigiriya", "galle-fort" , "kandy" ,],
 
   sigiriya: ["ella", "galle-fort" , "kandy"],
 
-  kandy: ["ella", "galle-fort" , "sigiriya"],
+  kandy: ["ella", "galle-fort" , "sigiriya" , ],
 
-  "galle-fort": ["ella",  "sigiriya" ,"kandy"],
+  "galle-fort": ["ella",  "sigiriya" ,"kandy" , ],
 };
