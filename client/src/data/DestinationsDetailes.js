@@ -199,7 +199,7 @@ export const destinationDetails = {
       },
     ],
     travel: {
-      mapImage: "/images/ella3.webp",
+      mapImage: "/images/ella-map.jpeg",
       mapLink:
         "https://www.google.com/maps/search/?api=1&query=Ella+Sri+Lanka",
       routes: [
@@ -425,7 +425,7 @@ export const destinationDetails = {
     ],
 
     travel: {
-      mapImage: "/images/fort-lighthouse.jpeg",
+      mapImage: "/images/galle-fort-map.jpeg",
       mapLink:
         "https://www.google.com/maps/search/?api=1&query=Galle+Fort+Sri+Lanka",
 
@@ -659,7 +659,7 @@ export const destinationDetails = {
   ],
 
   travel: {
-    mapImage: "/images/kandy-map.jpeg",
+    mapImage: "/images/kandy-map2.jpeg",
     mapLink:
       "https://www.google.com/maps/search/?api=1&query=Kandy+Sri+Lanka",
 
@@ -730,24 +730,24 @@ export const destinationDetails = {
   heroDescription:
     "Explore Sigiriya, an ancient rock fortress rising above the surrounding plains of Sri Lanka. Known as Lion Rock, Sigiriya features remarkable ancient ruins, landscaped water gardens, frescoes and impressive views from the summit. It is one of Sri Lanka's most famous historical and archaeological destinations.",
 
-  heroImage: "/images/sigiriya-rock.jpeg",
-  image: "/images/sigiriya-rock.jpeg",
+  heroImage: "/images/sigiriya-hero-2",
+  image: "/images/sigiriya-hero-2",
 
   gallery: [
     {
-      image: "/images/sigiriya-rock.jpeg",
+      image: "/images/sigiriya-hero-2.jpeg",
       alt: "Sigiriya Rock Fortress rising above the surrounding landscape",
     },
     {
-      image: "/images/pidurangala.jpeg",
+      image: "/images/sigiriya-hero-3.jpeg",
       alt: "Pidurangala Rock overlooking Sigiriya",
     },
     {
-      image: "/images/sigiriya-gardens.jpeg",
-      alt: "Ancient landscaped water gardens at Sigiriya",
+      image: "/images/sigiriya-hero-1.jpeg",
+      alt: "Atraditionala dancers and Sigiriya",
     },
     {
-      image: "/images/sigiriya-view.jpeg",
+      image: "/images/sigiriya-hero-4.jpeg",
       alt: "Panoramic view of the forests and plains around Sigiriya",
     },
   ],
@@ -786,7 +786,7 @@ export const destinationDetails = {
     description:
       "Sigiriya is an ancient rock fortress and archaeological site in Sri Lanka's Central Province, near Dambulla. Rising approximately 200 metres above the surrounding landscape, the massive rock is famous for its fifth-century royal palace ruins, impressive water gardens, landscaped terraces, frescoes and the monumental Lion's Paw entrance. The site reflects the engineering, architecture and artistic achievements of ancient Sri Lanka. Sigiriya is recognised as a UNESCO World Heritage Site.",
 
-    image: "/images/sigiriya-about.jpeg",
+    image: "/images/sigiri-girls.jpg",
 
     features: [
       {
@@ -950,7 +950,7 @@ export const destinationDetails = {
     title: "Make Sigiriya part of your journey",
     description:
       "Discover Sri Lanka's ancient history, climb the famous Lion Rock and enjoy the remarkable landscapes of the Cultural Triangle.",
-    image: "/images/sigiriya-about.jpeg",
+    image: "/images/sigiriya-1.jpg",
   },
 },
 };
@@ -962,13 +962,13 @@ export const destinationDetailFallback = {
   country: "Sri Lanka",
   category: "Explore Sri Lanka",
   heroDescription: "Discover beautiful landscapes, culture and unforgettable experiences across Sri Lanka.",
-  heroImage: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=85",
+  heroImage: "",
   gallery: [],
   quickInfo: [],
   overview: {
     title: "About this destination",
     description: "Explore the scenery, culture and local experiences that make this destination special.",
-    image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1100&q=85",
+    image: "",
     features: [],
   },
   attractions: [],
@@ -978,7 +978,7 @@ export const destinationDetailFallback = {
   cta: {
     title: "Make this destination part of your journey",
     description: "Add this destination to your Sri Lanka travel plans.",
-    image: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=85",
+    image: "",
   },
 };
 
@@ -987,7 +987,7 @@ export const relatedDestinationIds = {
 
   sigiriya: ["ella", "galle-fort" , "kandy"],
 
-  kandy: ["ella", "galle-fort" , "sigiri"],
+  kandy: ["ella", "galle-fort" , "sigiriya"],
 
   "galle-fort": ["ella",  "sigiriya" ,"kandy"],
 };
