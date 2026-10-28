@@ -16,6 +16,9 @@ import {
   Bus,
   Footprints,
   Compass,
+  Waves,
+  Ship,
+  Wind,
 } from "lucide-react";
 
 export const detailPageContent = {
@@ -199,7 +202,7 @@ export const destinationDetails = {
       },
     ],
     travel: {
-      mapImage: "/images/ella3.webp",
+      mapImage: "/images/ella-map.jpeg",
       mapLink:
         "https://www.google.com/maps/search/?api=1&query=Ella+Sri+Lanka",
       routes: [
@@ -425,7 +428,7 @@ export const destinationDetails = {
     ],
 
     travel: {
-      mapImage: "/images/fort-lighthouse.jpeg",
+      mapImage: "/images/galle-fort-map.jpeg",
       mapLink:
         "https://www.google.com/maps/search/?api=1&query=Galle+Fort+Sri+Lanka",
 
@@ -659,7 +662,7 @@ export const destinationDetails = {
   ],
 
   travel: {
-    mapImage: "/images/kandy-map.jpeg",
+    mapImage: "/images/kandy-map2.jpeg",
     mapLink:
       "https://www.google.com/maps/search/?api=1&query=Kandy+Sri+Lanka",
 
@@ -721,92 +724,474 @@ export const destinationDetails = {
 },
 
 
-  sigiriya: {
-    id: "sigiriya",
-    name: "Sigiriya",
-    province: "Central Province",
-    country: "Sri Lanka",
-    category: "Culture & Heritage",
-    heroDescription:
-      "Discover the ancient rock fortress of Sigiriya, famous for its remarkable history, landscaped gardens and breathtaking views.",
-    heroImage:
-      "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1800&q=85",
-    gallery: [
-      {
-        image:
-          "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1000&q=85",
-        alt: "Historic architecture",
-      },
-    ],
-    quickInfo: [
-      { icon: CalendarDays, title: "Best time to visit", value: "May – Sep", note: "Plan around the weather" },
-      { icon: Clock3, title: "Suggested duration", value: "1 – 2 days", note: "Explore the area" },
-      { icon: CloudSun, title: "Climate", value: "24°C – 32°C", note: "Warm and tropical" },
-      {
-        icon: MapPin,
-        title: "Location",
-        value: "Central Province",
-        note: "View on map",
-        link: "https://www.google.com/maps/search/?api=1&query=Sigiriya+Sri+Lanka",
-      },
-    ],
-    overview: {
-      title: "About Sigiriya",
-      description:
-        "Sigiriya is one of Sri Lanka's most celebrated heritage destinations. Its monumental rock, ancient remains and surrounding gardens offer a memorable experience for history lovers and curious travellers.",
-      image:
-        "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1100&q=85",
-      features: [
-        { icon: Leaf, title: "Natural Beauty", description: "Gardens and tropical scenery" },
-        { icon: Landmark, title: "Cultural Significance", description: "Ancient royal history" },
-        { icon: Star, title: "What Makes It Special", description: "An iconic rock fortress" },
-      ],
+"mirissa": {
+  id: "mirissa",
+  name: "Mirissa",
+  province: "Southern Province",
+  country: "Sri Lanka",
+  category: "Beaches & Coastal",
+
+  heroDescription:
+    "Discover Mirissa, a beautiful coastal town on Sri Lanka's southern coast. Famous for its golden sandy beach, turquoise waters, whale-watching excursions, surfing opportunities and picturesque Coconut Tree Hill, Mirissa is a popular destination for beach lovers and ocean adventures.",
+
+  heroImage: "/images/mirissa.jpeg",
+  image: "/images/mirissa.jpeg",
+
+  gallery: [
+    {
+      image: "/images/mirissa.jpeg",
+      alt: "Golden sandy beach and turquoise sea in Mirissa",
     },
-    attractions: [
+    {
+      image: "/images/mirissa-beach.jpeg",
+      alt: "Mirissa Beach with palm trees and coastal scenery",
+    },
+    {
+      image: "/images/mirissa-sunset.jpeg",
+      alt: "sunset overlooking the Indian Ocean at Coconut Tree Hill",
+    },
+    {
+      image: "/images/parrot-rock.jpeg",
+      alt: "Rocky coastal scenery near Mirissa Beach",
+    },
+  ],
+
+  quickInfo: [
+    {
+      icon: CalendarDays,
+      title: "Best time to visit",
+      value: "Nov – Apr",
+      note: "Generally favourable for southern-coast beach activities",
+    },
+    {
+      icon: Clock3,
+      title: "Suggested duration",
+      value: "2 – 3 days",
+      note: "Enjoy the beach, coastal scenery and nearby attractions",
+    },
+    {
+      icon: CloudSun,
+      title: "Climate",
+      value: "Tropical coastal",
+      note: "Warm and humid throughout the year",
+    },
+    {
+      icon: MapPin,
+      title: "Location",
+      value: "Matara District",
+      note: "View on map",
+      link:
+        "https://www.google.com/maps/search/?api=1&query=Mirissa+Sri+Lanka",
+    },
+  ],
+
+  overview: {
+    title: "About Mirissa",
+    description:
+      "Mirissa is a popular beach town in Matara District, Southern Province, Sri Lanka. Its crescent-shaped beach, palm-lined coastline and clear ocean waters attract visitors throughout the year. The area is well known for seasonal whale-watching excursions, surfing, swimming when sea conditions are safe, and relaxing by the beach. Nearby highlights include Coconut Tree Hill and Parrot Rock. Mirissa is also a convenient base for exploring other destinations along Sri Lanka's southern coast.",
+
+    image: "/images/mirissa-view.jpeg",
+
+    features: [
       {
-        id: "sigiriya-rock",
-        name: "Sigiriya Rock Fortress",
-        description: "Climb the famous rock and explore the remains of an ancient royal complex.",
-        image: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=900&q=85",
-        category: "Heritage",
-        link: "https://www.google.com/maps/search/?api=1&query=Sigiriya+Rock+Fortress",
+        icon: Waves,
+        title: "Beach & Ocean",
+        description:
+          "Relax on the sandy beach, enjoy coastal scenery and explore the Indian Ocean",
       },
       {
-        id: "pidurangala",
-        name: "Pidurangala Rock",
-        description: "Enjoy panoramic views across the landscape towards Sigiriya Rock.",
-        image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=85",
-        category: "Nature",
-        link: "https://www.google.com/maps/search/?api=1&query=Pidurangala+Rock",
+        icon: Leaf,
+        title: "Tropical Beauty",
+        description:
+          "Discover palm-lined shores, scenic viewpoints and beautiful coastal landscapes",
+      },
+      {
+        icon: Star,
+        title: "What Makes It Special",
+        description:
+          "A lively southern beach destination known for ocean experiences and sunsets",
       },
     ],
-    activities: [
-      { icon: Footprints, title: "Rock Climbing", description: "Explore the famous rock summit" },
-      { icon: Camera, title: "Photography", description: "Capture ancient landmarks and views" },
-      { icon: Landmark, title: "Heritage Tours", description: "Learn about Sri Lankan history" },
-      { icon: Leaf, title: "Nature Walks", description: "Explore gardens and countryside" },
-    ],
-    travel: {
-      mapImage: "",
-      mapLink: "https://www.google.com/maps/search/?api=1&query=Sigiriya+Sri+Lanka",
-      routes: [
-        { icon: Bus, title: "By Bus", description: "Travel via Dambulla" },
-        { icon: Compass, title: "By Car", description: "Road access from major cities" },
-        { icon: TrainFront, title: "By Train", description: "Train to a nearby town, then transfer" },
-      ],
-    },
-    tips: [
-      { icon: ShieldCheck, title: "What to Pack", description: "Water, sun protection and comfortable shoes" },
-      { icon: Landmark, title: "Local Customs", description: "Respect cultural and archaeological sites" },
-      { icon: ShieldCheck, title: "Safety Tips", description: "Follow marked paths and local guidance" },
-      { icon: Bus, title: "Transport Advice", description: "Arrange local transport ahead of time" },
-    ],
-    cta: {
-      title: "Make Sigiriya part of your journey",
-      description: "Add this heritage destination to your Sri Lanka itinerary.",
-      image: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1000&q=85",
-    },
   },
+
+  attractions: [
+    {
+      id: "mirissa-beach",
+      name: "Mirissa Beach",
+      description:
+        "Enjoy the town's famous sandy beach, relax beside the Indian Ocean and explore the nearby cafés and coastal restaurants. Swimming and surfing conditions depend on the season, waves and currents, so follow local safety advice.",
+      image: "/images/mirissa-beach.jpeg",
+      category: "Beach",
+      link:
+        "https://www.google.com/maps/search/?api=1&query=Mirissa+Beach+Sri+Lanka",
+    },
+    {
+      id: "coconut-tree-hill",
+      name: "Coconut Tree Hill",
+      description:
+        "Visit this picturesque coastal viewpoint known for its rows of coconut palms overlooking the ocean. It is a popular place for photography and enjoying views of the southern coastline.",
+      image: "/images/coconut-tree-hill.jpeg",
+      category: "Scenic Viewpoint",
+      link:
+        "https://www.google.com/maps/search/?api=1&query=Coconut+Tree+Hill+Mirissa",
+    },
+    {
+      id: "parrot-rock",
+      name: "Parrot Rock",
+      description:
+        "Explore the small rocky outcrop near Mirissa Beach for elevated coastal views. Access can depend on tides, waves and sea conditions, so take care and avoid crossing when conditions are unsafe.",
+      image: "/images/parrot-rock.jpeg",
+      category: "Nature & Viewpoint",
+      link:
+        "https://www.google.com/maps/search/?api=1&query=Parrot+Rock+Mirissa",
+    },
+    {
+      id: "whale-watching-mirissa",
+      name: "Whale Watching",
+      description:
+        "Join a responsible, licensed boat excursion during the suitable season to look for blue whales and other marine wildlife in the waters off the southern coast. Sightings are not guaranteed, and operators should follow responsible wildlife-viewing practices.",
+      image: "/images/whale-watch.jpeg",
+      category: "Ocean Adventure",
+      link:
+        "https://www.google.com/maps/search/?api=1&query=Whale+Watching+Mirissa",
+    },
+  ],
+
+  activities: [
+    {
+      icon: Waves,
+      title: "Beach Relaxation",
+      description:
+        "Spend time on the sandy beach and enjoy the tropical coastal atmosphere",
+    },
+    {
+      icon: Ship,
+      title: "Whale Watching",
+      description:
+        "Look for whales and other marine wildlife on a seasonal boat excursion",
+    },
+    {
+      icon: Camera,
+      title: "Coastal Photography",
+      description:
+        "Capture ocean views, palm trees, colourful sunsets and scenic beaches",
+    },
+    {
+      icon: Wind,
+      title: "Surfing",
+      description:
+        "Enjoy surfing when seasonal waves and local sea conditions are suitable",
+    },
+    {
+      icon: Footprints,
+      title: "Coastal Walks",
+      description:
+        "Explore the shoreline and visit nearby scenic viewpoints",
+    },
+    {
+      icon: Utensils,
+      title: "Local Food",
+      description:
+        "Try Sri Lankan rice and curry, fresh seafood and local tropical fruit",
+    },
+  ],
+
+  travel: {
+    mapImage: "/images/mirissa-map.jpeg",
+    mapLink:
+      "https://www.google.com/maps/search/?api=1&query=Mirissa+Sri+Lanka",
+
+    routes: [
+      {
+        icon: TrainFront,
+        title: "By Train",
+        description:
+          "Travel on the coastal railway to Weligama Railway Station, then continue to Mirissa by tuk-tuk, taxi or other local transport. Check current train schedules before travelling.",
+      },
+      {
+        icon: Bus,
+        title: "By Bus",
+        description:
+          "Use southern-coast bus services connecting Mirissa with Matara, Galle and other towns. Routes and departure times vary, so check the latest local timetable.",
+      },
+      {
+        icon: Compass,
+        title: "By Car",
+        description:
+          "Travel by road from Colombo or other southern destinations. The Southern Expressway can help with part of the journey, followed by local roads to Mirissa.",
+      },
+    ],
+  },
+
+  tips: [
+    {
+      icon: ShieldCheck,
+      title: "What to Pack",
+      description:
+        "Bring light clothing, sunscreen, a hat, swimwear, drinking water and comfortable footwear",
+    },
+    {
+      icon: Waves,
+      title: "Ocean Safety",
+      description:
+        "Check local sea conditions before swimming or surfing and follow lifeguard advice. Waves and currents can be dangerous.",
+    },
+    {
+      icon: ShieldCheck,
+      title: "Responsible Whale Watching",
+      description:
+        "Choose responsible operators who maintain appropriate distances from marine wildlife and follow local regulations",
+    },
+    {
+      icon: Bus,
+      title: "Transport Advice",
+      description:
+        "Use local tuk-tuks, buses or taxis to visit nearby beaches and coastal attractions. Confirm fares before travelling.",
+    },
+  ],
+
+  cta: {
+    title: "Make Mirissa part of your journey",
+    description:
+      "Experience Sri Lanka's southern coastline, relax on golden beaches and discover the beauty of the Indian Ocean in Mirissa.",
+    image: "/images/mirissa3.jpeg",
+  },
+},
+
+
+"sigiriya": {
+  id: "sigiriya",
+  name: "Sigiriya",
+  province: "Central Province",
+  country: "Sri Lanka",
+  category: "Culture & Heritage",
+
+  heroDescription:
+    "Explore Sigiriya, an ancient rock fortress rising above the surrounding plains of Sri Lanka. Known as Lion Rock, Sigiriya features remarkable ancient ruins, landscaped water gardens, frescoes and impressive views from the summit. It is one of Sri Lanka's most famous historical and archaeological destinations.",
+
+  heroImage: "/images/sigiriya-hero-2.jpeg",
+  image: "/images/sigiriya-hero-2.jpeg",
+
+  gallery: [
+    {
+      image: "/images/sigiriya-hero-2.jpeg",
+      alt: "Sigiriya Rock Fortress rising above the surrounding landscape",
+    },
+    {
+      image: "/images/sigiriya-hero-3.jpeg",
+      alt: "Pidurangala Rock overlooking Sigiriya",
+    },
+    {
+      image: "/images/sigiriya-hero-1.jpeg",
+      alt: "Atraditionala dancers and Sigiriya",
+    },
+    {
+      image: "/images/sigiriya-hero-4.jpeg",
+      alt: "Panoramic view of the forests and plains around Sigiriya",
+    },
+  ],
+
+  quickInfo: [
+    {
+      icon: CalendarDays,
+      title: "Best time to visit",
+      value: "Jan – Apr",
+      note: "Often a good period for sightseeing and climbing",
+    },
+    {
+      icon: Clock3,
+      title: "Suggested duration",
+      value: "1 – 2 days",
+      note: "Explore the fortress and nearby attractions",
+    },
+    {
+      icon: CloudSun,
+      title: "Climate",
+      value: "Tropical",
+      note: "Warm weather throughout the year",
+    },
+    {
+      icon: MapPin,
+      title: "Location",
+      value: "Matale District",
+      note: "View on map",
+      link:
+        "https://www.google.com/maps/search/?api=1&query=Sigiriya+Sri+Lanka",
+    },
+  ],
+
+  overview: {
+    title: "About Sigiriya",
+    description:
+      "Sigiriya is an ancient rock fortress and archaeological site in Sri Lanka's Central Province, near Dambulla. Rising approximately 200 metres above the surrounding landscape, the massive rock is famous for its fifth-century royal palace ruins, impressive water gardens, landscaped terraces, frescoes and the monumental Lion's Paw entrance. The site reflects the engineering, architecture and artistic achievements of ancient Sri Lanka. Sigiriya is recognised as a UNESCO World Heritage Site.",
+
+    image: "/images/sigiri-girls.jpg",
+
+    features: [
+      {
+        icon: Landmark,
+        title: "Historical Heritage",
+        description:
+          "Explore ancient palace ruins, rock fortifications and historic frescoes",
+      },
+      {
+        icon: Leaf,
+        title: "Natural Beauty",
+        description:
+          "Discover tropical forests, landscaped gardens and surrounding countryside",
+      },
+      {
+        icon: Star,
+        title: "What Makes It Special",
+        description:
+          "A remarkable ancient fortress built on a towering natural rock",
+      },
+    ],
+  },
+
+  attractions: [
+    {
+      id: "sigiriya-rock-fortress",
+      name: "Sigiriya Rock Fortress",
+      description:
+        "Climb the famous Lion Rock and explore the remains of an ancient royal palace, historic frescoes, landscaped terraces and the impressive Lion's Paw entrance. Enjoy panoramic views of the surrounding forests and countryside from the summit.",
+      image: "/images/sigiriya-hero-2.jpeg",
+      category: "Historical Heritage",
+      link:
+        "https://www.google.com/maps/search/?api=1&query=Sigiriya+Rock+Fortress",
+    },
+    {
+      id: "pidurangala-rock",
+      name: "Pidurangala Rock",
+      description:
+        "Hike to the summit of Pidurangala Rock for spectacular views of Sigiriya and the surrounding landscape. The trail includes forest paths, historic religious remains and a final rocky climb.",
+      image: "/images/pidurangala.webp",
+      category: "Nature & Adventure",
+      link:
+        "https://www.google.com/maps/search/?api=1&query=Pidurangala+Rock",
+    },
+    {
+      id: "sigiriya-water-gardens",
+      name: "Sigiriya Water Gardens",
+      description:
+        "Walk through the ancient landscaped gardens featuring pools, water channels, fountains and carefully planned garden spaces that demonstrate the engineering of the historic site.",
+      image: "/images/water-garden.jpeg",
+      category: "Historical Gardens",
+      link:
+        "https://www.google.com/maps/search/?api=1&query=Sigiriya+Water+Gardens",
+    },
+    {
+      id: "dambulla-cave-temple",
+      name: "Dambulla Cave Temple",
+      description:
+        "Visit the historic Buddhist cave temple near Dambulla, known for its cave shrines, Buddha statues and extensive religious paintings. It is a popular cultural attraction to combine with a visit to Sigiriya.",
+      image: "/images/dambulla-cave.jpeg",
+      category: "Religious Heritage",
+      link:
+        "https://www.google.com/maps/search/?api=1&query=Dambulla+Cave+Temple",
+    },
+  ],
+
+  activities: [
+    {
+      icon: Landmark,
+      title: "Historical Exploration",
+      description:
+        "Discover the ancient palace ruins, Lion's Paw entrance and archaeological features of Sigiriya",
+    },
+    {
+      icon: Footprints,
+      title: "Rock Climbing",
+      description:
+        "Climb Sigiriya Rock using the established visitor stairways and explore its summit",
+    },
+    {
+      icon: Camera,
+      title: "Photography",
+      description:
+        "Capture panoramic views of the rock fortress, gardens and surrounding countryside",
+    },
+    {
+      icon: Star,
+      title: "Sunrise Views",
+      description:
+        "Visit Pidurangala Rock early in the morning for beautiful views of Sigiriya",
+    },
+    {
+      icon: Trees,
+      title: "Nature Exploration",
+      description:
+        "Enjoy the tropical forests, ancient gardens and natural scenery around Sigiriya",
+    },
+    {
+      icon: Utensils,
+      title: "Local Food",
+      description:
+        "Try Sri Lankan rice and curry, traditional meals and refreshments at local restaurants",
+    },
+  ],
+
+  travel: {
+    mapImage: "/images/sigiriya-map.jpeg",
+    mapLink:
+      "https://www.google.com/maps/search/?api=1&query=Sigiriya+Sri+Lanka",
+
+    routes: [
+      {
+        icon: TrainFront,
+        title: "By Train",
+        description:
+          "There is no railway station directly at Sigiriya. Visitors can travel by train to a suitable nearby railway town and continue by road. Check railway connections and transport availability before departure.",
+      },
+      {
+        icon: Bus,
+        title: "By Bus",
+        description:
+          "Travel by bus to Dambulla and continue to Sigiriya using local bus services or a tuk-tuk. Bus connections and departure times may vary, so check the current schedule before travelling.",
+      },
+      {
+        icon: Compass,
+        title: "By Car",
+        description:
+          "Travel by road from Colombo, Kandy or Dambulla. Sigiriya is located near Dambulla in Matale District, and private vehicles, taxis and tuk-tuks can be used to reach the attraction.",
+      },
+    ],
+  },
+
+  tips: [
+    {
+      icon: ShieldCheck,
+      title: "What to Pack",
+      description:
+        "Bring comfortable walking shoes, drinking water, sun protection, light clothing and a hat for the climb",
+    },
+    {
+      icon: Landmark,
+      title: "Cultural Etiquette",
+      description:
+        "Dress modestly when visiting religious sites and follow the instructions of site staff",
+    },
+    {
+      icon: ShieldCheck,
+      title: "Safety Tips",
+      description:
+        "Start the climb early to avoid the midday heat, follow marked paths and take care on steep steps",
+    },
+    {
+      icon: Bus,
+      title: "Transport Advice",
+      description:
+        "Arrange transport between Sigiriya, Dambulla and nearby attractions in advance if you plan to visit several places in one day",
+    },
+  ],
+
+  cta: {
+    title: "Make Sigiriya part of your journey",
+    description:
+      "Discover Sri Lanka's ancient history, climb the famous Lion Rock and enjoy the remarkable landscapes of the Cultural Triangle.",
+    image: "/images/sigiriya-1.jpg",
+  },
+},
 };
 
 export const destinationDetailFallback = {
@@ -816,13 +1201,13 @@ export const destinationDetailFallback = {
   country: "Sri Lanka",
   category: "Explore Sri Lanka",
   heroDescription: "Discover beautiful landscapes, culture and unforgettable experiences across Sri Lanka.",
-  heroImage: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=85",
+  heroImage: "",
   gallery: [],
   quickInfo: [],
   overview: {
     title: "About this destination",
     description: "Explore the scenery, culture and local experiences that make this destination special.",
-    image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1100&q=85",
+    image: "",
     features: [],
   },
   attractions: [],
@@ -832,16 +1217,18 @@ export const destinationDetailFallback = {
   cta: {
     title: "Make this destination part of your journey",
     description: "Add this destination to your Sri Lanka travel plans.",
-    image: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=85",
+    image: "",
   },
 };
 
 export const relatedDestinationIds = {
-  ella: ["sigiriya", "galle-fort" , "kandy"],
+  ella: ["sigiriya", "galle-fort" , "kandy","mirissa"],
 
-  sigiriya: ["ella", "galle-fort" , "kandy"],
+  sigiriya: ["ella", "galle-fort" , "kandy","mirissa"],
 
-  kandy: ["ella", "galle-fort" , "sigiriya"],
+  kandy: ["ella", "galle-fort" , "sigiriya","mirissa"],
 
-  "galle-fort": ["ella",  "sigiriya" ,"kandy"],
+  mirissa: ["ella", "galle-fort" , "sigiriya","kandy"],
+
+  "galle-fort": ["ella",  "sigiriya" ,"kandy","mirissa"],
 };
