@@ -283,7 +283,7 @@ export const footerNavigation = {
   quickLinks: [
     { label: "Home", to: "Home-page" },
     { label: "Destinations", to: "/destinations" },
-    { label: "Experiences", to: "/activities" },
+    { label: "Experiences", to: "/experiences" },
     { label: "Trip Planner", to: "/trip-planner" },
     { label: "Travel Guides", to: "/travel-guides" },
   ],
