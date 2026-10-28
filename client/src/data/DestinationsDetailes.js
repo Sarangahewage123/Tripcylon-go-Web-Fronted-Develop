@@ -16,6 +16,9 @@ import {
   Bus,
   Footprints,
   Compass,
+  Waves,
+  Ship,
+  Wind,
 } from "lucide-react";
 
 export const detailPageContent = {
@@ -720,6 +723,242 @@ export const destinationDetails = {
   },
 },
 
+
+"mirissa": {
+  id: "mirissa",
+  name: "Mirissa",
+  province: "Southern Province",
+  country: "Sri Lanka",
+  category: "Beaches & Coastal",
+
+  heroDescription:
+    "Discover Mirissa, a beautiful coastal town on Sri Lanka's southern coast. Famous for its golden sandy beach, turquoise waters, whale-watching excursions, surfing opportunities and picturesque Coconut Tree Hill, Mirissa is a popular destination for beach lovers and ocean adventures.",
+
+  heroImage: "/images/mirissa.jpeg",
+  image: "/images/mirissa.jpeg",
+
+  gallery: [
+    {
+      image: "/images/mirissa.jpeg",
+      alt: "Golden sandy beach and turquoise sea in Mirissa",
+    },
+    {
+      image: "/images/mirissa-beach.jpeg",
+      alt: "Mirissa Beach with palm trees and coastal scenery",
+    },
+    {
+      image: "/images/mirissa-sunset.jpeg",
+      alt: "sunset overlooking the Indian Ocean at Coconut Tree Hill",
+    },
+    {
+      image: "/images/parrot-rock.jpeg",
+      alt: "Rocky coastal scenery near Mirissa Beach",
+    },
+  ],
+
+  quickInfo: [
+    {
+      icon: CalendarDays,
+      title: "Best time to visit",
+      value: "Nov – Apr",
+      note: "Generally favourable for southern-coast beach activities",
+    },
+    {
+      icon: Clock3,
+      title: "Suggested duration",
+      value: "2 – 3 days",
+      note: "Enjoy the beach, coastal scenery and nearby attractions",
+    },
+    {
+      icon: CloudSun,
+      title: "Climate",
+      value: "Tropical coastal",
+      note: "Warm and humid throughout the year",
+    },
+    {
+      icon: MapPin,
+      title: "Location",
+      value: "Matara District",
+      note: "View on map",
+      link:
+        "https://www.google.com/maps/search/?api=1&query=Mirissa+Sri+Lanka",
+    },
+  ],
+
+  overview: {
+    title: "About Mirissa",
+    description:
+      "Mirissa is a popular beach town in Matara District, Southern Province, Sri Lanka. Its crescent-shaped beach, palm-lined coastline and clear ocean waters attract visitors throughout the year. The area is well known for seasonal whale-watching excursions, surfing, swimming when sea conditions are safe, and relaxing by the beach. Nearby highlights include Coconut Tree Hill and Parrot Rock. Mirissa is also a convenient base for exploring other destinations along Sri Lanka's southern coast.",
+
+    image: "/images/mirissa-view.jpeg",
+
+    features: [
+      {
+        icon: Waves,
+        title: "Beach & Ocean",
+        description:
+          "Relax on the sandy beach, enjoy coastal scenery and explore the Indian Ocean",
+      },
+      {
+        icon: Leaf,
+        title: "Tropical Beauty",
+        description:
+          "Discover palm-lined shores, scenic viewpoints and beautiful coastal landscapes",
+      },
+      {
+        icon: Star,
+        title: "What Makes It Special",
+        description:
+          "A lively southern beach destination known for ocean experiences and sunsets",
+      },
+    ],
+  },
+
+  attractions: [
+    {
+      id: "mirissa-beach",
+      name: "Mirissa Beach",
+      description:
+        "Enjoy the town's famous sandy beach, relax beside the Indian Ocean and explore the nearby cafés and coastal restaurants. Swimming and surfing conditions depend on the season, waves and currents, so follow local safety advice.",
+      image: "/images/mirissa-beach.jpeg",
+      category: "Beach",
+      link:
+        "https://www.google.com/maps/search/?api=1&query=Mirissa+Beach+Sri+Lanka",
+    },
+    {
+      id: "coconut-tree-hill",
+      name: "Coconut Tree Hill",
+      description:
+        "Visit this picturesque coastal viewpoint known for its rows of coconut palms overlooking the ocean. It is a popular place for photography and enjoying views of the southern coastline.",
+      image: "/images/coconut-tree-hill.jpeg",
+      category: "Scenic Viewpoint",
+      link:
+        "https://www.google.com/maps/search/?api=1&query=Coconut+Tree+Hill+Mirissa",
+    },
+    {
+      id: "parrot-rock",
+      name: "Parrot Rock",
+      description:
+        "Explore the small rocky outcrop near Mirissa Beach for elevated coastal views. Access can depend on tides, waves and sea conditions, so take care and avoid crossing when conditions are unsafe.",
+      image: "/images/parrot-rock.jpeg",
+      category: "Nature & Viewpoint",
+      link:
+        "https://www.google.com/maps/search/?api=1&query=Parrot+Rock+Mirissa",
+    },
+    {
+      id: "whale-watching-mirissa",
+      name: "Whale Watching",
+      description:
+        "Join a responsible, licensed boat excursion during the suitable season to look for blue whales and other marine wildlife in the waters off the southern coast. Sightings are not guaranteed, and operators should follow responsible wildlife-viewing practices.",
+      image: "/images/whale-watch.jpeg",
+      category: "Ocean Adventure",
+      link:
+        "https://www.google.com/maps/search/?api=1&query=Whale+Watching+Mirissa",
+    },
+  ],
+
+  activities: [
+    {
+      icon: Waves,
+      title: "Beach Relaxation",
+      description:
+        "Spend time on the sandy beach and enjoy the tropical coastal atmosphere",
+    },
+    {
+      icon: Ship,
+      title: "Whale Watching",
+      description:
+        "Look for whales and other marine wildlife on a seasonal boat excursion",
+    },
+    {
+      icon: Camera,
+      title: "Coastal Photography",
+      description:
+        "Capture ocean views, palm trees, colourful sunsets and scenic beaches",
+    },
+    {
+      icon: Wind,
+      title: "Surfing",
+      description:
+        "Enjoy surfing when seasonal waves and local sea conditions are suitable",
+    },
+    {
+      icon: Footprints,
+      title: "Coastal Walks",
+      description:
+        "Explore the shoreline and visit nearby scenic viewpoints",
+    },
+    {
+      icon: Utensils,
+      title: "Local Food",
+      description:
+        "Try Sri Lankan rice and curry, fresh seafood and local tropical fruit",
+    },
+  ],
+
+  travel: {
+    mapImage: "/images/mirissa-map.jpeg",
+    mapLink:
+      "https://www.google.com/maps/search/?api=1&query=Mirissa+Sri+Lanka",
+
+    routes: [
+      {
+        icon: TrainFront,
+        title: "By Train",
+        description:
+          "Travel on the coastal railway to Weligama Railway Station, then continue to Mirissa by tuk-tuk, taxi or other local transport. Check current train schedules before travelling.",
+      },
+      {
+        icon: Bus,
+        title: "By Bus",
+        description:
+          "Use southern-coast bus services connecting Mirissa with Matara, Galle and other towns. Routes and departure times vary, so check the latest local timetable.",
+      },
+      {
+        icon: Compass,
+        title: "By Car",
+        description:
+          "Travel by road from Colombo or other southern destinations. The Southern Expressway can help with part of the journey, followed by local roads to Mirissa.",
+      },
+    ],
+  },
+
+  tips: [
+    {
+      icon: ShieldCheck,
+      title: "What to Pack",
+      description:
+        "Bring light clothing, sunscreen, a hat, swimwear, drinking water and comfortable footwear",
+    },
+    {
+      icon: Waves,
+      title: "Ocean Safety",
+      description:
+        "Check local sea conditions before swimming or surfing and follow lifeguard advice. Waves and currents can be dangerous.",
+    },
+    {
+      icon: ShieldCheck,
+      title: "Responsible Whale Watching",
+      description:
+        "Choose responsible operators who maintain appropriate distances from marine wildlife and follow local regulations",
+    },
+    {
+      icon: Bus,
+      title: "Transport Advice",
+      description:
+        "Use local tuk-tuks, buses or taxis to visit nearby beaches and coastal attractions. Confirm fares before travelling.",
+    },
+  ],
+
+  cta: {
+    title: "Make Mirissa part of your journey",
+    description:
+      "Experience Sri Lanka's southern coastline, relax on golden beaches and discover the beauty of the Indian Ocean in Mirissa.",
+    image: "/images/mirissa3.jpeg",
+  },
+},
+
+
 "sigiriya": {
   id: "sigiriya",
   name: "Sigiriya",
@@ -983,11 +1222,13 @@ export const destinationDetailFallback = {
 };
 
 export const relatedDestinationIds = {
-  ella: ["sigiriya", "galle-fort" , "kandy" ,],
+  ella: ["sigiriya", "galle-fort" , "kandy","mirissa"],
 
-  sigiriya: ["ella", "galle-fort" , "kandy"],
+  sigiriya: ["ella", "galle-fort" , "kandy","mirissa"],
 
-  kandy: ["ella", "galle-fort" , "sigiriya" , ],
+  kandy: ["ella", "galle-fort" , "sigiriya","mirissa"],
 
-  "galle-fort": ["ella",  "sigiriya" ,"kandy" , ],
+  mirissa: ["ella", "galle-fort" , "sigiriya","kandy"],
+
+  "galle-fort": ["ella",  "sigiriya" ,"kandy","mirissa"],
 };
