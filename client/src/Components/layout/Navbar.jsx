@@ -7,7 +7,7 @@ import Navlogo from "../../assets/Navlogo.png";
 const links = [
   { label: "Home", to: "/" },
   { label: "Destinations", to: "/destinations" },
-  { label: "Experiences", to: "/activities" },
+  { label: "Experiences", to: "/experiences" },
   { label: "Trip Planner", to: "/trip-planner" },
   { label: "Travel Guides", to: "/travel-guides" },
 ];

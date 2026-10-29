@@ -4,6 +4,7 @@ import { Routes, Route } from "react-router-dom";
 import HomePage from "../Pages/HomePage";
 import Destinations from "../Pages/Destinations";
 import DestinationsDetailes from "../Pages/DestinationsDetailes";
+import Experiences from "../Pages/Experiences";
 
 function NotFoundPage() {
   return (
@@ -29,19 +30,17 @@ function NotFoundPage() {
 export default function AppRoutes() {
   return (
     <Routes>
-      {/* Home Page */}
       <Route path="/" element={<HomePage />} />
 
-      {/* Destinations Listing Page */}
       <Route path="/destinations" element={<Destinations />} />
 
-      {/* Dynamic Destination Details Page */}
       <Route
         path="/destinations/:destinationId"
         element={<DestinationsDetailes />}
       />
 
-      {/* 404 Page */}
+      <Route path="/experiences" element={<Experiences />} />
+
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );
