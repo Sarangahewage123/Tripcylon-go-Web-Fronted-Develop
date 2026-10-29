@@ -1,6 +1,6 @@
 
 import { Link } from "react-router-dom";
-import { ArrowRight, MapPin, Clock, Wallet, Heart } from "lucide-react";
+import { ArrowRight, MapPin, Clock, Heart } from "lucide-react";
 import { experiencesContent } from "../../data/Experiences";
 
 export default function ExperienceCard({
@@ -10,8 +10,15 @@ export default function ExperienceCard({
 }) {
   const Icon = experience.icon;
 
+  const formatLKR = (price) =>
+    typeof price === "number"
+      ? price.toLocaleString("en-LK")
+      : "N/A";
+
   return (
     <article className="group overflow-hidden rounded-xl border border-gray-100 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+
+      {/* experience image */}
       <div className="relative h-32 overflow-hidden sm:h-28 lg:h-28">
         <img
           src={experience.image}
@@ -40,6 +47,7 @@ export default function ExperienceCard({
         </button>
       </div>
 
+      {/* experience details */}
       <div className="p-3">
         <h3 className="line-clamp-2 min-h-10 text-sm font-bold text-emerald-950">
           {experience.title}
@@ -47,23 +55,41 @@ export default function ExperienceCard({
 
         <p className="mt-1 flex items-center gap-1.5 text-[11px] text-gray-500">
           <MapPin size={13} className="shrink-0 text-emerald-800" />
-          <span>{experience.location}, {experience.region}</span>
+          <span>
+            {experience.location}, {experience.region}
+          </span>
         </p>
 
-        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-[10px] text-gray-600">
-          <span className="inline-flex items-center gap-1.5">
-            <Clock size={13} className="text-emerald-800" />
-            {experience.duration}
-          </span>
-
-          <span className="inline-flex items-center gap-1.5">
-            <Wallet size={13} className="text-emerald-800" />
-            {experiencesContent.labels.estimatedPrice}{" "}
-            {experiencesContent.labels.currency}{experience.price}{" "}
-            {experiencesContent.labels.perPerson}
-          </span>
+        {/* duration */}
+        <div className="mt-3 flex items-center gap-1.5 text-[10px] text-gray-600">
+          <Clock size={13} className="text-emerald-800" />
+          {experience.duration}
         </div>
 
+        {/* USD and LKR Prices */}
+        <div className="mt-3 rounded-lg bg-emerald-50 p-2.5">
+          <p className="mb-1 text-[10px] text-gray-500">
+            {experiencesContent.labels.estimatedPrice} per person
+          </p>
+
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span className="text-sm font-bold text-emerald-950">
+              USD ${Number(experience.price).toFixed(2)}
+            </span>
+
+            <span className="text-gray-400">|</span>
+
+            <span className="text-sm font-bold text-emerald-800">
+              LKR {formatLKR(experience.priceLKR)}
+            </span>
+          </div>
+
+          <p className="mt-1 text-[10px] text-gray-500">
+            Estimated price
+          </p>
+        </div>
+
+        {/* view experience */}
         <div className="mt-3 flex items-center justify-between gap-2">
           <Link
             to={`/experiences/${experience.id}`}
@@ -72,6 +98,7 @@ export default function ExperienceCard({
             <span className="flex h-7 w-7 items-center justify-center rounded-full border border-emerald-900/50">
               <Icon size={15} />
             </span>
+
             {experiencesContent.labels.viewExperience}
           </Link>
 
