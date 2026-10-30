@@ -5,7 +5,9 @@ import HomePage from "../Pages/HomePage";
 import Destinations from "../Pages/Destinations";
 import DestinationsDetailes from "../Pages/DestinationsDetailes";
 import Experiences from "../Pages/Experiences";
+import ExperienceDetailes from "../Pages/ExperienceDetailes";
 
+// 404 Page
 function NotFoundPage() {
   return (
     <div className="flex min-h-[60vh] flex-col items-center justify-center px-5 text-center">
@@ -30,8 +32,10 @@ function NotFoundPage() {
 export default function AppRoutes() {
   return (
     <Routes>
+      {/* Home */}
       <Route path="/" element={<HomePage />} />
 
+      {/* Destinations */}
       <Route path="/destinations" element={<Destinations />} />
 
       <Route
@@ -39,8 +43,15 @@ export default function AppRoutes() {
         element={<DestinationsDetailes />}
       />
 
+      {/* Experiences */}
       <Route path="/experiences" element={<Experiences />} />
 
+      <Route
+        path="/experiences/:experienceId"
+        element={<ExperienceDetailes />}
+      />
+
+      {/* 404 */}
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );
