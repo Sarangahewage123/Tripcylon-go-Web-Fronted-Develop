@@ -35,16 +35,17 @@ export const experienceDetails = [
       "Set off on a thrilling ocean adventure from Mirissa and explore the deep blue waters of the Indian Ocean, home to some of the world's largest marine life. This experience gives you the chance to see blue whales, sperm whales, dolphins, and more, all in their natural environment. Guided by experienced crews, you'll enjoy a safe and memorable journey while taking in the stunning coastal views.",
 
     heroImage:
-      "https://images.unsplash.com/photo-1568430462989-44163eb1752f?auto=format&fit=crop&w=1800&q=85",
+      "/images/whale-watch.jpeg",
 
-    gallery: [
-      "https://images.unsplash.com/photo-1568430462989-44163eb1752f?auto=format&fit=crop&w=1200&q=85",
-      "https://images.unsplash.com/photo-1518467166778-b88f373ffec7?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=85",
-    ],
+gallery: [
+  "/ExperienceDetails/whale.jpeg",
+  "/ExperienceDetails/whale2.jpeg",
+  "/ExperienceDetails/whale3.jpeg",
+  "/ExperienceDetails/whale4.jpeg",
+  "/ExperienceDetails/whale5.jpeg",
+],
 
-    highlights: [
+highlights: [
       {
         icon: Bird,
         title: "See Blue Whales",
