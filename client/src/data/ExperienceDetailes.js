@@ -337,13 +337,14 @@ highlights: [
       "Start your day with a refreshing hike to Little Adam's Peak in Ella. Follow a scenic trail through tea plantations and green hills before reaching the summit. Enjoy panoramic views of the surrounding mountains and valleys, especially during the beautiful early morning sunrise.",
 
     heroImage:
-      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1800&q=85",
+      "/ExperienceDetails/little-adems6.jpeg",
 
     gallery: [
-      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=85",
-      "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=900&q=85",
+      "/ExperienceDetails/little-adems4.jpeg",
+      "/ExperienceDetails/little-adems3.jpeg",
+      "/ExperienceDetails/little-adems2.jpeg",
+      "/ExperienceDetails/little-adems1.jpeg",
+      "/ExperienceDetails/little-adems5.jpeg",
     ],
 
     highlights: [
