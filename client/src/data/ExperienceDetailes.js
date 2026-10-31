@@ -527,13 +527,14 @@ highlights: [
       "Join a hands-on cooking experience and discover the flavours of traditional Sri Lankan cuisine. Learn about local ingredients, spices, and cooking methods while preparing popular dishes with the help of a local host. Enjoy the food you prepare and take home new cooking skills.",
 
     heroImage:
-      "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1800&q=85",
+      "/ExperienceDetails/cooking3.jpeg",
 
     gallery: [
-      "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1200&q=85",
-      "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1547592180-485a4c8b7a7c?auto=format&fit=crop&w=900&q=85",
+      "/ExperienceDetails/cooking6.jpeg",
+      "/ExperienceDetails/cooking1.jpeg",
+      "/ExperienceDetails/cooking5.jpeg",
+      "/ExperienceDetails/cooking1.jpeg",
+      "/ExperienceDetails/cooking2.jpeg",
     ],
 
     highlights: [
