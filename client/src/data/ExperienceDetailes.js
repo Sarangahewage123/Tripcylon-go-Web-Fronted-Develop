@@ -432,14 +432,16 @@ highlights: [
       "Explore one of Sri Lanka's most famous historical landmarks. Climb the impressive rock fortress, discover ancient frescoes, landscaped gardens, and fascinating archaeological remains. Enjoy spectacular views from the summit while learning about the history of this remarkable UNESCO World Heritage Site.",
 
     heroImage:
-      "https://images.unsplash.com/photo-1588598198321-9735fd5c2e1b?auto=format&fit=crop&w=1800&q=85",
+      "/ExperienceDetails/sigiriya1.jpeg",
 
     gallery: [
-      "https://images.unsplash.com/photo-1588598198321-9735fd5c2e1b?auto=format&fit=crop&w=1200&q=85",
-      "https://images.unsplash.com/photo-1546708973-b339540b5162?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=85",
+      "/ExperienceDetails/sigiriya4.jpeg",
+      "/ExperienceDetails/sigiriya2.jpeg",
+      "/ExperienceDetails/sigiriya3.jpeg",
+      "/ExperienceDetails/sigiriya5.jpeg",
+      "/ExperienceDetails/sigiriya6.jpeg",
     ],
+    
 
     highlights: [
       {
