@@ -142,13 +142,14 @@ highlights: [
     "Discover the peaceful landscapes of Nuwara Eliya through an unforgettable tea plantation experience. Walk through endless rows of green tea bushes, learn how tea leaves are carefully picked, and explore the traditional process of turning fresh leaves into world-famous Ceylon tea. Visit a local tea factory, meet experienced tea workers, and enjoy the opportunity to taste freshly prepared Sri Lankan tea while taking in the breathtaking mountain scenery.",
 
   heroImage:
-    "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=1800&q=85",
+    "/ExperienceDetails/tea2.jpeg",
 
   gallery: [
-    "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=1200&q=85",
-    "https://images.unsplash.com/photo-1597318181409-cf64d0b5d8a2?auto=format&fit=crop&w=900&q=85",
-    "https://images.unsplash.com/photo-1563911892437-1feda0179e1b?auto=format&fit=crop&w=900&q=85",
-    "https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=900&q=85",
+    "/ExperienceDetails/tea5.jpeg",
+    "/ExperienceDetails/tea3.jpeg",
+    "/ExperienceDetails/tea4.jpeg",
+    "/ExperienceDetails/tea1.jpeg",
+    "/ExperienceDetails/tea6.jpeg",
   ],
 
   highlights: [
