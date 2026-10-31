@@ -142,13 +142,14 @@ highlights: [
     "Discover the peaceful landscapes of Nuwara Eliya through an unforgettable tea plantation experience. Walk through endless rows of green tea bushes, learn how tea leaves are carefully picked, and explore the traditional process of turning fresh leaves into world-famous Ceylon tea. Visit a local tea factory, meet experienced tea workers, and enjoy the opportunity to taste freshly prepared Sri Lankan tea while taking in the breathtaking mountain scenery.",
 
   heroImage:
-    "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=1800&q=85",
+    "/ExperienceDetails/tea2.jpeg",
 
   gallery: [
-    "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=1200&q=85",
-    "https://images.unsplash.com/photo-1597318181409-cf64d0b5d8a2?auto=format&fit=crop&w=900&q=85",
-    "https://images.unsplash.com/photo-1563911892437-1feda0179e1b?auto=format&fit=crop&w=900&q=85",
-    "https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=900&q=85",
+    "/ExperienceDetails/tea5.jpeg",
+    "/ExperienceDetails/tea3.jpeg",
+    "/ExperienceDetails/tea4.jpeg",
+    "/ExperienceDetails/tea1.jpeg",
+    "/ExperienceDetails/tea6.jpeg",
   ],
 
   highlights: [
@@ -336,13 +337,14 @@ highlights: [
       "Start your day with a refreshing hike to Little Adam's Peak in Ella. Follow a scenic trail through tea plantations and green hills before reaching the summit. Enjoy panoramic views of the surrounding mountains and valleys, especially during the beautiful early morning sunrise.",
 
     heroImage:
-      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1800&q=85",
+      "/ExperienceDetails/little-adems6.jpeg",
 
     gallery: [
-      "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=85",
-      "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=900&q=85",
+      "/ExperienceDetails/little-adems4.jpeg",
+      "/ExperienceDetails/little-adems3.jpeg",
+      "/ExperienceDetails/little-adems2.jpeg",
+      "/ExperienceDetails/little-adems1.jpeg",
+      "/ExperienceDetails/little-adems5.jpeg",
     ],
 
     highlights: [
@@ -431,14 +433,16 @@ highlights: [
       "Explore one of Sri Lanka's most famous historical landmarks. Climb the impressive rock fortress, discover ancient frescoes, landscaped gardens, and fascinating archaeological remains. Enjoy spectacular views from the summit while learning about the history of this remarkable UNESCO World Heritage Site.",
 
     heroImage:
-      "https://images.unsplash.com/photo-1588598198321-9735fd5c2e1b?auto=format&fit=crop&w=1800&q=85",
+      "/ExperienceDetails/sigiriya1.jpeg",
 
     gallery: [
-      "https://images.unsplash.com/photo-1588598198321-9735fd5c2e1b?auto=format&fit=crop&w=1200&q=85",
-      "https://images.unsplash.com/photo-1546708973-b339540b5162?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=85",
+      "/ExperienceDetails/sigiriya4.jpeg",
+      "/ExperienceDetails/sigiriya2.jpeg",
+      "/ExperienceDetails/sigiriya3.jpeg",
+      "/ExperienceDetails/sigiriya5.jpeg",
+      "/ExperienceDetails/sigiriya6.jpeg",
     ],
+    
 
     highlights: [
       {
@@ -526,13 +530,14 @@ highlights: [
       "Join a hands-on cooking experience and discover the flavours of traditional Sri Lankan cuisine. Learn about local ingredients, spices, and cooking methods while preparing popular dishes with the help of a local host. Enjoy the food you prepare and take home new cooking skills.",
 
     heroImage:
-      "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1800&q=85",
+      "/ExperienceDetails/cooking3.jpeg",
 
     gallery: [
-      "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1200&q=85",
-      "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1547592180-485a4c8b7a7c?auto=format&fit=crop&w=900&q=85",
+      "/ExperienceDetails/cooking6.jpeg",
+      "/ExperienceDetails/cooking1.jpeg",
+      "/ExperienceDetails/cooking5.jpeg",
+      "/ExperienceDetails/cooking1.jpeg",
+      "/ExperienceDetails/cooking2.jpeg",
     ],
 
     highlights: [

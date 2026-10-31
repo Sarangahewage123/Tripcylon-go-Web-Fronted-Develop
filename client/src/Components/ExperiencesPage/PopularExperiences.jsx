@@ -47,7 +47,7 @@ export default function PopularExperiences({
 
   // Clear all filters.
   function clearFilters() {
-    setFilters(initialFilters);
+    setFilters({ ...initialFilters });
     setCurrentPage(1);
   }
 
@@ -55,7 +55,9 @@ export default function PopularExperiences({
   function toggleFavorite(id) {
     setFavorites((currentFavorites) => {
       const updatedFavorites = currentFavorites.includes(id)
-        ? currentFavorites.filter((favoriteId) => favoriteId !== id)
+        ? currentFavorites.filter(
+            (favoriteId) => favoriteId !== id
+          )
         : [...currentFavorites, id];
 
       try {
@@ -153,8 +155,12 @@ export default function PopularExperiences({
   );
 
   return (
-    <section className="py-12 md:py-16">
+    <section
+      id="popular-experiences"
+      className="py-12 md:py-16"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
         {/* Section Heading */}
         <div className="mb-8">
           <p className="mb-2 text-sm font-semibold uppercase tracking-wider text-emerald-600">
@@ -174,8 +180,8 @@ export default function PopularExperiences({
         {/* Filters */}
         <ExperienceFilters
           filters={filters}
-          updateFilter={updateFilter}
-          clearFilters={clearFilters}
+          onChange={updateFilter}
+          onClear={clearFilters}
         />
 
         {/* Results Information */}
@@ -235,13 +241,16 @@ export default function PopularExperiences({
         )}
 
         {/* Pagination */}
-<div className="mt-10">
-  <Pagination
-    currentPage={safeCurrentPage}
-    totalPages={Math.max(1, totalPages)}
-    onPageChange={setCurrentPage}
-  />
-</div>
+        {totalPages > 1 && (
+          <div className="mt-10">
+            <Pagination
+              currentPage={safeCurrentPage}
+              totalPages={totalPages}
+              onPageChange={setCurrentPage}
+            />
+          </div>
+        )}
+
       </div>
     </section>
   );
