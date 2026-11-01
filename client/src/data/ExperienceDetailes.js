@@ -13,7 +13,8 @@ import {
 } from "lucide-react";
 
 export const experienceDetails = [
-  // 1. Whale Watching in Mirissa
+
+  // Whale Watching in Mirissa
   {
     id: "whale-watching-mirissa",
     title: "Whale Watching in Mirissa",
@@ -109,28 +110,18 @@ highlights: [
     ],
   },
 
-  
+ // nuwaraeliya tea plantation 
 {
   id: "nuwara-eliya-tea",
-
   title: "Tea Plantation Experience in Nuwara Eliya",
-
   category: "Tea & Nature",
-
   categoryIcon: Leaf,
-
   location: "Nuwara Eliya, Central Province, Sri Lanka",
-
   shortLocation: "Nuwara Eliya, Central Province",
-
   rating: 4.8,
-
   reviewCount: 118,
-
   duration: "2 - 3 hours",
-
   bestTime: "Jan – Apr",
-
   price: 20,
 
   activityType: "Nature & Cultural Tour",
@@ -220,7 +211,7 @@ highlights: [
 },
 
 
-  // 2. Safari Adventure in Udawalawe
+  // Safari Adventure in Udawalawe
   {
     id: "safari-udawalawe",
     title: "Safari Adventure in Udawalawe",
@@ -242,13 +233,15 @@ highlights: [
       "Experience an exciting wildlife adventure through Udawalawe National Park. Travel through beautiful grasslands and reservoirs while looking for elephants, crocodiles, water buffaloes, and colourful bird species. An experienced safari guide will help you discover the park and its amazing wildlife.",
 
     heroImage:
-      "https://images.unsplash.com/photo-1561731216-c3a4d99437d5?auto=format&fit=crop&w=1800&q=85",
+      "/ExperienceDetails/safari6.jpeg",
 
     gallery: [
-      "https://images.unsplash.com/photo-1561731216-c3a4d99437d5?auto=format&fit=crop&w=1200&q=85",
-      "https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=900&q=85",
-      "https://images.unsplash.com/photo-1549366021-9f761d450615?auto=format&fit=crop&w=900&q=85",
+      "/ExperienceDetails/safari.jpeg",
+      "/ExperienceDetails/safari1.jpeg",
+      "/ExperienceDetails/safari2.jpeg",
+      "/ExperienceDetails/safari4.jpeg",
+      "/ExperienceDetails/safari5.jpeg",
+
     ],
 
     highlights: [
@@ -315,7 +308,7 @@ highlights: [
     ],
   },
 
-  // 3. Sunrise Hike at Little Adam's Peak
+  // Sunrise Hike at Little Adam's Peak
   {
     id: "sunrise-little-adams-peak",
     title: "Sunrise Hike at Little Adam's Peak",
@@ -411,7 +404,7 @@ highlights: [
     ],
   },
 
-  // 4. Sigiriya Rock Fortress
+  // Sigiriya Rock Fortress
   {
     id: "sigiriya-rock-fortress",
     title: "Explore Sigiriya Rock Fortress",
@@ -508,7 +501,7 @@ highlights: [
     ],
   },
 
-  // 5. Traditional Sri Lankan Cooking Class
+  // Traditional Sri Lankan Cooking Class
   {
     id: "traditional-cooking-class",
     title: "Traditional Sri Lankan Cooking Class",
@@ -606,6 +599,7 @@ highlights: [
 ];
 
 // Find an experience by its ID
+
 export const getExperienceById = (id) => {
   if (!id) return undefined;
 
@@ -615,6 +609,7 @@ export const getExperienceById = (id) => {
 };
 
 // Get related experiences
+
 export const getRelatedExperiences = (experience) => {
   if (!experience) return [];
 
@@ -626,6 +621,7 @@ export const getRelatedExperiences = (experience) => {
 };
 
 // Get experiences by category
+
 export const getExperiencesByCategory = (category) => {
   if (!category) return experienceDetails;
 
