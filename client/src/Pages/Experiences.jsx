@@ -1,5 +1,5 @@
 import { useState } from "react";
-import MainLayout from "../components/layout/MainLayout";
+import MainLayout from "../Components/layout/MainLayout";
 import ExperiencesHero from "../Components/ExperiencesPage/ExperiencesHero";
 import ExperienceCategories from "../Components/ExperiencesPage/ExperienceCategories";
 import PopularExperiences from "../Components/ExperiencesPage/PopularExperiences";
