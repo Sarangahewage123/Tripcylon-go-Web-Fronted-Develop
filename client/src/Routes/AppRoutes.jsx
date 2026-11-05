@@ -1,11 +1,13 @@
 
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Link } from "react-router-dom";
 
+// Pages
 import HomePage from "../Pages/HomePage";
 import Destinations from "../Pages/Destinations";
 import DestinationsDetailes from "../Pages/DestinationsDetailes";
 import Experiences from "../Pages/Experiences";
 import ExperienceDetailes from "../Pages/ExperienceDetailes";
+import TripPlanner from "../Pages/TripPlanner";
 
 // 404 Page
 function NotFoundPage() {
@@ -19,12 +21,12 @@ function NotFoundPage() {
         The page you are looking for doesn't exist yet.
       </p>
 
-      <a
-        href="/"
+      <Link
+        to="/"
         className="mt-6 rounded-xl bg-emerald-800 px-5 py-3 text-sm font-semibold text-white hover:bg-emerald-900"
       >
         Return Home
-      </a>
+      </Link>
     </div>
   );
 }
@@ -50,6 +52,9 @@ export default function AppRoutes() {
         path="/experiences/:experienceId"
         element={<ExperienceDetailes />}
       />
+
+      {/* Trip Planner */}
+      <Route path="/trip-planner" element={<TripPlanner />} />
 
       {/* 404 */}
       <Route path="*" element={<NotFoundPage />} />
