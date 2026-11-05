@@ -1,34 +1,52 @@
+
 import { useMemo, useState } from "react";
 import { Search, ArrowRight } from "lucide-react";
-import {
-  destinations,
-  tripPlannerContent,
-} from "../../data/TripPlanner";
-import DestinationCard from "./DestinationCard";
 
-function DestinationSelection({ selectedIds = [], onToggle, onViewAll }) {
+// Reuse existing Destinations page data
+import { destinationData } from "../../data/Destinations";
+
+// Reuse existing Destinations page card
+import DestinationCard from "../DestinationPage/DestinationCard";
+
+// Existing Trip Planner content
+import { tripPlannerContent } from "../../data/TripPlanner";
+
+export default function DestinationSelection({
+  selectedIds = [],
+  onToggle,
+  onViewAll,
+}) {
   const [search, setSearch] = useState("");
+
   const content = tripPlannerContent.destinations;
 
+  // Search existing destination data
   const filteredDestinations = useMemo(() => {
-    return destinations.filter((destination) =>
+    const searchValue = search.trim().toLowerCase();
+
+    return destinationData.filter((destination) =>
       `${destination.name} ${destination.region} ${destination.category}`
         .toLowerCase()
-        .includes(search.toLowerCase())
+        .includes(searchValue)
     );
   }, [search]);
 
   return (
     <section>
+      {/* Section Heading */}
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
           <span className="text-sm font-semibold text-emerald-600">
             Discover Sri Lanka
           </span>
+
           <h2 className="mt-2 text-2xl font-bold text-slate-800 sm:text-3xl">
             {content.title}
           </h2>
-          <p className="mt-2 text-sm text-gray-500">{content.description}</p>
+
+          <p className="mt-2 text-sm text-gray-500">
+            {content.description}
+          </p>
         </div>
 
         <button
@@ -41,11 +59,13 @@ function DestinationSelection({ selectedIds = [], onToggle, onViewAll }) {
         </button>
       </div>
 
+      {/* Search */}
       <div className="relative mb-6 max-w-md">
         <Search
           size={18}
           className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
         />
+
         <input
           type="search"
           value={search}
@@ -55,24 +75,26 @@ function DestinationSelection({ selectedIds = [], onToggle, onViewAll }) {
         />
       </div>
 
+      {/* Destination Cards - Show 6 cards */}
       {filteredDestinations.length > 0 ? (
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredDestinations.slice(0, 6).map((destination) => (
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {filteredDestinations.slice(0, 8).map((destination, index) => (
             <DestinationCard
               key={destination.id}
               destination={destination}
-              selected={selectedIds.includes(destination.id)}
-              onToggle={onToggle}
+              isFavorite={selectedIds.includes(destination.id)}
+              onToggleFavorite={onToggle}
+              animationIndex={index}
             />
           ))}
         </div>
       ) : (
-        <p className="rounded-xl bg-gray-50 py-10 text-center text-sm text-gray-500">
-          {content.empty}
-        </p>
+        <div className="rounded-xl border border-dashed border-gray-300 bg-white px-5 py-12 text-center">
+          <p className="text-sm text-gray-500">
+            {content.empty}
+          </p>
+        </div>
       )}
     </section>
   );
 }
-
-export default DestinationSelection;
