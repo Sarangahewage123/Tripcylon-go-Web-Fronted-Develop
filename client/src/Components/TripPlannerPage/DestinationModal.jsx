@@ -1,6 +1,6 @@
 
 import { useMemo, useState } from "react";
-import { X, Search } from "lucide-react";
+import { X, Search, Check } from "lucide-react";
 
 import DestinationCard from "../DestinationPage/DestinationCard";
 
@@ -22,7 +22,7 @@ function DestinationModal({
 
   const content = tripPlannerContent.destinationModal;
 
-  // Search destinations using the original Destinations data
+  // Search original destinations
   const filteredDestinations = useMemo(() => {
     const searchValue = search.trim().toLowerCase();
 
@@ -85,6 +85,7 @@ function DestinationModal({
 
           {/* Search */}
           <div className="relative mb-6">
+
             <Search
               size={19}
               className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
@@ -100,6 +101,7 @@ function DestinationModal({
               }
               className="w-full rounded-xl border border-gray-200 bg-white py-3 pl-11 pr-4 text-sm outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
             />
+
           </div>
 
           {/* Destination Count */}
@@ -129,26 +131,41 @@ function DestinationModal({
                 return (
                   <div
                     key={destination.id}
-                    className={`relative rounded-xl transition ${
-                      isSelected
-                        ? "ring-2 ring-emerald-600 ring-offset-2"
-                        : ""
-                    }`}
+                    className="flex flex-col"
                   >
 
+                    {/* Original Destination Card - No Changes */}
                     <DestinationCard
                       destination={destination}
-                      isFavorite={isSelected}
-                      onToggleFavorite={onToggle}
+                      isFavorite={false}
+                      onToggleFavorite={() => {}}
                       animationIndex={index}
                     />
 
-                    {/* Selection Status */}
-                    {isSelected && (
-                      <span className="absolute bottom-3 right-3 z-10 rounded-full bg-emerald-700 px-3 py-1 text-[10px] font-semibold text-white shadow">
-                        Selected
-                      </span>
-                    )}
+                    {/* NEW: Select Button */}
+                    <button
+                      type="button"
+                      onClick={() => onToggle(destination.id)}
+                      aria-pressed={isSelected}
+                      className={`mt-3 flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold transition duration-200 ${
+                        isSelected
+                          ? "border border-emerald-700 bg-emerald-50 text-emerald-800 hover:bg-emerald-100"
+                          : "bg-emerald-700 text-white hover:bg-emerald-800"
+                      }`}
+                    >
+
+                      {isSelected ? (
+                        <>
+                          <Check size={17} />
+                          Selected
+                        </>
+                      ) : (
+                        <>
+                          Select Destination
+                        </>
+                      )}
+
+                    </button>
 
                   </div>
                 );
@@ -183,10 +200,13 @@ function DestinationModal({
         <div className="flex shrink-0 flex-col gap-3 border-t border-gray-100 bg-white p-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
 
           <p className="text-sm text-gray-500">
+
             <span className="font-bold text-emerald-800">
               {selectedIds.length}
             </span>{" "}
+
             destinations selected
+
           </p>
 
           <div className="flex gap-3">

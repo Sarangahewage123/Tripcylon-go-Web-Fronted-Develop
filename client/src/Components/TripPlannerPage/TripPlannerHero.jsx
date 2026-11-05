@@ -9,7 +9,7 @@ function TripPlannerHero({ onStart }) {
       className="relative flex min-h-[480px] items-center overflow-hidden bg-cover bg-center"
       style={{
         backgroundImage:
-          "linear-gradient(90deg, rgba(10,35,25,.82), rgba(10,35,25,.25)), url('/TripPlanner/hero-train.jpg')",
+          "linear-gradient(90deg, rgba(10,35,25,.82), rgba(10,35,25,.25)), url('/TripPlanner/tripplanner-hero.jpeg')",
       }}
     >
       <div className="mx-auto w-full max-w-7xl px-5 py-20 sm:px-8">
