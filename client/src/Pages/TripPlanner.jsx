@@ -33,14 +33,12 @@ const createDay = (date = "") => ({
   items: [],
 });
 
-// Safely load saved trips from localStorage
+// Safely load saved trips
 const loadSavedTrips = () => {
   try {
     const storedTrips = localStorage.getItem(STORAGE_KEY);
 
-    if (!storedTrips) {
-      return [];
-    }
+    if (!storedTrips) return [];
 
     const parsedTrips = JSON.parse(storedTrips);
 
@@ -76,7 +74,7 @@ function TripPlanner() {
   const [savedTrips, setSavedTrips] = useState(loadSavedTrips);
   const [editingTripId, setEditingTripId] = useState(null);
 
-  // Save trips to localStorage whenever savedTrips changes
+  // Save trips to localStorage
   useEffect(() => {
     try {
       localStorage.setItem(
@@ -105,26 +103,34 @@ function TripPlanner() {
     );
   };
 
-  // Add a destination to the active itinerary day
-  const handleAddItemToDay = (destination) => {
-    if (!destination) return;
+  // Add an experience to the active itinerary day
+  const handleAddExperienceToDay = (experience) => {
+    if (!experience) return;
 
     setDays((previous) =>
       previous.map((day, index) => {
         if (index !== activeDay) return day;
 
         const alreadyExists = day.items.some(
-          (item) => item.destinationId === destination.id
+          (item) => item.experienceId === experience.id
         );
 
         if (alreadyExists) return day;
 
         const newItem = {
-          id: `activity-${Date.now()}-${destination.id}`,
-          destinationId: destination.id,
-          name: destination.name,
-          image: destination.image,
-          region: destination.region,
+          id: `experience-${Date.now()}-${experience.id}`,
+          type: "experience",
+          experienceId: experience.id,
+
+          // Preserve original experience information
+          experience: {
+            ...experience,
+          },
+
+          name: experience.title,
+          image: experience.image,
+          region: experience.region,
+          location: experience.location,
         };
 
         return {
@@ -137,8 +143,8 @@ function TripPlanner() {
 
   // Add selected destinations to active day
   const handleAddSelectedDestinations = () => {
-    const selectedDestinations = destinations.filter((destination) =>
-      selectedIds.includes(destination.id)
+    const selectedDestinations = destinations.filter(
+      (destination) => selectedIds.includes(destination.id)
     );
 
     setDays((previous) =>
@@ -154,7 +160,8 @@ function TripPlanner() {
             (destination) => !existingIds.includes(destination.id)
           )
           .map((destination) => ({
-            id: `activity-${Date.now()}-${destination.id}`,
+            id: `destination-${Date.now()}-${destination.id}`,
+            type: "destination",
             destinationId: destination.id,
             name: destination.name,
             image: destination.image,
@@ -171,7 +178,7 @@ function TripPlanner() {
     setShowDestinationModal(false);
   };
 
-  // Remove an activity from an itinerary day
+  // Remove an itinerary item
   const handleRemoveActivity = (dayIndex, itemIndex) => {
     setDays((previous) =>
       previous.map((day, index) =>
@@ -240,8 +247,9 @@ function TripPlanner() {
 
     if (!hasActivities) {
       window.alert(
-        "Please add at least one destination to your itinerary."
+        "Please add at least one destination or experience to your itinerary."
       );
+
       scrollToSection("trip-itinerary");
       return;
     }
@@ -253,7 +261,7 @@ function TripPlanner() {
     }, 100);
   };
 
-  // Save a new trip or update an existing trip
+  // Save a new trip or update existing trip
   const handleSaveTrip = () => {
     const tripDestinations = [
       ...new Set(
@@ -333,7 +341,7 @@ function TripPlanner() {
     );
   };
 
-  // Close success modal and view saved trips
+  // View saved trips
   const handleViewSavedTrips = () => {
     setShowSuccessModal(false);
 
@@ -352,14 +360,14 @@ function TripPlanner() {
     <MainLayout>
       <main className="min-h-screen bg-white">
 
-        {/* Hero section */}
+        {/* Hero */}
         <TripPlannerHero
           onStart={() => scrollToSection("trip-details")}
         />
 
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
 
-          {/* Trip details and preferences */}
+          {/* Trip Details */}
           <section id="trip-details" className="scroll-mt-24">
             <TripDetailsForm
               form={form}
@@ -372,7 +380,7 @@ function TripPlanner() {
             />
           </section>
 
-          {/* Destination selection */}
+          {/* Destination Selection */}
           <section
             id="destination-selection"
             className="scroll-mt-24 py-10"
@@ -384,8 +392,11 @@ function TripPlanner() {
             />
           </section>
 
-          {/* Itinerary builder */}
-          <section id="trip-itinerary" className="scroll-mt-24">
+          {/* Itinerary Builder */}
+          <section
+            id="trip-itinerary"
+            className="scroll-mt-24"
+          >
             <TripItinerary
               days={days}
               activeDay={activeDay}
@@ -400,14 +411,14 @@ function TripPlanner() {
             />
           </section>
 
-          {/* Save trip call to action */}
+          {/* Save Trip CTA */}
           {!showSummary && (
             <section className="py-10">
               <SaveTripCTA onClick={handleShowSummary} />
             </section>
           )}
 
-          {/* Trip summary */}
+          {/* Trip Summary */}
           {showSummary && (
             <section
               id="trip-summary"
@@ -423,7 +434,7 @@ function TripPlanner() {
             </section>
           )}
 
-          {/* Saved trips */}
+          {/* Saved Trips */}
           <section
             id="saved-trips"
             className="scroll-mt-24 py-8"
@@ -434,10 +445,11 @@ function TripPlanner() {
               onDelete={handleDeleteTrip}
             />
           </section>
+
         </div>
       </main>
 
-      {/* Select destinations modal */}
+      {/* Destination Modal */}
       <DestinationModal
         open={showDestinationModal}
         onClose={() => setShowDestinationModal(false)}
@@ -446,7 +458,15 @@ function TripPlanner() {
         onDone={handleAddSelectedDestinations}
       />
 
-      {/* Add itinerary day modal */}
+      {/* Add Experience Modal */}
+      <AddActivityModal
+        open={showActivityModal}
+        onClose={() => setShowActivityModal(false)}
+        onAdd={handleAddExperienceToDay}
+        existingItems={days[activeDay]?.items || []}
+      />
+
+      {/* Add Day Modal */}
       <AddDayModal
         open={showAddDayModal}
         onClose={() => setShowAddDayModal(false)}
@@ -454,21 +474,14 @@ function TripPlanner() {
         defaultDate={form.startDate}
       />
 
-      {/* Add activity modal */}
-      <AddActivityModal
-        open={showActivityModal}
-        onClose={() => setShowActivityModal(false)}
-        onAdd={handleAddItemToDay}
-        existingItems={days[activeDay]?.items || []}
-      />
-
-      {/* Trip saved success modal */}
+      {/* Success Modal */}
       <TripSuccessModal
         open={showSuccessModal}
         onClose={handleViewSavedTrips}
         onViewTrips={handleViewSavedTrips}
         onBackHome={handleBackHome}
       />
+
     </MainLayout>
   );
 }
