@@ -1,9 +1,15 @@
+
 import { useMemo, useState } from "react";
-import { X, Search, MapPin, Check } from "lucide-react";
+import { X, Search } from "lucide-react";
+
+import DestinationCard from "../DestinationPage/DestinationCard";
+
 import {
-  destinations,
-  tripPlannerContent,
-} from "../../data/TripPlanner";
+  destinationData,
+  destinationsContent,
+} from "../../data/Destinations";
+
+import { tripPlannerContent } from "../../data/TripPlanner";
 
 function DestinationModal({
   open,
@@ -13,13 +19,17 @@ function DestinationModal({
   onDone,
 }) {
   const [search, setSearch] = useState("");
+
   const content = tripPlannerContent.destinationModal;
 
+  // Search destinations using the original Destinations data
   const filteredDestinations = useMemo(() => {
-    return destinations.filter((destination) =>
-      `${destination.name} ${destination.region} ${destination.category}`
+    const searchValue = search.trim().toLowerCase();
+
+    return destinationData.filter((destination) =>
+      `${destination.name} ${destination.region} ${destination.category} ${destination.description}`
         .toLowerCase()
-        .includes(search.toLowerCase())
+        .includes(searchValue)
     );
   }, [search]);
 
@@ -37,17 +47,23 @@ function DestinationModal({
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 p-4"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 p-3 sm:p-5"
       onMouseDown={(event) => {
-        if (event.target === event.currentTarget) handleClose();
+        if (event.target === event.currentTarget) {
+          handleClose();
+        }
       }}
     >
-      <div className="max-h-[90vh] w-full max-w-3xl overflow-hidden rounded-2xl bg-white shadow-2xl">
-        <div className="flex items-center justify-between border-b border-gray-100 p-5">
+      <div className="flex max-h-[92vh] w-full max-w-7xl flex-col overflow-hidden rounded-2xl bg-[#fffdf8] shadow-2xl">
+
+        {/* Modal Header */}
+        <div className="flex shrink-0 items-center justify-between border-b border-gray-100 p-5 sm:p-6">
+
           <div>
-            <h2 className="text-xl font-bold text-slate-800">
+            <h2 className="text-xl font-bold text-emerald-950 sm:text-2xl">
               {content.title}
             </h2>
+
             <p className="mt-1 text-sm text-gray-500">
               {content.description}
             </p>
@@ -56,93 +72,129 @@ function DestinationModal({
           <button
             type="button"
             onClick={handleClose}
-            aria-label="Close"
-            className="rounded-full p-2 text-gray-500 hover:bg-gray-100"
+            aria-label="Close destination selection"
+            className="rounded-full p-2 text-gray-500 transition hover:bg-gray-100 hover:text-gray-900"
           >
-            <X size={20} />
+            <X size={21} />
           </button>
+
         </div>
 
-        <div className="p-5">
-          <div className="relative mb-4">
+        {/* Modal Body */}
+        <div className="min-h-0 flex-1 overflow-y-auto p-5 sm:p-6">
+
+          {/* Search */}
+          <div className="relative mb-6">
             <Search
-              size={18}
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+              size={19}
+              className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
             />
+
             <input
               type="search"
               value={search}
               onChange={(event) => setSearch(event.target.value)}
-              placeholder={content.searchPlaceholder}
-              className="w-full rounded-xl border border-gray-200 py-3 pl-10 pr-4 text-sm outline-none focus:border-emerald-500"
+              placeholder={
+                content.searchPlaceholder ||
+                "Search destinations..."
+              }
+              className="w-full rounded-xl border border-gray-200 bg-white py-3 pl-11 pr-4 text-sm outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100"
             />
           </div>
 
-          <div className="max-h-[52vh] space-y-3 overflow-y-auto pr-1">
-            {filteredDestinations.map((destination) => {
-              const selected = selectedIds.includes(destination.id);
+          {/* Destination Count */}
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
 
-              return (
-                <button
-                  type="button"
-                  key={destination.id}
-                  onClick={() => onToggle(destination.id)}
-                  className={`flex w-full items-center gap-3 rounded-xl border p-3 text-left transition ${
-                    selected
-                      ? "border-emerald-500 bg-emerald-50"
-                      : "border-gray-200 hover:border-emerald-300"
-                  }`}
-                >
-                  <img
-                    src={destination.image}
-                    alt={destination.name}
-                    className="h-16 w-20 rounded-lg object-cover"
-                  />
+            <h3 className="text-sm font-semibold text-emerald-950">
+              {destinationsContent.grid.title}
+            </h3>
 
-                  <div className="min-w-0 flex-1">
-                    <h3 className="font-semibold text-slate-800">
-                      {destination.name}
-                    </h3>
-                    <p className="mt-1 flex items-center gap-1 text-xs text-gray-500">
-                      <MapPin size={13} />
-                      {destination.region}
-                    </p>
-                    <p className="mt-1 text-xs text-gray-500">
-                      {destination.category}
-                    </p>
-                  </div>
+            <p className="text-xs text-gray-500">
+              {filteredDestinations.length} destinations available
+            </p>
 
-                  <span
-                    className={`flex h-7 w-7 items-center justify-center rounded-full ${
-                      selected
-                        ? "bg-emerald-600 text-white"
-                        : "border border-gray-300 text-transparent"
+          </div>
+
+          {/* Original Destination Cards */}
+          {filteredDestinations.length > 0 ? (
+
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+
+              {filteredDestinations.map((destination, index) => {
+
+                const isSelected = selectedIds.includes(
+                  destination.id
+                );
+
+                return (
+                  <div
+                    key={destination.id}
+                    className={`relative rounded-xl transition ${
+                      isSelected
+                        ? "ring-2 ring-emerald-600 ring-offset-2"
+                        : ""
                     }`}
                   >
-                    <Check size={15} />
-                  </span>
-                </button>
-              );
-            })}
 
-            {filteredDestinations.length === 0 && (
-              <p className="py-8 text-center text-sm text-gray-500">
-                {tripPlannerContent.destinations.empty}
+                    <DestinationCard
+                      destination={destination}
+                      isFavorite={isSelected}
+                      onToggleFavorite={onToggle}
+                      animationIndex={index}
+                    />
+
+                    {/* Selection Status */}
+                    {isSelected && (
+                      <span className="absolute bottom-3 right-3 z-10 rounded-full bg-emerald-700 px-3 py-1 text-[10px] font-semibold text-white shadow">
+                        Selected
+                      </span>
+                    )}
+
+                  </div>
+                );
+              })}
+
+            </div>
+
+          ) : (
+
+            <div className="rounded-xl border border-dashed border-gray-300 bg-white px-5 py-16 text-center">
+
+              <Search
+                size={30}
+                className="mx-auto mb-3 text-gray-400"
+              />
+
+              <h3 className="font-semibold text-emerald-950">
+                {destinationsContent.grid.emptyTitle}
+              </h3>
+
+              <p className="mt-2 text-sm text-gray-500">
+                {destinationsContent.grid.emptyDescription}
               </p>
-            )}
-          </div>
+
+            </div>
+
+          )}
+
         </div>
 
-        <div className="flex items-center justify-between border-t border-gray-100 p-5">
-          <span className="text-sm text-gray-500">
-            {selectedIds.length} selected
-          </span>
+        {/* Modal Footer */}
+        <div className="flex shrink-0 flex-col gap-3 border-t border-gray-100 bg-white p-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+
+          <p className="text-sm text-gray-500">
+            <span className="font-bold text-emerald-800">
+              {selectedIds.length}
+            </span>{" "}
+            destinations selected
+          </p>
 
           <div className="flex gap-3">
+
             <button
               type="button"
               onClick={handleClose}
-              className="rounded-xl border border-gray-200 px-5 py-2.5 text-sm font-medium text-gray-600 hover:bg-gray-50"
+              className="flex-1 rounded-xl border border-gray-200 px-5 py-2.5 text-sm font-semibold text-gray-600 transition hover:bg-gray-50 sm:flex-none"
             >
               {content.cancel}
             </button>
@@ -150,12 +202,15 @@ function DestinationModal({
             <button
               type="button"
               onClick={handleDone}
-              className="rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700"
+              className="flex-1 rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-800 sm:flex-none"
             >
               {content.addSelected}
             </button>
+
           </div>
+
         </div>
+
       </div>
     </div>
   );
