@@ -1,0 +1,127 @@
+
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import {
+  ArrowRight,
+  Heart,
+  Clock,
+  CalendarDays,
+  Flame,
+} from "lucide-react";
+import {
+  popularGuides,
+  travelGuidesContent,
+} from "../../data/TravelGuides";
+
+function GuideCard({ guide, isFavorite, onToggleFavorite }) {
+  const LocationIcon = guide.icon;
+
+  return (
+    <article className="group overflow-hidden rounded-xl border border-gray-100 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+      <div className="relative h-40 overflow-hidden">
+        <img
+          src={guide.image}
+          alt={guide.title}
+          loading="lazy"
+          className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+        />
+
+        <span className="absolute left-3 top-3 flex items-center gap-1 rounded-full bg-emerald-800/95 px-3 py-1.5 text-xs font-semibold text-white">
+          <LocationIcon size={14} />
+          {guide.location}
+        </span>
+
+        <button
+          type="button"
+          onClick={onToggleFavorite}
+          aria-label={isFavorite ? "Remove from favorites" : "Add to favorites"}
+          aria-pressed={isFavorite}
+          className="absolute right-3 top-3 rounded-full bg-black/30 p-2 text-white backdrop-blur-sm transition hover:bg-white hover:text-rose-600"
+        >
+          <Heart size={19} fill={isFavorite ? "currentColor" : "none"} />
+        </button>
+      </div>
+
+      <div className="p-4">
+        <h3 className="text-base font-bold text-emerald-950">
+          {guide.title}
+        </h3>
+
+        <p className="mt-1 text-xs text-gray-600">
+          {guide.description}
+        </p>
+
+        <div className="mt-4 flex flex-wrap items-center gap-4 text-[11px] text-gray-600">
+          <span className="flex items-center gap-1.5">
+            <Clock size={14} className="text-emerald-800" />
+            {guide.readTime}
+          </span>
+
+          <span className="flex items-center gap-1.5">
+            <CalendarDays size={14} className="text-emerald-800" />
+            {guide.date}
+          </span>
+        </div>
+
+        <div className="mt-3 flex justify-end">
+          <Link
+            to={guide.link}
+            aria-label={`Read ${guide.title}`}
+            className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-900 text-white transition hover:bg-emerald-700"
+          >
+            <ArrowRight size={17} />
+          </Link>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+export default function PopularGuides() {
+  const content = travelGuidesContent.popular;
+  const [favorites, setFavorites] = useState([]);
+
+  const toggleFavorite = (id) => {
+    setFavorites((previous) =>
+      previous.includes(id)
+        ? previous.filter((item) => item !== id)
+        : [...previous, id]
+    );
+  };
+
+  return (
+    <section className="py-6">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <Flame size={30} className="fill-emerald-900 text-emerald-900" />
+
+          <div>
+            <h2 className="text-xl font-bold text-emerald-950 sm:text-2xl">
+              {content.title}
+            </h2>
+            <p className="text-sm text-gray-600">{content.subtitle}</p>
+          </div>
+        </div>
+
+        <Link
+          to="/travel-guides/all"
+          className="inline-flex items-center gap-2 rounded-full border border-emerald-800 px-4 py-2.5 text-xs font-semibold text-emerald-950 transition hover:bg-emerald-900 hover:text-white"
+        >
+          {content.button}
+          <ArrowRight size={15} />
+        </Link>
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {popularGuides.map((guide) => (
+          <GuideCard
+            key={guide.id}
+            guide={guide}
+            isFavorite={favorites.includes(guide.id)}
+            onToggleFavorite={() => toggleFavorite(guide.id)}
+          />
+        ))}
+      </div>
+    </section>
+  );
+}
