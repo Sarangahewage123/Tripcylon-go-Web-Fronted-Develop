@@ -214,35 +214,35 @@ export const experienceData = [
     title: "Nature & Wildlife",
     icon: Leaf,
     image:
-      "src/assets/nature&wildelife.jpeg",
+      "src/assets/wildlife-category.jpeg",
   },
   {
     id: "beaches",
     title: "Beaches",
     icon: TreePalm,
     image:
-      "src/assets/beaches.jpeg",
+      "src/assets/beach-category.jpeg",
   },
   {
     id: "culture",
     title: "Culture & Heritage",
     icon: Landmark,
     image:
-      "src/assets/culture&heritage.jpeg",
+      "src/assets/culture-category.jpeg",
   },
   {
     id: "adventure",
     title: "Adventure & Hiking",
     icon: Mountain,
     image:
-      "src/assets/adventure&hiking.jpeg",
+      "src/assets/hiking.jpeg",
   },
   {
     id: "food",
     title: "Food & Local Life",
     icon: Utensils,
     image:
-      "src/assets/food&locallife.jpeg",
+      "src/assets/food-category.jpeg",
   },
 ];
 
