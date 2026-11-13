@@ -25,7 +25,6 @@ import {
   Sparkles,
 } from "lucide-react";
 
-
 // Keep icon imports centralized for homepage components.
 export const HomeIcons = {
   MapPin,
@@ -123,20 +122,17 @@ export const homeContent = {
     features: [
       {
         title: "Discover Amazing Places",
-        description:
-          "Explore stunning destinations and hidden gems.",
+        description: "Explore stunning destinations and hidden gems.",
         icon: Compass,
       },
       {
         title: "Plan at Your Own Pace",
-        description:
-          "Create your perfect journey with flexible planning.",
+        description: "Create your perfect journey with flexible planning.",
         icon: CalendarDays,
       },
       {
         title: "Keep Your Favorites",
-        description:
-          "Save and organize the places you love.",
+        description: "Save and organize the places you love.",
         icon: Heart,
       },
     ],
@@ -170,79 +166,71 @@ export const destinationData = [
     id: "ella",
     name: "Ella",
     location: "Badulla",
-    image:
-      "src/assets/ella.jpeg",
+    image: "src/assets/ella.jpeg",
     alt: "Green mountain landscape in Sri Lanka",
   },
   {
     id: "sigiriya",
     name: "Sigiriya",
     location: "Matale",
-    image:
-      "src/assets/sigiriya.jpg",
+    image: "src/assets/sigiriya.jpg",
     alt: "Tropical mountain and historic landscape",
   },
   {
     id: "galle-fort",
     name: "Galle Fort",
     location: "Galle",
-    image:
-      "src/assets/gallefort.jpeg",
+    image: "src/assets/gallefort.jpeg",
     alt: "Coastal scenery in Sri Lanka",
   },
   {
     id: "kandy",
     name: "Kandy",
     location: "Kandy",
-    image:
-      "src/assets/kandy.jpg",
+    image: "src/assets/kandy.jpg",
     alt: "Lush green tropical landscape",
   },
   {
     id: "mirissa",
     name: "Mirissa",
     location: "Matara",
-    image:
-      "src/assets/mirissa.jpeg",
+    image: "src/assets/mirissa.jpeg",
     alt: "Turquoise ocean and tropical beach",
   },
 ];
 
+// Category IDs must match experiencesContent.filterOptions.categories
+// and experiencesContent.experiences[].category in Experiences.js.
 export const experienceData = [
   {
-    id: "nature",
-    title: "Nature & Wildlife",
+    id: "wildlife",
+    title: "Wildlife & Safaris",
     icon: Leaf,
-    image:
-      "src/assets/wildlife-category.jpeg",
+    image: "src/assets/wildlife-category.jpeg",
   },
   {
-    id: "beaches",
-    title: "Beaches",
+    id: "beach",
+    title: "Beach & Water",
     icon: TreePalm,
-    image:
-      "src/assets/beach-category.jpeg",
+    image: "src/assets/beach-category.jpeg",
   },
   {
     id: "culture",
     title: "Culture & Heritage",
     icon: Landmark,
-    image:
-      "src/assets/culture-category.jpeg",
+    image: "src/assets/culture-category.jpeg",
   },
   {
     id: "adventure",
     title: "Adventure & Hiking",
     icon: Mountain,
-    image:
-      "src/assets/hiking.jpeg",
+    image: "src/assets/hiking.jpeg",
   },
   {
     id: "food",
     title: "Food & Local Life",
     icon: Utensils,
-    image:
-      "src/assets/food-category.jpeg",
+    image: "src/assets/food-category.jpeg",
   },
 ];
 
@@ -253,8 +241,7 @@ export const travelGuideData = [
     title: "Best Time to Visit Sri Lanka",
     description:
       "Discover the ideal seasons for beaches, wildlife, and cultural experiences.",
-    image:
-      "src/assets/besttime.jpeg",
+    image: "src/assets/besttime.jpeg",
     readTime: "5 min read",
   },
   {
@@ -263,8 +250,7 @@ export const travelGuideData = [
     title: "7 Days in Sri Lanka – Perfect Itinerary",
     description:
       "A complete 7-day plan covering the must-visit spots and hidden gems.",
-    image:
-      "src/assets/7day.jpeg",
+    image: "src/assets/7day.jpeg",
     readTime: "8 min read",
   },
   {
@@ -273,17 +259,16 @@ export const travelGuideData = [
     title: "Essential Travel Tips",
     description:
       "Useful tips for a smooth and hassle-free trip to Sri Lanka.",
-    image:
-      "src/assets/traveltips.jpeg",
+    image: "src/assets/traveltips.jpeg",
     readTime: "4 min read",
   },
 ];
 
 export const footerNavigation = {
   quickLinks: [
-    { label: "Home", to: "Home-page" },
+    { label: "Home", to: "/" },
     { label: "Destinations", to: "/destinations" },
-    { label: "Experiences", to: "/experiences" },
+    { label: "Experiences", to: "/activities" },
     { label: "Trip Planner", to: "/trip-planner" },
     { label: "Travel Guides", to: "/travel-guides" },
   ],
