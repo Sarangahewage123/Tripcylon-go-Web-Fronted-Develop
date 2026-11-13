@@ -4,12 +4,12 @@ import { useNavigate } from "react-router-dom";
 import { ArrowRight, BookOpen, Search } from "lucide-react";
 
 import { travelGuidesContent } from "../../data/TravelGuides.js";
+import travelGuideHero from "../../assets/TravelGuidePage/travel-guide-hero.jpeg";
 
 export default function TravelGuidesHero() {
   const content = travelGuidesContent.hero;
 
   const [search, setSearch] = useState("");
-
   const navigate = useNavigate();
 
   const handleSearch = (event) => {
@@ -26,8 +26,7 @@ export default function TravelGuidesHero() {
     <section
       className="relative flex min-h-[300px] items-center overflow-hidden bg-cover bg-center sm:min-h-[340px] lg:min-h-[380px]"
       style={{
-        backgroundImage:
-          "linear-gradient(90deg, rgba(4,45,32,.88), rgba(4,45,32,.48), rgba(4,45,32,.05)), url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1800')",
+        backgroundImage: `linear-gradient(90deg, rgba(4,45,32,.88), rgba(4,45,32,.48), rgba(4,45,32,.05)), url(${travelGuideHero})`,
       }}
     >
       <div className="mx-auto w-full max-w-7xl px-5 py-14 sm:px-8 lg:py-16">
@@ -42,7 +41,6 @@ export default function TravelGuidesHero() {
           {/* Heading */}
           <h1 className="mt-5 text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">
             {content.title}
-
             <span className="block text-amber-400">
               {content.highlight}
             </span>
