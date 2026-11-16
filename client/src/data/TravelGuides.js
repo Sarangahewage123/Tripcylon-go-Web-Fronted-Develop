@@ -34,7 +34,7 @@ export const featuredGuide = {
   readTime: "8 min read",
   date: "Oct 25, 2026",
   image:
-    "https://images.unsplash.com/photo-1588598198321-9735fd5f2f1b?w=1000",
+    "src/assets/TravelGuidePage/sigiriya.jpeg",
   link: "/travel-guides/sigiriya",
   icon: MapPin,
 };
@@ -88,7 +88,7 @@ export const popularGuides = [
     description:
       "From scenic train rides to breathtaking viewpoints...",
     image:
-      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800",
+      "src/assets/TravelGuidePage/ella-guide.jpeg",
     readTime: "6 min read",
     date: "Oct 20, 2026",
     link: "/travel-guides/ella",
@@ -101,7 +101,7 @@ export const popularGuides = [
     description:
       "Best beaches, whale watching and more...",
     image:
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800",
+      "src/assets/TravelGuidePage/mirissa-guide.jpeg",
     readTime: "7 min read",
     date: "Oct 18, 2026",
     link: "/travel-guides/mirissa",
@@ -114,7 +114,7 @@ export const popularGuides = [
     description:
       "Culture, history and hidden gems...",
     image:
-      "https://images.unsplash.com/photo-1606293926075-69a00dbfde81?w=800",
+      "src/assets/TravelGuidePage/kandy-guide.jpeg",
     readTime: "6 min read",
     date: "Oct 15, 2026",
     link: "/travel-guides/kandy",
@@ -129,7 +129,7 @@ export const latestArticles = [
     title: "Best Time to Visit Sri Lanka",
     description: "Plan your trip at the perfect time.",
     image:
-      "https://images.unsplash.com/photo-1546708973-b339540b5162?w=600",
+      "src/assets/TravelGuidePage/best-time-guide.jpeg",
     date: "Oct 12, 2026",
     link: "/travel-guides/best-time-to-visit",
     icon: CalendarDays,
@@ -139,7 +139,7 @@ export const latestArticles = [
     title: "Wildlife in Sri Lanka",
     description: "Meet the amazing wildlife.",
     image:
-      "https://images.unsplash.com/photo-1561731216-c3a4d99437d5?w=600",
+      "src/assets/TravelGuidePage/wild-life-guide.jpeg",
     date: "Oct 10, 2026",
     link: "/travel-guides/wildlife",
     icon: CalendarDays,
@@ -149,7 +149,7 @@ export const latestArticles = [
     title: "Hidden Gems of Sri Lanka",
     description: "Explore lesser-known spots.",
     image:
-      "https://images.unsplash.com/photo-1500534623283-312aade485b7?w=600",
+      "src/assets/TravelGuidePage/hidden-gem-guide.jpeg",
     date: "Oct 08, 2026",
     link: "/travel-guides/hidden-gems",
     icon: CalendarDays,
