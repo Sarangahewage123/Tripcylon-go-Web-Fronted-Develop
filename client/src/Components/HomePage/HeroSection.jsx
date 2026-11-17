@@ -10,7 +10,7 @@ export default function HeroSection() {
 
   return (
     <section className="relative flex min-h-[440px] items-center overflow-hidden sm:min-h-[500px] lg:min-h-[570px]">
-      <img
+<img
   src={heroBgImg}
   alt="Sri Lankan mountain landscape"
   className="absolute inset-0 h-full w-full object-cover"

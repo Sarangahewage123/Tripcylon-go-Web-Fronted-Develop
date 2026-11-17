@@ -50,7 +50,7 @@ export default function FeaturedDestination() {
     }, 650);
   }
 
-  // Automatically advance every 3 seconds.
+  // Automatically advance every 3   seconds.
   useEffect(() => {
     if (featuredDestinations.length < 2) return;
 
