@@ -18,6 +18,14 @@ import bestTimeImage from "../assets/TravelGuidePage/best-time-guide.jpeg";
 import wildlifeImage from "../assets/TravelGuidePage/wild-life-guide.jpeg";
 import hiddenGemsImage from "../assets/TravelGuidePage/hidden-gem-guide.jpeg";
 
+import sigiriyaGuide from "../assets/TravelGuidePage/sigiriya-guide.jpeg";
+import ellaGuide from "../assets/TravelGuidePage/ellaguide.jpeg";
+import mirissaGuide from "../assets/TravelGuidePage/mirissa-guides.jpeg";
+import kandyGuide from "../assets/TravelGuidePage/kandy.jpeg";
+import bestTime from "../assets/TravelGuidePage/best-time.jpeg";
+import wildLife from "../assets/TravelGuidePage/wild-life.jpeg";
+import hiddenGem from "../assets/TravelGuidePage/hidden-jem.jpeg";
+
 const createGuide = ({
   slug,
   category,
@@ -191,14 +199,14 @@ export const travelGuidesDetails = {
   sigiriya: createGuide({
     slug: "sigiriya",
     category: "History & Culture",
-    title: "A Complete Guide to",
+    title: "A Complete Guide to sigiriya",
     highlight: "Sigiriya Rock Fortress",
     description:
       "Discover the ancient wonder of Sigiriya, explore its fascinating history, breathtaking views and essential travel tips.",
     date: "Oct 25, 2026",
     readTime: "8 min read",
     location: "Sigiriya",
-    image: sigiriyaImage,
+    image: sigiriyaGuide,
     introduction:
       "Sigiriya is one of Sri Lanka's most iconic historical destinations. Known as the Lion Rock, this ancient rock fortress offers incredible architecture, gardens, frescoes and panoramic views.",
     introductionImage: sigiriyaImage,
@@ -231,14 +239,14 @@ export const travelGuidesDetails = {
   ella: createGuide({
     slug: "ella",
     category: "Adventure",
-    title: "Discover the Beauty of",
+    title: "Discover the Beauty of ella",
     highlight: "Ella, Sri Lanka",
     description:
       "Explore scenic train journeys, mountain viewpoints, waterfalls and unforgettable experiences in Ella.",
     date: "Oct 20, 2026",
     readTime: "6 min read",
     location: "Ella",
-    image: ellaImage,
+    image: ellaGuide,
     introduction:
       "Ella is a beautiful hill-country destination surrounded by green mountains, tea plantations and spectacular landscapes. It is popular among travellers looking for nature, adventure and relaxing experiences.",
     introductionImage: ellaImage,
@@ -277,17 +285,19 @@ export const travelGuidesDetails = {
     ],
   }),
 
+  
+
   mirissa: createGuide({
     slug: "mirissa",
     category: "Beach & Relaxation",
-    title: "Your Complete Guide to",
+    title: "Your Complete Guide to mirissa",
     highlight: "Mirissa Beach",
     description:
       "Discover beautiful beaches, whale watching experiences, coastal cafés and relaxing activities in Mirissa.",
     date: "Oct 18, 2026",
     readTime: "7 min read",
     location: "Mirissa",
-    image: mirissaImage,
+    image: mirissaGuide,
     introduction:
       "Mirissa is a popular coastal destination in southern Sri Lanka. Its golden beaches, ocean views and relaxed atmosphere make it a favourite destination for beach lovers.",
     introductionImage: mirissaImage,
@@ -329,14 +339,14 @@ export const travelGuidesDetails = {
   kandy: createGuide({
     slug: "kandy",
     category: "Culture & History",
-    title: "Explore the Cultural Heart of",
+    title: "Explore the Cultural Heart of Sri Lanka",
     highlight: "Kandy",
     description:
       "Discover sacred landmarks, historic attractions, beautiful gardens and the rich culture of Kandy.",
     date: "Oct 15, 2026",
     readTime: "6 min read",
     location: "Kandy",
-    image: kandyImage,
+    image: kandyGuide,
     introduction:
       "Kandy is a historic city surrounded by hills and centred around a beautiful lake. It is an important cultural destination and home to the Temple of the Sacred Tooth Relic.",
     introductionImage: kandyImage,
@@ -376,7 +386,7 @@ export const travelGuidesDetails = {
     date: "Oct 12, 2026",
     readTime: "7 min read",
     location: "Sri Lanka",
-    image: bestTimeImage,
+    image: bestTime,
     introduction:
       "Sri Lanka is a year-round destination, but its two monsoon seasons affect different parts of the island. Understanding regional weather patterns helps you plan a better trip.",
     introductionImage: bestTimeImage,
@@ -409,14 +419,14 @@ export const travelGuidesDetails = {
   wildlife: createGuide({
     slug: "wildlife",
     category: "Wildlife & Nature",
-    title: "Discover the Amazing",
+    title: "Discover the Amazing wildlife",
     highlight: "Wildlife of Sri Lanka",
     description:
       "Explore national parks, discover native animals and learn how to experience Sri Lanka's wildlife responsibly.",
     date: "Oct 10, 2026",
     readTime: "8 min read",
     location: "Sri Lanka",
-    image: wildlifeImage,
+    image: wildLife,
     introduction:
       "Sri Lanka is home to diverse wildlife, including elephants, leopards, birds and many other species. Its national parks provide opportunities to experience these animals in their natural habitats.",
     introductionImage: wildlifeImage,
@@ -458,14 +468,14 @@ export const travelGuidesDetails = {
   "hidden-gems": createGuide({
     slug: "hidden-gems",
     category: "Adventure & Discovery",
-    title: "Explore the Hidden Gems of",
+    title: "Explore the Hidden Gems of Sri Lanka",
     highlight: "Sri Lanka",
     description:
       "Discover peaceful villages, lesser-known destinations and unique experiences away from the usual tourist routes.",
     date: "Oct 08, 2026",
     readTime: "7 min read",
     location: "Sri Lanka",
-    image: hiddenGemsImage,
+    image: hiddenGem,
     introduction:
       "Beyond Sri Lanka's famous attractions, there are many lesser-known places waiting to be explored. These destinations offer opportunities to experience local communities, nature and everyday island life.",
     introductionImage: hiddenGemsImage,

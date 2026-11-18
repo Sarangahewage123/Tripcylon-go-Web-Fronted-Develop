@@ -1,6 +1,7 @@
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
+
 import {
   ArrowRight,
   Heart,
@@ -8,10 +9,16 @@ import {
   CalendarDays,
   Flame,
 } from "lucide-react";
+
 import {
   popularGuides,
   travelGuidesContent,
 } from "../../data/TravelGuides";
+
+import Pagination from "../Pagination";
+
+const ITEMS_PER_PAGE = 2;
+const INITIAL_VISIBLE = 2;
 
 function GuideCard({ guide, isFavorite, onToggleFavorite }) {
   const LocationIcon = guide.icon;
@@ -38,7 +45,10 @@ function GuideCard({ guide, isFavorite, onToggleFavorite }) {
           aria-pressed={isFavorite}
           className="absolute right-3 top-3 rounded-full bg-black/30 p-2 text-white backdrop-blur-sm transition hover:bg-white hover:text-rose-600"
         >
-          <Heart size={19} fill={isFavorite ? "currentColor" : "none"} />
+          <Heart
+            size={19}
+            fill={isFavorite ? "currentColor" : "none"}
+          />
         </button>
       </div>
 
@@ -79,7 +89,21 @@ function GuideCard({ guide, isFavorite, onToggleFavorite }) {
 
 export default function PopularGuides() {
   const content = travelGuidesContent.popular;
+
   const [favorites, setFavorites] = useState([]);
+  const [showAll, setShowAll] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const sectionRef = useRef(null);
+
+  const totalPages = Math.ceil(popularGuides.length / ITEMS_PER_PAGE);
+
+  const visibleGuides = showAll
+    ? popularGuides.slice(
+        (currentPage - 1) * ITEMS_PER_PAGE,
+        currentPage * ITEMS_PER_PAGE
+      )
+    : popularGuides.slice(0, INITIAL_VISIBLE);
 
   const toggleFavorite = (id) => {
     setFavorites((previous) =>
@@ -89,31 +113,53 @@ export default function PopularGuides() {
     );
   };
 
+  const handleToggle = () => {
+    setShowAll((previous) => !previous);
+    setCurrentPage(1);
+  };
+
+  const handlePageChange = (page) => {
+    setCurrentPage(page);
+    sectionRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  };
+
   return (
-    <section className="py-6">
+    <section ref={sectionRef} className="py-6 scroll-mt-24">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <Flame size={30} className="fill-emerald-900 text-emerald-900" />
+          <Flame
+            size={30}
+            className="fill-emerald-900 text-emerald-900"
+          />
 
           <div>
             <h2 className="text-xl font-bold text-emerald-950 sm:text-2xl">
               {content.title}
             </h2>
-            <p className="text-sm text-gray-600">{content.subtitle}</p>
+            <p className="text-sm text-gray-600">
+              {content.subtitle}
+            </p>
           </div>
         </div>
 
-        <Link
-          to="/travel-guides/all"
+        <button
+          type="button"
+          onClick={handleToggle}
           className="inline-flex items-center gap-2 rounded-full border border-emerald-800 px-4 py-2.5 text-xs font-semibold text-emerald-950 transition hover:bg-emerald-900 hover:text-white"
         >
-          {content.button}
-          <ArrowRight size={15} />
-        </Link>
+          {showAll ? "Show Less" : content.button}
+          <ArrowRight
+            size={15}
+            className={showAll ? "rotate-180" : ""}
+          />
+        </button>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {popularGuides.map((guide) => (
+        {visibleGuides.map((guide) => (
           <GuideCard
             key={guide.id}
             guide={guide}
@@ -122,6 +168,14 @@ export default function PopularGuides() {
           />
         ))}
       </div>
+
+      {showAll && (
+        <Pagination
+          currentPage={currentPage}
+          totalPages={totalPages}
+          onPageChange={handlePageChange}
+        />
+      )}
     </section>
   );
 }
