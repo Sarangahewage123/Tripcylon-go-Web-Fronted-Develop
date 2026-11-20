@@ -1,4 +1,3 @@
-
 import {
   Compass,
   MapPin,
@@ -12,16 +11,25 @@ import {
   Eye,
 } from "lucide-react";
 
+// Image Imports
+import aboutHeroImage from "../assets/AboutUsPage/about-hero.jpeg";
+import whoWeAreBeach from "../assets/AboutUsPage/about-1.jpeg";
+import whoWeAreNature from "../assets/AboutUsPage/about-2.jpeg";
+import whoWeAreCulture from "../assets/AboutUsPage/about-3.jpeg";
+import ourStoryImage from "../assets/AboutUsPage/about-content-1.jpeg";
+import whyChooseUsImage from "../assets/AboutUsPage/about-content-2.jpeg";
+
+// Hero Section
 export const aboutHero = {
   badge: "About Us",
   title: "Discover the Story",
   highlight: "Behind TripCylon Go",
   description:
     "Your trusted travel companion to explore the beauty, culture and adventure of Sri Lanka.",
-  image:
-    "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2000&q=85",
+  image: aboutHeroImage,
 };
 
+// Who We Are Section
 export const whoWeAre = {
   eyebrow: "Who We Are",
   title: "We're more than just a travel platform",
@@ -31,30 +39,31 @@ export const whoWeAre = {
   link: "/destinations",
   images: [
     {
-      src: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=85",
+      src: whoWeAreBeach,
       alt: "Beautiful tropical beach",
     },
     {
-      src: "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=800&q=85",
+      src: whoWeAreNature,
       alt: "Green natural landscape",
     },
     {
-      src: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=800&q=85",
+      src: whoWeAreCulture,
       alt: "Historic cultural architecture",
     },
   ],
 };
 
+// Our Story Section
 export const ourStory = {
   eyebrow: "Our Story",
   title: "A journey inspired by Sri Lanka",
   description:
     "TripCylon Go was born from a simple idea – to make travel in Sri Lanka easier, smarter and more inspiring. We noticed how travellers often struggle to find the right information, plan their trips efficiently, and discover hidden gems. So, we created TripCylon Go – your all-in-one travel guide and planning companion.",
-  image:
-    "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1100&q=85",
+  image: ourStoryImage,
   imageAlt: "A traveller exploring a beautiful mountain landscape",
 };
 
+// Mission & Vision Section
 export const missionVision = {
   eyebrow: "Our Mission & Vision",
   title: "Travel Better. Explore More.",
@@ -78,11 +87,11 @@ export const missionVision = {
   ],
 };
 
+// Why Choose Us Section
 export const whyChooseUs = {
   title: "Why Choose TripCylon Go?",
   subtitle: "Your perfect travel partner in Sri Lanka.",
-  image:
-    "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1200&q=85",
+  image: whyChooseUsImage,
   benefits: [
     {
       icon: Compass,
@@ -112,6 +121,7 @@ export const whyChooseUs = {
   ],
 };
 
+// Core Values Section
 export const coreValues = {
   eyebrow: "Our Core Values",
   title: "Guiding our journey",
@@ -141,6 +151,7 @@ export const coreValues = {
   ],
 };
 
+// About CTA Section
 export const aboutCTA = {
   title: "Explore Sri Lanka with",
   highlight: "TripCylon Go",
