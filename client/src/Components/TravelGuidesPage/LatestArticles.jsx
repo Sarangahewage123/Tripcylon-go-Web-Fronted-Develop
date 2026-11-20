@@ -10,8 +10,8 @@ import {
 
 import Pagination from "../Pagination";
 
-const ITEMS_PER_PAGE = 2;
-const INITIAL_VISIBLE = 2;
+const ITEMS_PER_PAGE = 3;
+const INITIAL_VISIBLE = 3;
 
 export default function LatestArticles() {
   const content = travelGuidesContent.articles;

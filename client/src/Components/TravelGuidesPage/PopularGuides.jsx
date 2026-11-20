@@ -17,8 +17,8 @@ import {
 
 import Pagination from "../Pagination";
 
-const ITEMS_PER_PAGE = 2;
-const INITIAL_VISIBLE = 2;
+const ITEMS_PER_PAGE = 3;
+const INITIAL_VISIBLE = 3;
 
 function GuideCard({ guide, isFavorite, onToggleFavorite }) {
   const LocationIcon = guide.icon;
@@ -45,10 +45,7 @@ function GuideCard({ guide, isFavorite, onToggleFavorite }) {
           aria-pressed={isFavorite}
           className="absolute right-3 top-3 rounded-full bg-black/30 p-2 text-white backdrop-blur-sm transition hover:bg-white hover:text-rose-600"
         >
-          <Heart
-            size={19}
-            fill={isFavorite ? "currentColor" : "none"}
-          />
+          <Heart size={19} fill={isFavorite ? "currentColor" : "none"} />
         </button>
       </div>
 
@@ -87,7 +84,7 @@ function GuideCard({ guide, isFavorite, onToggleFavorite }) {
   );
 }
 
-export default function PopularGuides() {
+export default function PopularGuides({ selectedCategory = "all" }) {
   const content = travelGuidesContent.popular;
 
   const [favorites, setFavorites] = useState([]);
@@ -96,14 +93,21 @@ export default function PopularGuides() {
 
   const sectionRef = useRef(null);
 
-  const totalPages = Math.ceil(popularGuides.length / ITEMS_PER_PAGE);
+  const filteredGuides =
+    selectedCategory === "all"
+      ? popularGuides
+      : popularGuides.filter((guide) =>
+          guide.categories?.includes(selectedCategory)
+        );
+
+  const totalPages = Math.ceil(filteredGuides.length / ITEMS_PER_PAGE);
 
   const visibleGuides = showAll
-    ? popularGuides.slice(
+    ? filteredGuides.slice(
         (currentPage - 1) * ITEMS_PER_PAGE,
         currentPage * ITEMS_PER_PAGE
       )
-    : popularGuides.slice(0, INITIAL_VISIBLE);
+    : filteredGuides.slice(0, INITIAL_VISIBLE);
 
   const toggleFavorite = (id) => {
     setFavorites((previous) =>
@@ -120,6 +124,7 @@ export default function PopularGuides() {
 
   const handlePageChange = (page) => {
     setCurrentPage(page);
+
     sectionRef.current?.scrollIntoView({
       behavior: "smooth",
       block: "start",
@@ -137,39 +142,64 @@ export default function PopularGuides() {
 
           <div>
             <h2 className="text-xl font-bold text-emerald-950 sm:text-2xl">
-              {content.title}
+              {selectedCategory === "all"
+                ? content.title
+                : `${selectedCategory
+                    .split("-")
+                    .map(
+                      (word) =>
+                        word.charAt(0).toUpperCase() + word.slice(1)
+                    )
+                    .join(" ")} Guides`}
             </h2>
+
             <p className="text-sm text-gray-600">
-              {content.subtitle}
+              {selectedCategory === "all"
+                ? content.subtitle
+                : `Showing guides in this category (${filteredGuides.length})`}
             </p>
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={handleToggle}
-          className="inline-flex items-center gap-2 rounded-full border border-emerald-800 px-4 py-2.5 text-xs font-semibold text-emerald-950 transition hover:bg-emerald-900 hover:text-white"
-        >
-          {showAll ? "Show Less" : content.button}
-          <ArrowRight
-            size={15}
-            className={showAll ? "rotate-180" : ""}
-          />
-        </button>
+        {filteredGuides.length > INITIAL_VISIBLE && (
+          <button
+            type="button"
+            onClick={handleToggle}
+            className="inline-flex items-center gap-2 rounded-full border border-emerald-800 px-4 py-2.5 text-xs font-semibold text-emerald-950 transition hover:bg-emerald-900 hover:text-white"
+          >
+            {showAll ? "Show Less" : content.button}
+            <ArrowRight
+              size={15}
+              className={showAll ? "rotate-180" : ""}
+            />
+          </button>
+        )}
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {visibleGuides.map((guide) => (
-          <GuideCard
-            key={guide.id}
-            guide={guide}
-            isFavorite={favorites.includes(guide.id)}
-            onToggleFavorite={() => toggleFavorite(guide.id)}
-          />
-        ))}
-      </div>
+      {visibleGuides.length > 0 ? (
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {visibleGuides.map((guide) => (
+            <GuideCard
+              key={guide.id}
+              guide={guide}
+              isFavorite={favorites.includes(guide.id)}
+              onToggleFavorite={() => toggleFavorite(guide.id)}
+            />
+          ))}
+        </div>
+      ) : (
+        <div className="rounded-xl border border-dashed border-emerald-200 bg-white px-5 py-12 text-center">
+          <h3 className="text-lg font-semibold text-emerald-950">
+            No guides available yet
+          </h3>
 
-      {showAll && (
+          <p className="mt-2 text-sm text-gray-600">
+            We are working on adding guides to this category.
+          </p>
+        </div>
+      )}
+
+      {showAll && totalPages > 1 && (
         <Pagination
           currentPage={currentPage}
           totalPages={totalPages}
