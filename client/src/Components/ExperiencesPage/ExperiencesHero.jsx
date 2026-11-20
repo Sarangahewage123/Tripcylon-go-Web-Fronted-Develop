@@ -1,4 +1,3 @@
-
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { experiencesContent } from "../../data/Experiences";
@@ -11,8 +10,10 @@ export default function ExperiencesHero() {
       className="relative flex min-h-[310px] items-center overflow-hidden bg-cover bg-center sm:min-h-[340px] lg:min-h-[360px]"
       style={{ backgroundImage: `url(${hero.image})` }}
     >
+      {/* Background Overlay */}
       <div className="absolute inset-0 bg-gradient-to-r from-[#062c22]/90 via-[#073a2d]/55 to-transparent" />
 
+      {/* Hero Content */}
       <div className="relative mx-auto w-full max-w-7xl px-5 py-12 lg:px-8">
         <div className="max-w-xl text-white">
           <span className="inline-flex rounded-full bg-emerald-900/85 px-4 py-2 text-[10px] font-bold tracking-wide sm:text-xs">
@@ -45,6 +46,9 @@ export default function ExperiencesHero() {
           </div>
         </div>
       </div>
+
+      {/* Bottom Curve */}
+      <div className="absolute -bottom-1 left-0 h-8 w-full rounded-t-[50%] bg-[#faf9f1] sm:h-12" />
     </section>
   );
 }

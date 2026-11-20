@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowRight, BookOpen, Search } from "lucide-react";
@@ -80,6 +79,9 @@ export default function TravelGuidesHero() {
 
         </div>
       </div>
+
+      {/* Bottom Curve */}
+      <div className="absolute -bottom-1 left-0 h-8 w-full rounded-t-[50%] bg-[#faf9f1] sm:h-12" />
     </section>
   );
 }
