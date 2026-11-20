@@ -10,6 +10,7 @@ const links = [
   { label: "Experiences", to: "/experiences" },
   { label: "Trip Planner", to: "/trip-planner" },
   { label: "Travel Guides", to: "/travel-guides" },
+  { label: "About Us", to: "/about" },
 ];
 
 export default function Navbar() {
