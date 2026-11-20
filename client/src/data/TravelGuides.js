@@ -14,6 +14,21 @@ import {
   Mail,
 } from "lucide-react";
 
+// Image Imports
+import sigiriyaImage from "../assets/TravelGuidePage/sigiriya.jpeg";
+import ellaImage from "../assets/TravelGuidePage/ella-guide.jpeg";
+import mirissaImage from "../assets/TravelGuidePage/mirissa-guide.jpeg";
+import kandyImage from "../assets/TravelGuidePage/kandy-guide.jpeg";
+import bestTimeImage from "../assets/TravelGuidePage/best-time-guide.jpeg";
+import wildlifeImage from "../assets/TravelGuidePage/wild-life-guide.jpeg";
+import hiddenGemsImage from "../assets/TravelGuidePage/hidden-gem-guide.jpeg";
+
+import galleImage from "../assets/TravelGuidePage/galle-fort-guide.jpeg";
+import yalaImage from "../assets/TravelGuidePage/yala-guide.jpeg";
+import arugamBayImage from "../assets/TravelGuidePage/arugambay-guide.jpeg";
+import nuwaraEliyaImage from "../assets/TravelGuidePage/nuwaraeliya-guide.webp";
+import anuradhapuraImage from "../assets/TravelGuidePage/anuradhapura-guide.jpeg";
+
 // Hero Section
 export const travelGuidesHero = {
   badge: "Travel Guides",
@@ -33,8 +48,7 @@ export const featuredGuide = {
     "Discover the ancient wonder of Sigiriya, explore its history, best time to visit and travel tips for an amazing experience.",
   readTime: "8 min read",
   date: "Oct 25, 2026",
-  image:
-    "src/assets/TravelGuidePage/sigiriya.jpeg",
+  image: sigiriyaImage,
   link: "/travel-guides/sigiriya",
   icon: MapPin,
 };
@@ -79,6 +93,7 @@ export const guideCategories = [
   },
 ];
 
+
 // Popular Travel Guides
 export const popularGuides = [
   {
@@ -87,12 +102,12 @@ export const popularGuides = [
     title: "Top 10 Things to Do in Ella",
     description:
       "From scenic train rides to breathtaking viewpoints...",
-    image:
-      "src/assets/TravelGuidePage/ella-guide.jpeg",
+    image: ellaImage,
     readTime: "6 min read",
     date: "Oct 20, 2026",
     link: "/travel-guides/ella",
     icon: MapPin,
+    categories: ["adventure"],
   },
   {
     id: "mirissa",
@@ -100,12 +115,12 @@ export const popularGuides = [
     title: "Mirissa Travel Guide",
     description:
       "Best beaches, whale watching and more...",
-    image:
-      "src/assets/TravelGuidePage/mirissa-guide.jpeg",
+    image: mirissaImage,
     readTime: "7 min read",
     date: "Oct 18, 2026",
     link: "/travel-guides/mirissa",
     icon: MapPin,
+    categories: ["adventure"],
   },
   {
     id: "kandy",
@@ -113,14 +128,54 @@ export const popularGuides = [
     title: "Discover Kandy",
     description:
       "Culture, history and hidden gems...",
-    image:
-      "src/assets/TravelGuidePage/kandy-guide.jpeg",
+    image: kandyImage,
     readTime: "6 min read",
     date: "Oct 15, 2026",
     link: "/travel-guides/kandy",
     icon: MapPin,
+    categories: ["culture"],
+  },
+  {
+    id: "galle",
+    location: "Galle",
+    title: "Explore Galle Fort",
+    description:
+      "Discover the historic Galle Fort, colonial architecture and beautiful coastal views.",
+    image: galleImage,
+    readTime: "7 min read",
+    date: "Nov 05, 2026",
+    link: "/travel-guides/galle",
+    icon: MapPin,
+    categories: ["culture"],
+  },
+  {
+    id: "yala",
+    location: "Yala",
+    title: "Yala National Park Travel Guide",
+    description:
+      "Explore wildlife, discover safari experiences and spot amazing animals.",
+    image: yalaImage,
+    readTime: "8 min read",
+    date: "Nov 08, 2026",
+    link: "/travel-guides/yala",
+    icon: MapPin,
+    categories: ["wildlife"],
+  },
+  {
+    id: "arugam-bay",
+    location: "Arugam Bay",
+    title: "Arugam Bay Travel Guide",
+    description:
+      "Discover surfing beaches, coastal attractions and local experiences.",
+    image: arugamBayImage,
+    readTime: "6 min read",
+    date: "Nov 10, 2026",
+    link: "/travel-guides/arugam-bay",
+    icon: MapPin,
+    categories: ["adventure"],
   },
 ];
+
 
 // Latest Articles
 export const latestArticles = [
@@ -128,8 +183,7 @@ export const latestArticles = [
     id: "best-time",
     title: "Best Time to Visit Sri Lanka",
     description: "Plan your trip at the perfect time.",
-    image:
-      "src/assets/TravelGuidePage/best-time-guide.jpeg",
+    image: bestTimeImage,
     date: "Oct 12, 2026",
     link: "/travel-guides/best-time-to-visit",
     icon: CalendarDays,
@@ -138,8 +192,7 @@ export const latestArticles = [
     id: "wildlife",
     title: "Wildlife in Sri Lanka",
     description: "Meet the amazing wildlife.",
-    image:
-      "src/assets/TravelGuidePage/wild-life-guide.jpeg",
+    image: wildlifeImage,
     date: "Oct 10, 2026",
     link: "/travel-guides/wildlife",
     icon: CalendarDays,
@@ -148,10 +201,29 @@ export const latestArticles = [
     id: "hidden-gems",
     title: "Hidden Gems of Sri Lanka",
     description: "Explore lesser-known spots.",
-    image:
-      "src/assets/TravelGuidePage/hidden-gem-guide.jpeg",
+    image: hiddenGemsImage,
     date: "Oct 08, 2026",
     link: "/travel-guides/hidden-gems",
+    icon: CalendarDays,
+  },
+  {
+    id: "nuwara-eliya",
+    title: "Discover Nuwara Eliya",
+    description:
+      "Explore beautiful tea plantations, cool weather and scenic mountain views.",
+    image: nuwaraEliyaImage,
+    date: "Nov 12, 2026",
+    link: "/travel-guides/nuwara-eliya",
+    icon: CalendarDays,
+  },
+  {
+    id: "anuradhapura",
+    title: "Explore Ancient Anuradhapura",
+    description:
+      "Discover ancient ruins, sacred sites and Sri Lanka's rich history.",
+    image: anuradhapuraImage,
+    date: "Nov 14, 2026",
+    link: "/travel-guides/anuradhapura",
     icon: CalendarDays,
   },
 ];

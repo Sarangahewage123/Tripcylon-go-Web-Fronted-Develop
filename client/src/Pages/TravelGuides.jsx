@@ -1,4 +1,5 @@
 
+import { useState } from "react";
 import MainLayout from "../Components/layout/MainLayout";
 
 import TravelGuidesHero from "../Components/TravelGuidesPage/TravelGuidesHero";
@@ -9,26 +10,25 @@ import LatestArticles from "../Components/TravelGuidesPage/LatestArticles";
 import Newsletter from "../Components/TravelGuidesPage/Newsletter";
 
 export default function TravelGuides() {
+  const [selectedCategory, setSelectedCategory] = useState("all");
+
   return (
     <MainLayout>
       <main className="min-h-screen bg-[#faf9f1]">
-        {/* Hero Section */}
         <TravelGuidesHero />
 
         <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-8">
-          {/* Featured Guide */}
           <FeaturedGuide />
 
-          {/* Browse Categories */}
-          <GuideCategories />
+          <GuideCategories
+            selectedCategory={selectedCategory}
+            onSelectCategory={setSelectedCategory}
+          />
 
-          {/* Popular Travel Guides */}
-          <PopularGuides />
+          <PopularGuides selectedCategory={selectedCategory} />
 
-          {/* Latest Articles */}
           <LatestArticles />
 
-          {/* Newsletter */}
           <Newsletter />
         </div>
       </main>

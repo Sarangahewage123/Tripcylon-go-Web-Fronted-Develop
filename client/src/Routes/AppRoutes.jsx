@@ -9,6 +9,7 @@ import Experiences from "../Pages/Experiences";
 import ExperienceDetailes from "../Pages/ExperienceDetailes";
 import TripPlanner from "../Pages/TripPlanner";
 import TravelGuides from "../Pages/TravelGuides";
+import TravelGuideDetails from "../Pages/TravelGuideDetails";
 
 // 404 Page
 function NotFoundPage() {
@@ -58,6 +59,9 @@ export default function AppRoutes() {
       <Route path="/trip-planner" element={<TripPlanner />} />
 
       <Route path="/travel-guides" element={<TravelGuides />} />
+
+      <Route path="/travel-guides/:slug" element={<TravelGuideDetails />}
+/>
 
       {/* 404 */}
       <Route path="*" element={<NotFoundPage />} />
