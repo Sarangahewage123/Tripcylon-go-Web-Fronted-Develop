@@ -5,7 +5,7 @@ export default function DestinationsHero() {
   const { hero } = destinationsContent;
 
   return (
-    <section className="relative flex min-h-[205px] items-center overflow-hidden sm:min-h-[240px] lg:min-h-[265px]">
+    <section className="relative flex min-h-[295px] items-center overflow-hidden sm:min-h-[370px] lg:min-h-[400px]">
       <img
         src="src/assets/destinationhero.jpeg"
         alt="Sri Lankan mountains and scenic landscapes"
@@ -27,6 +27,9 @@ export default function DestinationsHero() {
           {hero.description}
         </p>
       </div>
+
+      {/* Bottom Curve */}
+      <div className="absolute -bottom-1 left-0 h-8 w-full rounded-t-[50%] bg-[#faf9f1] sm:h-12" />
     </section>
   );
 }
