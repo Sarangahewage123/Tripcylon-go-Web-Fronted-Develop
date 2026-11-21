@@ -11,6 +11,7 @@ const links = [
   { label: "Trip Planner", to: "/trip-planner" },
   { label: "Travel Guides", to: "/travel-guides" },
   { label: "About Us", to: "/about" },
+  { label: "Contact", to: "/contact" },
 ];
 
 export default function Navbar() {
@@ -37,6 +38,7 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-emerald-950/10 bg-[#fffdf8]/95 backdrop-blur">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 lg:px-8">
+
         {/* Logo */}
         <Link
           to="/"
