@@ -1,30 +1,31 @@
 
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   Mail,
   Send,
   ArrowLeft,
   Plane,
-  CheckCircle,
 } from "lucide-react";
 
 function ForgotPasswordForm() {
+  const navigate = useNavigate();
+
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
-  const [success, setSuccess] = useState(false);
 
   const handleSubmit = (e) => {
     e.preventDefault();
 
     setError("");
-    setSuccess(false);
 
+    // Check empty email
     if (!email.trim()) {
       setError("Please enter your email address.");
       return;
     }
 
+    // Validate email format
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     if (!emailPattern.test(email)) {
@@ -32,9 +33,10 @@ function ForgotPasswordForm() {
       return;
     }
 
-    // Frontend demo only.
-    // Connect the password recovery API here later.
-    setSuccess(true);
+    // Navigate to OTP Verification page
+    navigate("/verify-otp", {
+      state: { email: email },
+    });
   };
 
   return (
@@ -91,96 +93,62 @@ function ForgotPasswordForm() {
 
           </div>
 
-          {/* Success Message */}
-          {success ? (
+          {/* Email Form */}
+          <form
+            onSubmit={handleSubmit}
+            className="space-y-6"
+          >
 
-            <div className="rounded-2xl border border-green-200 bg-green-50 px-5 py-7 text-center">
+            {/* Email Input */}
+            <div>
 
-              <CheckCircle
-                size={45}
-                className="mx-auto mb-4 text-[#087A4B]"
-              />
-
-              <h3 className="text-xl font-bold text-[#06442F]">
-                Request Submitted!
-              </h3>
-
-              <p className="mt-3 break-words text-sm leading-relaxed text-gray-600">
-                Your email address is ready for verification.
-                Connect the backend to send the actual verification code.
-              </p>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setSuccess(false);
-                  setEmail("");
-                }}
-                className="mt-5 text-sm font-semibold text-[#07543B] underline underline-offset-4"
+              <label
+                htmlFor="recovery-email"
+                className="sr-only"
               >
-                Try another email
-              </button>
+                Email Address
+              </label>
 
-            </div>
+              <div className="flex h-[68px] items-center gap-4 rounded-2xl border border-gray-300 px-5 transition focus-within:border-[#07543B] focus-within:ring-2 focus-within:ring-[#07543B]/10">
 
-          ) : (
+                <Mail
+                  size={23}
+                  className="shrink-0 text-[#06442F]"
+                />
 
-            /* Email Form */
-            <form
-              onSubmit={handleSubmit}
-              className="space-y-6"
-            >
-
-              {/* Email Input */}
-              <div>
-
-                <label
-                  htmlFor="recovery-email"
-                  className="sr-only"
-                >
-                  Email Address
-                </label>
-
-                <div className="flex h-[68px] items-center gap-4 rounded-2xl border border-gray-300 px-5 transition focus-within:border-[#07543B] focus-within:ring-2 focus-within:ring-[#07543B]/10">
-
-                  <Mail
-                    size={23}
-                    className="shrink-0 text-[#06442F]"
-                  />
-
-                  <input
-                    id="recovery-email"
-                    type="email"
-                    value={email}
-                    onChange={(e) => {
-                      setEmail(e.target.value);
-                      setError("");
-                    }}
-                    placeholder="Email Address"
-                    className="h-full w-full bg-transparent text-base font-medium text-gray-700 outline-none placeholder:text-gray-400"
-                  />
-
-                </div>
-
-                {error && (
-                  <p className="mt-2 text-sm font-medium text-red-600">
-                    {error}
-                  </p>
-                )}
+                <input
+                  id="recovery-email"
+                  type="email"
+                  value={email}
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                    setError("");
+                  }}
+                  placeholder="Email Address"
+                  className="h-full w-full bg-transparent text-base font-medium text-gray-700 outline-none placeholder:text-gray-400"
+                />
 
               </div>
 
-              {/* Send Verification Code */}
-              <button
-                type="submit"
-                className="flex h-[65px] w-full items-center justify-center gap-3 rounded-2xl bg-[#06442F] px-5 text-base font-bold text-white shadow-md transition hover:bg-[#07543B] hover:shadow-lg sm:text-lg"
-              >
-                <Send size={21} />
-                Send Verification Code
-              </button>
+              {/* Validation Error */}
+              {error && (
+                <p className="mt-2 text-sm font-medium text-red-600">
+                  {error}
+                </p>
+              )}
 
-            </form>
-          )}
+            </div>
+
+            {/* Send Verification Code */}
+            <button
+              type="submit"
+              className="flex h-[65px] w-full items-center justify-center gap-3 rounded-2xl bg-[#06442F] px-5 text-base font-bold text-white shadow-md transition hover:bg-[#07543B] hover:shadow-lg sm:text-lg"
+            >
+              <Send size={21} />
+              Send Verification Code
+            </button>
+
+          </form>
 
           {/* Divider */}
           <div className="my-7 flex items-center gap-4">
