@@ -13,6 +13,8 @@ import TravelGuideDetails from "../Pages/TravelGuideDetails";
 import About from "../Pages/About";
 import Contact from "../Pages/Contact";
 import Login from "../Pages/Login";
+import Signup from "../Pages/Signup";
+import ForgotPassword from "../Pages/ForgotPassword";
 
 // 404 Page
 function NotFoundPage() {
@@ -71,9 +73,14 @@ export default function AppRoutes() {
       {/* About */}
       <Route path="/about" element={<About />} />
 
-      <Route path="/contact" element={<Contact />} />`
+      <Route path="/contact" element={<Contact />} />
       
-      <Route path="/login" element={<Login />} />`
+      <Route path="/login" element={<Login />} />
+
+      <Route path="/register" element={<Signup />} />
+
+      <Route path="/forgot-password"element={<ForgotPassword />}
+/>
 
       {/* 404 */}
       <Route path="*" element={<NotFoundPage />} />
