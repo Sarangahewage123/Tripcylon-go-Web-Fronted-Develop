@@ -17,6 +17,7 @@ import Signup from "../Pages/Signup";
 import ForgotPassword from "../Pages/ForgotPassword";
 import OtpVerification from "../Pages/OtpVerification";
 import ResetPassword from "../Pages/ResetPassword";
+import Dashboard from "../Pages/Dashboard";
 
 // 404 Page
 function NotFoundPage() {
@@ -85,8 +86,9 @@ export default function AppRoutes() {
 
       <Route path="/verify-otp" element={<OtpVerification />}/>
 
-      <Route
-  path="/reset-password" element={<ResetPassword />}/>
+      <Route path="/reset-password" element={<ResetPassword />}/>
+
+  <Route path="/dashboard" element={<Dashboard />} />
 
       {/* 404 */}
       <Route path="*" element={<NotFoundPage />} />
