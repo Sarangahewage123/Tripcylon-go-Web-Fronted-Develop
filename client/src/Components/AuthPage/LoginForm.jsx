@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   Mail,
   LockKeyhole,
@@ -12,18 +12,18 @@ import {
 import { loginContent } from "../../data/Auth";
 
 function LoginForm() {
+  const navigate = useNavigate();
+
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(true);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
-  const [success, setSuccess] = useState("");
 
   const handleSubmit = (e) => {
     e.preventDefault();
 
     setError("");
-    setSuccess("");
 
     if (!email.trim() || !password.trim()) {
       setError("Please enter your email and password.");
@@ -42,12 +42,15 @@ function LoginForm() {
       return;
     }
 
-    // Frontend demo only. Connect this to your backend login API later.
-    setSuccess("Login form validated successfully. Backend authentication is not connected yet.");
+    // Frontend demo only.
+    // Connect backend authentication API here later.
+
+    navigate("/dashboard");
   };
 
   return (
     <section className="relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-[#F8F5E9] px-5 py-16 sm:px-8 lg:w-[49%] lg:px-10">
+
       {/* Decorative Background */}
       <div className="pointer-events-none absolute -right-24 top-20 h-72 w-72 rounded-full bg-[#D9E2C8]/40 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-20 left-0 h-72 w-72 rounded-full bg-[#E6D4A5]/30 blur-3xl" />
@@ -60,6 +63,7 @@ function LoginForm() {
       </p>
 
       <div className="relative z-10 w-full max-w-[510px] pt-6">
+
         {/* Plane Icon */}
         <div className="absolute left-1/2 top-0 z-20 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-4 border-[#F8F5E9] bg-[#06442F] text-white shadow-lg">
           <Plane size={38} fill="white" />
@@ -67,22 +71,26 @@ function LoginForm() {
 
         {/* Login Card */}
         <div className="rounded-[28px] border border-white/80 bg-white/85 px-6 pb-8 pt-16 shadow-[0_12px_40px_rgba(0,0,0,0.12)] backdrop-blur-md sm:px-10 sm:pb-10">
+
           <div className="mb-8 text-center">
             <h2 className="text-2xl font-extrabold text-[#0B4935] sm:text-3xl">
               {loginContent.title}
             </h2>
+
             <p className="mt-2 text-sm text-gray-600 sm:text-base">
               {loginContent.description}
             </p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
+
             {/* Email */}
             <div className="relative">
               <Mail
                 size={21}
                 className="absolute left-4 top-1/2 -translate-y-1/2 text-[#0B4935]"
               />
+
               <input
                 type="email"
                 placeholder={loginContent.emailPlaceholder}
@@ -99,6 +107,7 @@ function LoginForm() {
                 size={21}
                 className="absolute left-4 top-1/2 -translate-y-1/2 text-[#0B4935]"
               />
+
               <input
                 type={showPassword ? "text" : "password"}
                 placeholder={loginContent.passwordPlaceholder}
@@ -114,7 +123,11 @@ function LoginForm() {
                 aria-label={showPassword ? "Hide password" : "Show password"}
                 className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-600 transition hover:text-[#0B4935]"
               >
-                {showPassword ? <EyeOff size={21} /> : <Eye size={21} />}
+                {showPassword ? (
+                  <EyeOff size={21} />
+                ) : (
+                  <Eye size={21} />
+                )}
               </button>
             </div>
 
@@ -138,16 +151,13 @@ function LoginForm() {
               </Link>
             </div>
 
-            {/* Feedback */}
+            {/* Error Message */}
             {error && (
-              <p role="alert" className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-600">
+              <p
+                role="alert"
+                className="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-600"
+              >
                 {error}
-              </p>
-            )}
-
-            {success && (
-              <p role="status" className="rounded-lg bg-green-50 px-4 py-3 text-sm text-green-700">
-                {success}
               </p>
             )}
 
@@ -159,30 +169,39 @@ function LoginForm() {
               <LogIn size={25} />
               {loginContent.loginButton}
             </button>
+
           </form>
 
           {/* Divider */}
           <div className="my-6 flex items-center gap-4">
             <div className="h-px flex-1 bg-gray-300" />
+
             <span className="whitespace-nowrap text-sm text-gray-600">
               {loginContent.continueWith}
             </span>
+
             <div className="h-px flex-1 bg-gray-300" />
           </div>
 
           {/* Google Button */}
           <button
             type="button"
-            onClick={() => setError("Google authentication is not connected yet.")}
+            onClick={() =>
+              setError("Google authentication is not connected yet.")
+            }
             className="flex h-14 w-full items-center justify-center gap-3 rounded-2xl border border-[#52746B] bg-white text-base font-semibold text-gray-700 transition hover:bg-gray-50"
           >
-            <span className="text-2xl font-extrabold text-[#4285F4]">G</span>
+            <span className="text-2xl font-extrabold text-[#4285F4]">
+              G
+            </span>
+
             {loginContent.googleButton}
           </button>
 
           {/* Register Link */}
           <p className="mt-7 text-center text-sm text-gray-600 sm:text-base">
             {loginContent.noAccount}{" "}
+
             <Link
               to="/register"
               className="ml-1 inline-flex items-center gap-1 font-bold text-[#0B6846] transition hover:text-[#D49B3E]"
@@ -191,6 +210,7 @@ function LoginForm() {
               <span aria-hidden="true">→</span>
             </Link>
           </p>
+
         </div>
       </div>
     </section>
