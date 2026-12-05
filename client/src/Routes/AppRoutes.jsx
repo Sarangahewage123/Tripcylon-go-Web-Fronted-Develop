@@ -19,6 +19,7 @@ import OtpVerification from "../Pages/OtpVerification";
 import ResetPassword from "../Pages/ResetPassword";
 import Dashboard from "../Pages/Dashboard";
 import MyTrips from "../Pages/MyTrips";
+import Favorites from "../Pages/Favorites";
 
 // 404 Page
 function NotFoundPage() {
@@ -92,6 +93,8 @@ export default function AppRoutes() {
   <Route path="/dashboard" element={<Dashboard />} />
 
   <Route path="/my-trips" element={<MyTrips />} />
+
+  <Route path="/favorites" element={<Favorites />} />
 
       {/* 404 */}
       <Route path="*" element={<NotFoundPage />} />
