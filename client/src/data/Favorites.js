@@ -60,44 +60,44 @@ export const favoriteDestinations = [
 export const favoriteExperiences = [
   {
     id: 7,
-    name: "Ella Train Journey",
+    name: "whale watching mirissa",
     location: "Ella, Sri Lanka",
     rating: 4.9,
     reviews: "9k",
-    image: "/images/ella2.jpg",
-    link: "/experiences/ella-train-journey",
+    image: "/images/whale-watch.jpeg",
+    link: "/experiences/whale-watching-mirissa",
   },
   {
     id: 8,
-    name: "Galle Heritage Walk",
-    location: "Galle, Sri Lanka",
+    name: "Explore Sigiriya Rock Fortress",
+    location: "Sigiriya, Sri Lanka",
     rating: 4.8,
     reviews: "4k",
-    image: "/images/gallefort2.jpeg",
-    link: "/experiences/galle-heritage-walk",
+    image: "/images/sigiriya-hero-2.jpeg",
+    link: "/experiences/sigiriya-rock-fortress",
   },
   {
     id: 9,
-    name: "Sigiriya Sunrise Hike",
-    location: "Sigiriya, Sri Lanka",
+    name: "Safari Adventure in Udawalawe",
+    location: "Udawalawe, Sri Lanka",
     rating: 4.9,
     reviews: "5k",
-    image: "/images/sigiriya-1.jpg",
-    link: "/experiences/sigiriya-sunrise-hike",
+    image: "/images/udawalawa.jpg",
+    link: "/experiences/safari-udawalawe",
   },
   {
     id: 10,
-    name: "Hill Country Exploration",
-    location: "Nuwara Eliya, Sri Lanka",
+    name: "Sunrise Hike at Little Adam's Peak",
+    location: "Ella, Sri Lanka",
     rating: 4.7,
     reviews: "3k",
-    image: "/images/nuwaraeliya-guide.webp",
-    link: "/experiences/hill-country-exploration",
+    image: "/images/adventure-category.jpeg",
+    link: "/experiences/sunrise-little-adams-peak",
   },
 ];
 
 export const favoritesHero = {
-  image: "/images/sigiriya-1.jpg",
+  image: "/images/fav-hero.jpeg",
 };
 
 export const explorePromo = {
