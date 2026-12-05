@@ -20,6 +20,7 @@ import ResetPassword from "../Pages/ResetPassword";
 import Dashboard from "../Pages/Dashboard";
 import MyTrips from "../Pages/MyTrips";
 import Favorites from "../Pages/Favorites";
+import Profile from "../Pages/Profile";
 
 // 404 Page
 function NotFoundPage() {
@@ -95,6 +96,8 @@ export default function AppRoutes() {
   <Route path="/my-trips" element={<MyTrips />} />
 
   <Route path="/favorites" element={<Favorites />} />
+
+  <Route path="/profile" element={<Profile />} />
 
       {/* 404 */}
       <Route path="*" element={<NotFoundPage />} />
