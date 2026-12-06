@@ -3,8 +3,8 @@ import { useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Send, ArrowRight, CalendarDays } from "lucide-react";
 
-import Sidebar from "../Components/Layout/Sidebar";
-import Topbar from "../Components/Layout/Topbar";
+import Sidebar from "../Components/layout/Sidebar";
+import Topbar from "../Components/layout/Topbar";
 
 import MyTripsHero from "../Components/MyTrips/MyTripsHero";
 import TripFilters from "../Components/MyTrips/TripFilters";

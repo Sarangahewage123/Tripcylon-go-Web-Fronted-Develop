@@ -1,8 +1,8 @@
 
 import { useMemo, useState } from "react";
 
-import Sidebar from "../Components/Layout/Sidebar";
-import Topbar from "../Components/Layout/Topbar";
+import Sidebar from "../Components/layout/Sidebar";
+import Topbar from "../Components/layout/Topbar";
 
 import NotificationsHero from "../Components/Notifications/NotificationsHero";
 import NotificationFilters from "../Components/Notifications/NotificationFilters";

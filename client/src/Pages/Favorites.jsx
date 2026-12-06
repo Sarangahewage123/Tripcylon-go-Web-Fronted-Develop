@@ -3,8 +3,8 @@ import { useState } from "react";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
-import Sidebar from "../Components/Layout/Sidebar";
-import Topbar from "../Components/Layout/Topbar";
+import Sidebar from "../Components/layout/Sidebar";
+import Topbar from "../Components/layout/Topbar";
 
 import FavoritesHero from "../Components/Favorites/FavoritesHero";
 import FavoriteTabs from "../Components/Favorites/FavoriteTabs";

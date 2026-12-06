@@ -2,8 +2,8 @@
 import { useState } from "react";
 import { Check, RotateCcw, Palette } from "lucide-react";
 
-import Sidebar from "../Components/Layout/Sidebar";
-import Topbar from "../Components/Layout/Topbar";
+import Sidebar from "../Components/layout/Sidebar";
+import Topbar from "../Components/layout/Topbar";
 
 import SettingsHero from "../Components/Settings/SettingsHero";
 import SettingsTabs from "../Components/Settings/SettingsTabs";
