@@ -19,13 +19,13 @@ function ForgotPasswordForm() {
 
     setError("");
 
-    // Check empty email
+    //Check empty email
     if (!email.trim()) {
       setError("Please enter your email address.");
       return;
     }
 
-    // Validate email format
+    //Validate email format
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     if (!emailPattern.test(email)) {
@@ -33,7 +33,7 @@ function ForgotPasswordForm() {
       return;
     }
 
-    // Navigate to OTP Verification page
+    //Navigate to OTP Verification page
     navigate("/verify-otp", {
       state: { email: email },
     });
@@ -44,7 +44,7 @@ function ForgotPasswordForm() {
 
       <div className="w-full max-w-[540px]">
 
-        {/* Top Heading */}
+        {/*heading */}
         <div className="mb-8 flex items-center justify-between">
 
           <span className="text-sm font-semibold tracking-wide text-[#07543B]">
@@ -59,10 +59,10 @@ function ForgotPasswordForm() {
 
         </div>
 
-        {/* Form Card */}
+        {/*form card*/}
         <div className="relative rounded-[28px] border border-white bg-white/90 px-6 pb-9 pt-16 shadow-[0_15px_45px_rgba(0,0,0,0.12)] sm:px-10 sm:pb-12 sm:pt-20">
 
-          {/* Email Icon */}
+          {/* email icon */}
           <div className="absolute -top-12 left-1/2 flex h-24 w-24 -translate-x-1/2 items-center justify-center rounded-full border-4 border-[#F8F5E9] bg-[#06442F] shadow-lg">
 
             <Mail
@@ -79,7 +79,7 @@ function ForgotPasswordForm() {
 
           </div>
 
-          {/* Heading */}
+          {/*heading*/}
           <div className="mb-8 text-center">
 
             <h2 className="text-2xl font-extrabold text-[#06442F] sm:text-3xl">
@@ -93,13 +93,13 @@ function ForgotPasswordForm() {
 
           </div>
 
-          {/* Email Form */}
+          {/* email form */}
           <form
             onSubmit={handleSubmit}
             className="space-y-6"
           >
 
-            {/* Email Input */}
+            {/* email input */}
             <div>
 
               <label
@@ -130,7 +130,7 @@ function ForgotPasswordForm() {
 
               </div>
 
-              {/* Validation Error */}
+              {/* validation error */}
               {error && (
                 <p className="mt-2 text-sm font-medium text-red-600">
                   {error}
@@ -139,7 +139,7 @@ function ForgotPasswordForm() {
 
             </div>
 
-            {/* Send Verification Code */}
+            {/* sending verification code */}
             <button
               type="submit"
               className="flex h-[65px] w-full items-center justify-center gap-3 rounded-2xl bg-[#06442F] px-5 text-base font-bold text-white shadow-md transition hover:bg-[#07543B] hover:shadow-lg sm:text-lg"
@@ -150,7 +150,7 @@ function ForgotPasswordForm() {
 
           </form>
 
-          {/* Divider */}
+          {/* divider */}
           <div className="my-7 flex items-center gap-4">
 
             <div className="h-px flex-1 bg-gray-300" />
@@ -163,7 +163,7 @@ function ForgotPasswordForm() {
 
           </div>
 
-          {/* Back to Login */}
+          {/* back to login */}
           <Link
             to="/login"
             className="flex h-[62px] w-full items-center justify-center gap-3 rounded-2xl border border-[#07543B] text-base font-bold text-[#06442F] transition hover:bg-[#06442F] hover:text-white sm:text-lg"
@@ -172,7 +172,7 @@ function ForgotPasswordForm() {
             Back to Login
           </Link>
 
-          {/* Footer */}
+          {/* footer */}
           <p className="mt-7 text-center text-xs text-gray-400">
             Your journey with TripCylon Go is just one step away.
           </p>

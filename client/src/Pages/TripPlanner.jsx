@@ -263,12 +263,38 @@ function TripPlanner() {
 
   // Save a new trip or update existing trip
   const handleSaveTrip = () => {
+    // Save destination names together with their images
     const tripDestinations = [
-      ...new Set(
-        days.flatMap((day) =>
-          day.items.map((item) => item.name).filter(Boolean)
-        )
-      ),
+      ...new Map(
+        days
+          .flatMap((day) => day.items || [])
+          .filter((item) => item.name)
+          .map((item) => {
+            const destinationId =
+              item.destinationId || item.experienceId || item.id;
+
+            return [
+              destinationId,
+              {
+                id: destinationId,
+                name: item.name,
+                image:
+                  item.image ||
+                  item.experience?.image ||
+                  "",
+                region:
+                  item.region ||
+                  item.experience?.region ||
+                  "",
+                location:
+                  item.location ||
+                  item.experience?.location ||
+                  "",
+                type: item.type || "destination",
+              },
+            ];
+          })
+      ).values(),
     ];
 
     const tripToSave = {
@@ -359,14 +385,12 @@ function TripPlanner() {
   return (
     <MainLayout>
       <main className="min-h-screen bg-white">
-
         {/* Hero */}
         <TripPlannerHero
           onStart={() => scrollToSection("trip-details")}
         />
 
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-
           {/* Trip Details */}
           <section id="trip-details" className="scroll-mt-24">
             <TripDetailsForm
@@ -445,7 +469,6 @@ function TripPlanner() {
               onDelete={handleDeleteTrip}
             />
           </section>
-
         </div>
       </main>
 
@@ -481,7 +504,6 @@ function TripPlanner() {
         onViewTrips={handleViewSavedTrips}
         onBackHome={handleBackHome}
       />
-
     </MainLayout>
   );
 }

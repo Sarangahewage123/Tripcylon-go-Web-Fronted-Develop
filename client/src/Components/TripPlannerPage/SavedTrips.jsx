@@ -1,3 +1,4 @@
+
 import {
   CalendarDays,
   MapPin,
@@ -6,6 +7,7 @@ import {
   Trash2,
   Compass,
 } from "lucide-react";
+
 import {
   tripPlannerContent,
   formatTripDate,
@@ -69,7 +71,9 @@ function SavedTrips({ trips = [], onEdit, onDelete }) {
               <div className="space-y-3 px-5 pb-5">
                 <div className="flex items-center gap-2 text-sm text-gray-600">
                   <MapPin size={16} className="text-emerald-600" />
-                  <span>{trip.start || "Starting location not selected"}</span>
+                  <span>
+                    {trip.start || "Starting location not selected"}
+                  </span>
                 </div>
 
                 <div className="flex items-center gap-2 text-sm text-gray-600">
@@ -81,30 +85,87 @@ function SavedTrips({ trips = [], onEdit, onDelete }) {
 
                 <div className="flex items-center gap-2 text-sm text-gray-600">
                   <Users size={16} className="text-emerald-600" />
-                  <span>{trip.travelers || "Travelers not selected"}</span>
+                  <span>
+                    {trip.travelers || "Travelers not selected"}
+                  </span>
                 </div>
 
+                {/* Destination Images */}
                 <div className="border-t border-gray-100 pt-4">
-                  <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-gray-400">
+                  <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-gray-400">
                     Destinations
                   </p>
 
-                  <div className="flex flex-wrap gap-2">
-                    {trip.destinations?.length > 0 ? (
-                      trip.destinations.map((destination, index) => (
-                        <span
-                          key={`${destination}-${index}`}
-                          className="rounded-full bg-gray-100 px-3 py-1 text-xs text-gray-600"
-                        >
-                          {destination}
-                        </span>
-                      ))
-                    ) : (
-                      <span className="text-xs text-gray-400">
-                        No destinations added
-                      </span>
-                    )}
-                  </div>
+                  {trip.destinations?.length > 0 ? (
+                    <div className="grid grid-cols-2 gap-3">
+                      {trip.destinations.map((destination, index) => {
+                        // Support both new object data and old string data
+                        const destinationName =
+                          typeof destination === "string"
+                            ? destination
+                            : destination.name;
+
+                        const destinationImage =
+                          typeof destination === "string"
+                            ? ""
+                            : destination.image;
+
+                        const destinationRegion =
+                          typeof destination === "string"
+                            ? ""
+                            : destination.region;
+
+                        const destinationId =
+                          typeof destination === "string"
+                            ? destination
+                            : destination.id || destination.name;
+
+                        return (
+                          <div
+                            key={`${destinationId}-${index}`}
+                            className="group overflow-hidden rounded-xl border border-gray-100 bg-white"
+                          >
+                            <div className="h-28 overflow-hidden bg-gray-100">
+                              {destinationImage ? (
+                                <img
+                                  src={destinationImage}
+                                  alt={destinationName || "Destination"}
+                                  loading="lazy"
+                                  className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                                  onError={(event) => {
+                                    event.currentTarget.style.display = "none";
+                                  }}
+                                />
+                              ) : (
+                                <div className="flex h-full items-center justify-center">
+                                  <MapPin
+                                    size={26}
+                                    className="text-gray-400"
+                                  />
+                                </div>
+                              )}
+                            </div>
+
+                            <div className="p-3">
+                              <h4 className="truncate text-sm font-semibold text-slate-800">
+                                {destinationName || "Destination"}
+                              </h4>
+
+                              {destinationRegion && (
+                                <p className="mt-1 truncate text-xs text-gray-400">
+                                  {destinationRegion}
+                                </p>
+                              )}
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  ) : (
+                    <span className="text-xs text-gray-400">
+                      No destinations added
+                    </span>
+                  )}
                 </div>
               </div>
 

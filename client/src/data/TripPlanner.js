@@ -1,3 +1,4 @@
+
 import {
   Leaf,
   Camera,
@@ -28,6 +29,15 @@ import {
   Footprints,
   Map,
 } from "lucide-react";
+
+import {
+  destinationData,
+  featuredDestinations,
+} from "./Destinations";
+
+// =====================================================
+// TRIP PLANNER CONTENT
+// =====================================================
 
 export const tripPlannerContent = {
   hero: {
@@ -136,6 +146,10 @@ export const tripPlannerContent = {
   },
 };
 
+// =====================================================
+// PREFERENCE OPTIONS
+// =====================================================
+
 export const preferenceOptions = [
   { id: "nature", label: "Nature", icon: Leaf },
   { id: "adventure", label: "Adventure", icon: Mountain },
@@ -147,33 +161,41 @@ export const preferenceOptions = [
   { id: "water", label: "Water Activities", icon: Palmtree },
 ];
 
+// =====================================================
+// STARTING LOCATIONS
+// =====================================================
+
 export const startingLocations = [
-"Colombo",   
-"Gampaha",   
-"Kalutara",   
-"Kandy",   
-"Matale",   
-"Nuwara Eliya",   
-"Galle",   
-"Matara",   
-"Hambantota",   
-"Jaffna",   
-"Kilinochchi",   
-"Mannar",   
-"Vavuniya",   
-"Mullaitivu",   
-"Batticaloa",   
-"Ampara",   
-"Trincomalee",   
-"Kurunegala",   
-"Puttalam",   
-"Anuradhapura",   
-"Polonnaruwa",   
-"Badulla",   
-"Monaragala",
-"Ratnapura",
-"Kegalle",
+  "Colombo",
+  "Gampaha",
+  "Kalutara",
+  "Kandy",
+  "Matale",
+  "Nuwara Eliya",
+  "Galle",
+  "Matara",
+  "Hambantota",
+  "Jaffna",
+  "Kilinochchi",
+  "Mannar",
+  "Vavuniya",
+  "Mullaitivu",
+  "Batticaloa",
+  "Ampara",
+  "Trincomalee",
+  "Kurunegala",
+  "Puttalam",
+  "Anuradhapura",
+  "Polonnaruwa",
+  "Badulla",
+  "Monaragala",
+  "Ratnapura",
+  "Kegalle",
 ];
+
+// =====================================================
+// TRAVELER OPTIONS
+// =====================================================
 
 export const travelerOptions = [
   "1 Person",
@@ -184,6 +206,10 @@ export const travelerOptions = [
   "6+ People",
 ];
 
+// =====================================================
+// BUDGET OPTIONS
+// =====================================================
+
 export const budgetOptions = [
   { value: "budget", label: "Budget Friendly" },
   { value: "moderate", label: "Moderate" },
@@ -191,13 +217,41 @@ export const budgetOptions = [
   { value: "luxury", label: "Luxury" },
 ];
 
+// =====================================================
+// DESTINATION IMAGE LOOKUP
+// =====================================================
+
+const getDestinationPageImage = (id) => {
+  const destination = destinationData.find((item) => {
+    if (id === "galle") {
+      return item.id === "galle-fort";
+    }
+
+    return item.id === id;
+  });
+
+  if (destination) {
+    return destination.image;
+  }
+
+  const featured = featuredDestinations.find(
+    (item) => item.id === id
+  );
+
+  return featured?.image || "";
+};
+
+// =====================================================
+// DESTINATIONS
+// =====================================================
+
 export const destinations = [
   {
     id: "sigiriya",
     name: "Sigiriya",
     region: "Central Province",
     category: "Culture",
-    image: "/TripPlanner/sigiriya.jpg",
+    image: "",
     shortDescription: "Discover the ancient Lion Rock fortress.",
     description:
       "Explore the iconic Sigiriya Rock Fortress, ancient gardens, and surrounding landscapes.",
@@ -210,7 +264,7 @@ export const destinations = [
     name: "Ella",
     region: "Uva Province",
     category: "Nature",
-    image: "/TripPlanner/ella.jpg",
+    image: "",
     shortDescription: "Enjoy breathtaking mountain views.",
     description:
       "Discover scenic viewpoints, waterfalls, tea plantations, and beautiful hiking trails.",
@@ -223,7 +277,7 @@ export const destinations = [
     name: "Kandy",
     region: "Central Province",
     category: "Culture",
-    image: "/TripPlanner/kandy.jpg",
+    image: "",
     shortDescription: "Experience Sri Lankan heritage.",
     description:
       "Visit the Temple of the Tooth, Kandy Lake, and the beautiful surrounding hills.",
@@ -236,7 +290,7 @@ export const destinations = [
     name: "Galle",
     region: "Southern Province",
     category: "Culture",
-    image: "/TripPlanner/galle.jpg",
+    image: "",
     shortDescription: "Explore the historic coastal fort.",
     description:
       "Walk through Galle Fort, discover colonial architecture, and enjoy coastal views.",
@@ -249,7 +303,7 @@ export const destinations = [
     name: "Mirissa",
     region: "Southern Province",
     category: "Beaches",
-    image: "/TripPlanner/mirissa.jpg",
+    image: "",
     shortDescription: "Relax on beautiful tropical beaches.",
     description:
       "Enjoy beach activities, coastal restaurants, and seasonal whale watching.",
@@ -262,7 +316,7 @@ export const destinations = [
     name: "Trincomalee",
     region: "Eastern Province",
     category: "Beaches",
-    image: "/TripPlanner/trincomalee.jpg",
+    image: "",
     shortDescription: "Discover peaceful eastern beaches.",
     description:
       "Explore Nilaveli Beach, Pigeon Island, and the coastal attractions of Trincomalee.",
@@ -275,7 +329,7 @@ export const destinations = [
     name: "Udawalawe",
     region: "Sabaragamuwa Province",
     category: "Wildlife",
-    image: "/TripPlanner/udawalawe.jpg",
+    image: "",
     shortDescription: "Experience an unforgettable wildlife safari.",
     description:
       "Explore Udawalawe National Park and observe elephants and other wildlife.",
@@ -288,7 +342,7 @@ export const destinations = [
     name: "Nuwara Eliya",
     region: "Central Province",
     category: "Nature",
-    image: "/TripPlanner/nuwara-eliya.jpg",
+    image: "",
     shortDescription: "Enjoy cool weather and tea country.",
     description:
       "Visit tea plantations, waterfalls, gardens, and scenic mountain landscapes.",
@@ -296,12 +350,36 @@ export const destinations = [
     estimatedCost: "LKR 12,000",
     tags: ["nature", "hiking"],
   },
-];
+].map((destination) => ({
+  ...destination,
+  image: getDestinationPageImage(destination.id),
+}));
+
+// =====================================================
+// DESTINATION HELPERS
+// =====================================================
+
+export const getDestinationById = (id) =>
+  destinations.find((destination) => destination.id === id);
+
+export const getDestinationByName = (name) =>
+  destinations.find(
+    (destination) =>
+      destination.name.toLowerCase() === String(name).toLowerCase()
+  );
+
+// =====================================================
+// ITINERARY CONTENT
+// =====================================================
 
 export const itineraryContent = {
   title: "Your Journey",
   description: "Plan each day of your adventure.",
 };
+
+// =====================================================
+// TRIP INFORMATION CARDS
+// =====================================================
 
 export const tripInformationCards = [
   {
@@ -321,6 +399,10 @@ export const tripInformationCards = [
   },
 ];
 
+// =====================================================
+// INITIAL TRIP FORM
+// =====================================================
+
 export const initialTripForm = {
   name: "",
   start: "",
@@ -330,14 +412,9 @@ export const initialTripForm = {
   budget: "moderate",
 };
 
-export const getDestinationById = (id) =>
-  destinations.find((destination) => destination.id === id);
-
-export const getDestinationByName = (name) =>
-  destinations.find(
-    (destination) =>
-      destination.name.toLowerCase() === String(name).toLowerCase()
-  );
+// =====================================================
+// DATE FORMATTER
+// =====================================================
 
 export const formatTripDate = (date) => {
   if (!date) return "";
@@ -348,6 +425,10 @@ export const formatTripDate = (date) => {
     year: "numeric",
   });
 };
+
+// =====================================================
+// PLANNER ICONS
+// =====================================================
 
 export const plannerIcons = {
   MapPin,

@@ -25,7 +25,6 @@ import {
   Sparkles,
 } from "lucide-react";
 
-// Keep icon imports centralized for homepage components.
 export const HomeIcons = {
   MapPin,
   CalendarDays,

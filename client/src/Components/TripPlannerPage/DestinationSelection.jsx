@@ -2,13 +2,9 @@
 import { useMemo, useState } from "react";
 import { Search, ArrowRight } from "lucide-react";
 
-// Reuse existing Destinations page data
+
 import { destinationData } from "../../data/Destinations";
-
-// Reuse existing Destinations page card
 import DestinationCard from "../DestinationPage/DestinationCard";
-
-// Existing Trip Planner content
 import { tripPlannerContent } from "../../data/TripPlanner";
 
 export default function DestinationSelection({
@@ -33,6 +29,7 @@ export default function DestinationSelection({
 
   return (
     <section>
+
       {/* Section Heading */}
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
@@ -75,7 +72,7 @@ export default function DestinationSelection({
         />
       </div>
 
-      {/* Destination Cards - Show 6 cards */}
+      {/* Destination Cards*/}
       {filteredDestinations.length > 0 ? (
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {filteredDestinations.slice(0, 8).map((destination, index) => (

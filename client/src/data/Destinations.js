@@ -1,25 +1,43 @@
 
 import {
+  Leaf,
+  Landmark,
+  Mountain,
+  Waves,
   MapPin,
+  CalendarDays,
+  Compass,
+  Heart,
+  Star,
+  List,
+  Map,
   Search,
   SlidersHorizontal,
   ArrowRight,
   ArrowUpRight,
-  Heart,
-  Star,
-  LayoutGrid,
-  List,
   ChevronDown,
-  Compass,
-  Map,
   Phone,
   Mail,
-  CalendarDays,
-  Mountain,
-  Waves,
-  Trees,
-  Landmark,
 } from "lucide-react";
+
+// Destination images
+import sigiriyaImage from "../assets/sigiriya.jpg";
+import ellaImage from "../assets/ella2.jpg";
+import mirissaImage from "../assets/mirissa.jpeg";
+import galleFortImage from "../assets/gallefort.jpeg";
+import kandyImage from "../assets/kandy.jpg";
+import udawalaweImage from "../assets/udawalawa.jpg";
+import sinharajaImage from "../assets/sinharaja.jpeg";
+import arugamBayImage from "../assets/arugambay.jpg";
+import nineArchImage from "../assets/ninearch.jpg";
+
+// Region images
+import westernImage from "../assets/westernprovince.jpeg";
+import southernImage from "../assets/southern.jpeg";
+import centralImage from "../assets/central.jpeg";
+import uvaImage from "../assets/uva.jpeg";
+import sabaragamuwaImage from "../assets/sabaragamuwa.jpeg";
+import northernImage from "../assets/northern.jpeg";
 
 export const DestinationIcons = {
   MapPin,
@@ -29,7 +47,7 @@ export const DestinationIcons = {
   ArrowUpRight,
   Heart,
   Star,
-  LayoutGrid,
+  LayoutGrid: List,
   List,
   ChevronDown,
   Compass,
@@ -39,7 +57,7 @@ export const DestinationIcons = {
   CalendarDays,
   Mountain,
   Waves,
-  Trees,
+  Trees: Leaf,
   Landmark,
 };
 
@@ -104,33 +122,27 @@ export const destinationsContent = {
 export const destinationRegions = [
   {
     name: "Western Province",
-    image:
-      "src/assets/westernprovince.jpeg",
+    image: westernImage,
   },
   {
     name: "Southern Province",
-    image:
-      "src/assets/southern.jpeg",
+    image: southernImage,
   },
   {
     name: "Central Province",
-    image:
-      "src/assets/central.jpeg",
+    image: centralImage,
   },
   {
     name: "Uva Province",
-    image:
-      "src/assets/uva.jpeg",
+    image: uvaImage,
   },
   {
     name: "Sabaragamuwa Province",
-    image:
-      "src/assets/sabaragamuwa.jpeg",
+    image: sabaragamuwaImage,
   },
   {
     name: "Northern Province",
-    image:
-      "src/assets/northern.jpeg",
+    image: northernImage,
   },
 ];
 
@@ -151,8 +163,7 @@ export const featuredDestinations = [
     region: "Central Province",
     description:
       "An ancient rock fortress with breathtaking views, rich history and incredible architecture.",
-    image:
-      "src/assets/sigiriya.jpg",
+    image: sigiriyaImage,
     category: "Heritage",
   },
   {
@@ -161,8 +172,7 @@ export const featuredDestinations = [
     region: "Uva Province",
     description:
       "Discover misty mountains, scenic railway journeys and beautiful hiking trails.",
-    image:
-      "src/assets/ella2.jpg",
+    image: ellaImage,
     category: "Mountains",
   },
   {
@@ -171,8 +181,7 @@ export const featuredDestinations = [
     region: "Southern Province",
     description:
       "Relax on tropical beaches, enjoy ocean adventures and explore the southern coast.",
-    image:
-      "src/assets/mirissa.jpeg",
+    image: mirissaImage,
     category: "Beaches",
   },
   {
@@ -181,8 +190,7 @@ export const featuredDestinations = [
     region: "Southern Province",
     description:
       "Explore historic streets, colonial architecture and unforgettable coastal views.",
-    image:
-      "src/assets/gallefort.jpeg",
+    image: galleFortImage,
     category: "Heritage",
   },
 ];
@@ -194,8 +202,7 @@ export const destinationData = [
     region: "Uva Province",
     category: "Mountains",
     description: "Mountain views and scenic train rides.",
-    image:
-      "src/assets/ella2.jpg",
+    image: ellaImage,
     popularity: 98,
   },
   {
@@ -204,8 +211,7 @@ export const destinationData = [
     region: "Southern Province",
     category: "Heritage",
     description: "Historic streets and coastal views.",
-    image:
-      "src/assets/gallefort.jpeg",
+    image: galleFortImage,
     popularity: 96,
   },
   {
@@ -214,8 +220,7 @@ export const destinationData = [
     region: "Southern Province",
     category: "Beaches",
     description: "Tropical beaches and ocean activities.",
-    image:
-      "src/assets/mirissa.jpeg",
+    image: mirissaImage,
     popularity: 94,
   },
   {
@@ -224,8 +229,7 @@ export const destinationData = [
     region: "Central Province",
     category: "Culture",
     description: "Culture, heritage, and scenic hills.",
-    image:
-      "src/assets/kandy.jpg",
+    image: kandyImage,
     popularity: 92,
   },
   {
@@ -234,8 +238,7 @@ export const destinationData = [
     region: "Uva Province",
     category: "Wildlife",
     description: "Amazing wildlife and safari experiences.",
-    image:
-      "src/assets/udawalawa.jpg",
+    image: udawalaweImage,
     popularity: 90,
   },
   {
@@ -244,8 +247,7 @@ export const destinationData = [
     region: "Sabaragamuwa Province",
     category: "Nature",
     description: "Rainforest, biodiversity and nature trails.",
-    image:
-      "src/assets/sinharaja.jpeg",
+    image: sinharajaImage,
     popularity: 88,
   },
   {
@@ -254,8 +256,7 @@ export const destinationData = [
     region: "Eastern Province",
     category: "Adventure",
     description: "Surfing, beaches and laid-back vibes.",
-    image:
-      "src/assets/arugambay.jpg",
+    image: arugamBayImage,
     popularity: 86,
   },
   {
@@ -264,8 +265,7 @@ export const destinationData = [
     region: "Uva Province",
     category: "Heritage",
     description: "Iconic views and stunning landscapes.",
-    image:
-      "src/assets/ninearch.jpg",
+    image: nineArchImage,
     popularity: 84,
   },
 ];
@@ -287,6 +287,7 @@ export const destinationFilterOptions = {
 
 export const tripPlanningContent = {
   title: "Plan your Sri Lankan adventure",
-  description: "Explore places you love and organize your next journey.",
+  description:
+    "Explore places you love and organize your next journey.",
   buttonText: "Plan Your Trip",
 };

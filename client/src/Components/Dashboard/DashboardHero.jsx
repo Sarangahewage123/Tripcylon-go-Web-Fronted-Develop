@@ -20,7 +20,7 @@ function DashboardHero() {
           {dashboardHero.title}
 
           <span className="block text-[#43815C]">
-            {dashboardHero.highlight} 👋
+            {dashboardHero.highlight} 
           </span>
         </h1>
 

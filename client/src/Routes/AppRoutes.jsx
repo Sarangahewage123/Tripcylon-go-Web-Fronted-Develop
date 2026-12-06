@@ -24,7 +24,6 @@ import Profile from "../Pages/Profile";
 import Notifications from "../Pages/Notifications";
 import Settings from "../Pages/Settings";
 
-// 404 Page
 function NotFoundPage() {
   return (
     <div className="flex min-h-[60vh] flex-col items-center justify-center px-5 text-center">

@@ -2,8 +2,8 @@
 import { useState } from "react";
 import { Save, ArrowRight } from "lucide-react";
 
-import Sidebar from "../Components/Layout/Sidebar";
-import Topbar from "../Components/Layout/Topbar";
+import Sidebar from "../Components/layout/Sidebar";
+import Topbar from "../Components/layout/Topbar";
 
 import ProfileHero from "../Components/Profile/ProfileHero";
 import ProfileOverview from "../Components/Profile/ProfileOverview";
