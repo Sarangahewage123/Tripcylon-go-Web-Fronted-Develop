@@ -8,9 +8,9 @@ export default function ExperienceCard({ experience }) {
 
   return (
     <Link
-      to={`/activities?category=${encodeURIComponent(experience.id)}`}
+      to="/experiences"
       aria-label={`Explore ${experience.title} experiences`}
-      className="group overflow-hidden rounded-xl bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+      className="group block overflow-hidden rounded-xl bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
     >
       <div className="overflow-hidden">
         <img

@@ -66,6 +66,7 @@ export default function PopularExperiences({
           JSON.stringify(updatedFavorites)
         );
       } catch {
+
         // Continue even if localStorage is unavailable.
       }
 
