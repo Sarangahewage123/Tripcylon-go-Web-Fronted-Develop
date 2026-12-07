@@ -23,6 +23,7 @@ import Favorites from "../Pages/Favorites";
 import Profile from "../Pages/Profile";
 import Notifications from "../Pages/Notifications";
 import Settings from "../Pages/Settings";
+import TripItineraryDetails from "../Pages/TripItineraryDetails";
 
 function NotFoundPage() {
   return (
@@ -103,6 +104,8 @@ export default function AppRoutes() {
   <Route path="/notifications" element={<Notifications />}/>
 
   <Route path="/settings" element={<Settings />} />
+
+  <Route path="/my-trips/:tripId" element={<TripItineraryDetails />} />
 
       {/* 404 */}
       <Route path="*" element={<NotFoundPage />} />
