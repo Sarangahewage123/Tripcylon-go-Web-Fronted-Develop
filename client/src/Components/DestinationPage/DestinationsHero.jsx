@@ -8,10 +8,10 @@ export default function DestinationsHero() {
   return (
     <section className="relative flex min-h-[295px] items-center overflow-hidden sm:min-h-[370px] lg:min-h-[400px]">
       <img
-        src={destinationHero}
-        alt="Sri Lankan mountains and scenic landscapes"
-        className="absolute inset-0 h-full w-full object-cover"
-      />
+  src={destinationHero}
+  alt="Sri Lankan mountains and scenic landscapes"
+  className="absolute inset-0 h-full w-full object-cover"
+/>
 
       <div className="absolute inset-0 bg-gradient-to-r from-[#073c37]/85 via-[#073c37]/45 to-transparent" />
 
