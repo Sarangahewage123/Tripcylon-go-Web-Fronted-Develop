@@ -105,7 +105,7 @@ function OtpVerificationForm() {
       return;
     }
 
-    // Frontend demo only.
+  
     // Connect OTP verification API here later.
     setVerified(true);
     setError("");
