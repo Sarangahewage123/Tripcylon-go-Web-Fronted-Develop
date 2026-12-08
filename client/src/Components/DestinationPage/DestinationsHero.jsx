@@ -5,15 +5,14 @@ export default function DestinationsHero() {
   const { hero } = destinationsContent;
 
   return (
-    <section className="relative flex min-h-[295px] items-center overflow-hidden sm:min-h-[370px] lg:min-h-[400px]">
-<img
-  src="/src/assets/Destinations/destinationhero.jpeg"
-  alt="Sri Lankan mountains and scenic landscapes"
-  className="absolute inset-0 h-full w-full object-cover"
-/>
-
+    <section
+      className="relative flex min-h-[295px] items-center overflow-hidden bg-cover bg-center sm:min-h-[370px] lg:min-h-[400px]"
+      style={{ backgroundImage: `url(${destinationHero})` }}
+    >
+      {/* Background Overlay */}
       <div className="absolute inset-0 bg-gradient-to-r from-[#073c37]/85 via-[#073c37]/45 to-transparent" />
 
+      {/* Hero Content */}
       <div className="relative mx-auto w-full max-w-7xl px-5 py-10 lg:px-8">
         <p className="text-xs font-medium text-white/90 sm:text-sm">
           {hero.breadcrumb}
