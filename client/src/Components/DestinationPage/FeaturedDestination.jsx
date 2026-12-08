@@ -89,6 +89,7 @@ export default function FeaturedDestination() {
   return (
     <section className="mx-auto max-w-7xl px-5 pt-5 lg:px-8">
       <div className="grid overflow-hidden rounded-2xl border border-gray-100 bg-white/70 shadow-sm md:grid-cols-2">
+      
         {/* Side-to-side image slideshow */}
         <div className="relative h-52 overflow-hidden sm:h-64 md:h-full md:min-h-[205px]">
           {isSliding && (

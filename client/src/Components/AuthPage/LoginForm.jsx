@@ -42,9 +42,6 @@ function LoginForm() {
       return;
     }
 
-    // Frontend demo only.
-    // Connect backend authentication API here later.
-
     navigate("/dashboard");
   };
 

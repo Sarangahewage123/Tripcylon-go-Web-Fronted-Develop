@@ -1,5 +1,6 @@
 
 import { destinationsContent } from "../../data/Destinations";
+import destinationHero from "../../assets/Destinations/destinationhero.jpeg";
 
 export default function DestinationsHero() {
   const { hero } = destinationsContent;
@@ -7,7 +8,7 @@ export default function DestinationsHero() {
   return (
     <section className="relative flex min-h-[295px] items-center overflow-hidden sm:min-h-[370px] lg:min-h-[400px]">
       <img
-        src="src/assets/destinationhero.jpeg"
+        src={destinationHero}
         alt="Sri Lankan mountains and scenic landscapes"
         className="absolute inset-0 h-full w-full object-cover"
       />

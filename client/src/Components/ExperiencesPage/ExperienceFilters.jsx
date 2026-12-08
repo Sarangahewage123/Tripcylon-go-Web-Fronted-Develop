@@ -13,6 +13,7 @@ export default function ExperienceFilters({
   return (
     <div className="rounded-xl border border-gray-100 bg-white p-3 shadow-sm">
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr_1fr_auto]">
+        
         {/* Search */}
         <label className="relative flex items-center">
           <icons.Search
