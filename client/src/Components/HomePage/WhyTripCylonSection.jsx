@@ -1,5 +1,6 @@
 
 import { homeContent } from "../../data/Home";
+import whyWeImage from "../../assets/whywe.jpeg";
 
 export default function WhyTripCylonSection() {
   const { whyUs } = homeContent;
@@ -42,11 +43,12 @@ export default function WhyTripCylonSection() {
 
         <div className="relative">
           <img
-            src="src/assets/whywe.jpeg"
+            src={whyWeImage}
             alt="Tropical beach representing Sri Lankan travel"
             loading="lazy"
             className="h-64 w-full rounded-2xl object-cover sm:h-80"
           />
+
           <p className="mt-3 text-right font-serif text-lg italic text-emerald-900">
             More Than Just a Trip ♡
           </p>

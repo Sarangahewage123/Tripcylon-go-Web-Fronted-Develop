@@ -2,6 +2,7 @@
 import { Link } from "react-router-dom";
 import { CheckCircle2, ArrowRight } from "lucide-react";
 import { homeContent } from "../../data/Home";
+import tripPlanningImage from "../../assets/tripplanning.jpeg";
 
 export default function TripPlanningSection() {
   const { planning } = homeContent;
@@ -10,7 +11,7 @@ export default function TripPlanningSection() {
     <section className="mx-auto grid max-w-7xl items-center gap-9 px-5 py-14 lg:grid-cols-2 lg:gap-12 lg:px-8 lg:py-16">
       <div className="relative overflow-hidden rounded-2xl">
         <img
-          src="src/assets/tripplanning.jpeg"
+          src={tripPlanningImage}
           alt={planning.imageAlt}
           loading="lazy"
           className="h-72 w-full object-cover sm:h-96"
