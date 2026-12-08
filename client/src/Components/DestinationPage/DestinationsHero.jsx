@@ -7,7 +7,7 @@ export default function DestinationsHero() {
   return (
     <section
       className="relative flex min-h-[295px] items-center overflow-hidden bg-cover bg-center sm:min-h-[370px] lg:min-h-[400px]"
-      style={{ backgroundImage: `url(${destinationHero})` }}
+      style={{ backgroundImage: `url(${hero.image})` }}
     >
       {/* Background Overlay */}
       <div className="absolute inset-0 bg-gradient-to-r from-[#073c37]/85 via-[#073c37]/45 to-transparent" />

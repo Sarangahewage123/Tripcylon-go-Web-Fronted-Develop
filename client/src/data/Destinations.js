@@ -30,6 +30,7 @@ import udawalaweImage from "../assets/udawalawa.jpg";
 import sinharajaImage from "../assets/sinharaja.jpeg";
 import arugamBayImage from "../assets/arugambay.jpg";
 import nineArchImage from "../assets/ninearch.jpg";
+import heroImage from "../assets/destinationhero.jpeg";
 
 // Region images
 import westernImage from "../assets/westernprovince.jpeg";
@@ -67,6 +68,7 @@ export const destinationsContent = {
     title: "Explore Sri Lanka",
     description:
       "Discover beautiful destinations, hidden gems, and unforgettable places across the island.",
+    image: heroImage,
   },
 
   featured: {
