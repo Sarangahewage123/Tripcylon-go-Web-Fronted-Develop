@@ -1,6 +1,5 @@
 
 import { destinationsContent } from "../../data/Destinations";
-import destinationHero from "../../assets/Destinations/destinationhero.jpeg";
 
 export default function DestinationsHero() {
   const { hero } = destinationsContent;
