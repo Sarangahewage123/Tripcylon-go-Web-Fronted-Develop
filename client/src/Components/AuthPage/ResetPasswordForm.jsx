@@ -68,7 +68,6 @@ function ResetPasswordForm() {
       return;
     }
 
-    // Frontend demo only.
     // Connect the reset password API here later.
     setSuccess(true);
   };

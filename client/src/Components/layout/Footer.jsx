@@ -28,7 +28,7 @@ export default function Footer() {
       return;
     }
 
-    // Frontend demo only; no email is sent.
+    // Frontend demo only no email is sent.
     setMessage("Thanks! Newsletter integration will be added later.");
     setEmail("");
   }

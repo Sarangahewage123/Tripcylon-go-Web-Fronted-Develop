@@ -73,3 +73,4 @@ function PersonalInformation({ profile, updateProfile, isEditing }) {
 }
 
 export default PersonalInformation;
+ 
