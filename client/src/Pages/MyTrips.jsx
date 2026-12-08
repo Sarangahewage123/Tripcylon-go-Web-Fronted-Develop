@@ -11,7 +11,6 @@ import TripFilters from "../Components/MyTrips/TripFilters";
 import TripCard from "../Components/MyTrips/TripCard";
 import TripSummary from "../Components/MyTrips/TripSummary";
 import AdventureCard from "../Components/MyTrips/AdventureCard";
-import TripDetailsModal from "../Components/MyTrips/TripDetailsModal";
 
 import { myTripsData } from "../data/MyTrips";
 
@@ -20,7 +19,6 @@ function MyTrips() {
 
   const [trips, setTrips] = useState(myTripsData);
   const [activeFilter, setActiveFilter] = useState("All");
-  const [selectedTrip, setSelectedTrip] = useState(null);
 
   const filteredTrips = useMemo(() => {
     if (activeFilter === "All") return trips;
@@ -85,18 +83,14 @@ function MyTrips() {
 
   return (
     <div className="min-h-screen bg-[#FCFAF5]">
-      {/* Sidebar */}
       <Sidebar />
 
-      {/* Main content */}
       <div className="min-h-screen lg:ml-[214px]">
         <Topbar />
 
         <main className="space-y-6 p-4 sm:p-5 lg:p-6">
-          {/* Hero */}
           <MyTripsHero />
 
-          {/* Filters and Plan button */}
           <section className="flex flex-col justify-between gap-4 xl:flex-row xl:items-center">
             <TripFilters
               activeFilter={activeFilter}
@@ -113,7 +107,6 @@ function MyTrips() {
             </Link>
           </section>
 
-          {/* Trip cards and right sidebar */}
           <section className="grid grid-cols-1 items-start gap-5 xl:grid-cols-[minmax(0,1fr)_315px]">
             <div className="space-y-4">
               {filteredTrips.length > 0 ? (
@@ -121,7 +114,7 @@ function MyTrips() {
                   <TripCard
                     key={trip.id}
                     trip={trip}
-                    onView={setSelectedTrip}
+                    onView={() => navigate(`/my-trips/${trip.id}`)}
                     onEdit={handleEdit}
                     onCancel={handleCancel}
                     onDelete={handleDelete}
@@ -167,12 +160,6 @@ function MyTrips() {
           </section>
         </main>
       </div>
-
-      {/* Trip details modal */}
-      <TripDetailsModal
-        trip={selectedTrip}
-        onClose={() => setSelectedTrip(null)}
-      />
     </div>
   );
 }
