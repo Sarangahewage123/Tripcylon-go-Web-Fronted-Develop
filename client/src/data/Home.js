@@ -25,6 +25,20 @@ import {
   Sparkles,
 } from "lucide-react";
 
+// Destination Images
+import ellaImage from "../assets/ella2.jpg";
+import sigiriyaImage from "../assets/sigiriya.jpg";
+import galleFortImage from "../assets/gallefort.jpeg";
+import kandyImage from "../assets/kandy.jpg";
+import mirissaImage from "../assets/mirissa.jpeg";
+
+// Experience Images
+import wildlifeImage from "../assets/wildlife-category.jpeg";
+import beachImage from "../assets/beach-category.jpeg";
+import cultureImage from "../assets/culture-category.jpeg";
+import hikingImage from "../assets/hiking.jpeg";
+import foodImage from "../assets/food-category.jpeg";
+
 export const HomeIcons = {
   MapPin,
   CalendarDays,
@@ -160,79 +174,81 @@ export const homeContent = {
   },
 };
 
+// Popular Destinations
 export const destinationData = [
   {
     id: "ella",
     name: "Ella",
     location: "Badulla",
-    image: "src/assets/ella.jpeg",
+    image: ellaImage,
     alt: "Green mountain landscape in Sri Lanka",
   },
   {
     id: "sigiriya",
     name: "Sigiriya",
     location: "Matale",
-    image: "src/assets/sigiriya.jpg",
+    image: sigiriyaImage,
     alt: "Tropical mountain and historic landscape",
   },
   {
     id: "galle-fort",
     name: "Galle Fort",
     location: "Galle",
-    image: "src/assets/gallefort.jpeg",
+    image: galleFortImage,
     alt: "Coastal scenery in Sri Lanka",
   },
   {
     id: "kandy",
     name: "Kandy",
     location: "Kandy",
-    image: "src/assets/kandy.jpg",
+    image: kandyImage,
     alt: "Lush green tropical landscape",
   },
   {
     id: "mirissa",
     name: "Mirissa",
     location: "Matara",
-    image: "src/assets/mirissa.jpeg",
+    image: mirissaImage,
     alt: "Turquoise ocean and tropical beach",
   },
 ];
 
-// Category IDs must match experiencesContent.filterOptions.categories
-// and experiencesContent.experiences[].category in Experiences.js.
+// Experience Categories
+// Category IDs must match Experiences.js
 export const experienceData = [
   {
     id: "wildlife",
     title: "Wildlife & Safaris",
     icon: Leaf,
-    image: "src/assets/wildlife-category.jpeg",
+    image: wildlifeImage,
   },
   {
     id: "beach",
     title: "Beach & Water",
     icon: TreePalm,
-    image: "src/assets/beach-category.jpeg",
+    image: beachImage,
   },
   {
     id: "culture",
     title: "Culture & Heritage",
     icon: Landmark,
-    image: "src/assets/culture-category.jpeg",
+    image: cultureImage,
   },
   {
     id: "adventure",
     title: "Adventure & Hiking",
     icon: Mountain,
-    image: "src/assets/hiking.jpeg",
+    image: hikingImage,
   },
   {
     id: "food",
     title: "Food & Local Life",
     icon: Utensils,
-    image: "src/assets/food-category.jpeg",
+    image: foodImage,
   },
 ];
 
+// Featured Travel Guides
 export const travelGuideData = [
   {
     id: "best-time",
@@ -263,6 +279,7 @@ export const travelGuideData = [
   },
 ];
 
+// Footer Navigation
 export const footerNavigation = {
   quickLinks: [
     { label: "Home", to: "/" },
