@@ -39,6 +39,12 @@ import cultureImage from "../assets/culture-category.jpeg";
 import hikingImage from "../assets/hiking.jpeg";
 import foodImage from "../assets/food-category.jpeg";
 
+// Travel Guide Images
+import bestTimeImage from "../assets/besttime.jpeg";
+import sevenDaysImage from "../assets/7day.jpeg";
+import travelTipsImage from "../assets/traveltips.jpeg";
+
+// Home Icons
 export const HomeIcons = {
   MapPin,
   CalendarDays,
@@ -65,6 +71,7 @@ export const HomeIcons = {
   Sparkles,
 };
 
+// Home Page Content
 export const homeContent = {
   hero: {
     eyebrow: "Explore · Experience · Remember",
@@ -256,7 +263,7 @@ export const travelGuideData = [
     title: "Best Time to Visit Sri Lanka",
     description:
       "Discover the ideal seasons for beaches, wildlife, and cultural experiences.",
-    image: "src/assets/besttime.jpeg",
+    image: bestTimeImage,
     readTime: "5 min read",
   },
   {
@@ -265,7 +272,7 @@ export const travelGuideData = [
     title: "7 Days in Sri Lanka – Perfect Itinerary",
     description:
       "A complete 7-day plan covering the must-visit spots and hidden gems.",
-    image: "src/assets/7day.jpeg",
+    image: sevenDaysImage,
     readTime: "8 min read",
   },
   {
@@ -274,7 +281,7 @@ export const travelGuideData = [
     title: "Essential Travel Tips",
     description:
       "Useful tips for a smooth and hassle-free trip to Sri Lanka.",
-    image: "src/assets/traveltips.jpeg",
+    image: travelTipsImage,
     readTime: "4 min read",
   },
 ];
